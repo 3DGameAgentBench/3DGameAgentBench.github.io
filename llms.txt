@@ -2,7 +2,7 @@
 
 > 3DGameAgentBench benchmarks coding agents on multi-turn, iterative 3D game development: agents build and repeatedly evolve playable Three.js 3D games across 5–11 consecutive rounds in one codebase.
 
-HardBench-Core v2 evaluates coding agents across 65 playable 3D games spanning 9 official game genres and 594 audited atomic scoring points. Verification combines headless Chromium runtime probing (interaction, physics, and visual HUD checks) with full-source verification, scored via anti-gaming IRT-DW2 calibration (4x hidden check weighting and a 2.5% per-game cap) alongside four independent capability dimensions: Core Mechanics, Physics & Timing, Interaction, and Rendering & UI.
+HardBench-Core v3 evaluates coding agents across 65 playable 3D games spanning 9 official game genres and 594 audited atomic scoring points. Verification combines headless Chromium runtime probing (interaction, physics, and visual HUD checks) with full-source verification, scored via anti-gaming IRT-DW2 calibration (4x hidden check weighting and a 2.5% per-game cap) alongside four independent capability dimensions: Core Mechanics, Physics & Timing, Interaction, and Rendering & UI.
 
 ## Project
 

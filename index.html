@@ -23,7 +23,7 @@
     <link rel="stylesheet" href="./assets/css/pages.css?v=claude-20261208" />
     <link rel="stylesheet" href="./assets/css/home.css?v=claude-20261208" />
     <link rel="stylesheet" href="./assets/css/site-shell.css?v=claude-20261208" />
-    <link rel="stylesheet" href="./assets/css/leaderboard.css?v=claude-20261208" />
+    <link rel="stylesheet" href="./assets/css/leaderboard.css?v=claude-20261208b" />
     <link rel="stylesheet" href="./assets/css/highlights.css?v=claude-20261208" />
     <title>3DGameAgentBench: Benchmarking Coding Agents on Iterative Multi-Turn 3D Game Development</title>
     <meta name="description" content="3DGameAgentBench benchmarks coding agents on multi-turn, iterative 3D game development across 65 playable Three.js games and 594 atomic scoring points with IRT-DW2 calibration." />
@@ -39,7 +39,7 @@
     <meta name="twitter:title" content="3DGameAgentBench: Benchmarking Coding Agents on Iterative 3D Game Development" />
     <meta name="twitter:description" content="Coding agents build and repeatedly evolve playable 3D games across 5–11 rounds in one codebase, scored by 594 atomic checks across 65 games." />
     <script type="module" src="./assets/js/site.js?v=claude-20261208"></script>
-    <script type="module" src="./assets/js/i18n.js?v=claude-20261208"></script>
+    <script type="module" src="./assets/js/i18n.js?v=claude-20261208c"></script>
     <script type="module" src="./assets/js/home-interactive.js?v=claude-20261208"></script>
   </head>
   <body class="home-page">
@@ -100,7 +100,7 @@
       <section class="hero" aria-labelledby="hero-title">
         <div class="wrap hero-grid">
           <div class="hero-copy">
-            <div class="hero-badge"><span class="hero-badge-dot" aria-hidden="true"></span><span data-i18n="hero.badge">HardBench-Core v2 · 65 3D Games</span></div>
+            <div class="hero-badge"><span class="hero-badge-dot" aria-hidden="true"></span><span data-i18n="hero.badge">HardBench-Core v3 · 65 3D Games</span></div>
             <div class="hero-main">
               <h1 id="hero-title">
                 <span class="hero-title-name"><span class="hero-wordmark"><span class="hero-wordmark-main">3DGame</span><span class="hero-wordmark-accent">AgentBench</span></span><span class="hero-title-colon">:</span></span>
@@ -148,8 +148,8 @@
               <span class="hero-kpi-label" data-i18n="kpi.genres">Official game genres</span>
             </div>
             <div class="hero-kpi-item">
-              <span class="hero-kpi-val">17<span>+</span></span>
-              <span class="hero-kpi-label" data-i18n="kpi.systems">Systems in tech report</span>
+              <span class="hero-kpi-val">20<span>+</span></span>
+              <span class="hero-kpi-label" data-i18n="kpi.systems">Model evaluations (updating)</span>
             </div>
           </div>
         </div>
@@ -158,11 +158,15 @@
       <section class="leaderboard-section wrap section chapter" id="leaderboard" aria-labelledby="leaderboard-title">
         <div class="section-heading">
           <div class="chapter-title"><span class="chapter-index" aria-hidden="true">01</span><h2 id="leaderboard-title" data-i18n="leaderboard.title">Leaderboard</h2></div>
-          <p class="section-intro" data-i18n="leaderboard.intro">Seven flagship systems across 65 3D games and 594 atomic scoring checks. Click any column to re-rank.</p>
+          <p class="section-intro" data-i18n="leaderboard.intro">Initial 7 models across 65 3D games and 594 atomic scoring checks. Click any column to re-rank.</p>
         </div>
-        <div class="board-wrap" role="region" aria-label="HardBench-Core v2 rankings" tabindex="0">
+        <div class="board-update-banner" role="note">
+          <span class="board-update-dot" aria-hidden="true"></span>
+          <span data-i18n="leaderboard.schedule">Daily update schedule: After release, we publish one new model's evaluation results every day (20+ models in total).</span>
+        </div>
+        <div class="board-wrap" role="region" aria-label="HardBench-Core v3 rankings" tabindex="0">
           <table class="board-table">
-            <caption class="sr-only">Models ranked by overall score on HardBench-Core v2 (IRT-DW2, 594 scoring points over 65 tasks), followed by the four capability dimensions.</caption>
+            <caption class="sr-only">Models ranked by overall score on HardBench-Core v3 (IRT-DW2, 594 scoring points over 65 tasks), followed by the four capability dimensions.</caption>
             <colgroup><col class="board-rank-col" /><col class="board-model-col" /><col class="board-overall-col" /><col /><col /><col /><col /></colgroup>
             <thead>
               <tr>
@@ -176,73 +180,73 @@
               </tr>
             </thead>
             <tbody>
-              <tr class="board-row board-leader" data-vendor="openai" data-overall="55.9" data-core="57.8" data-physics="54.7" data-interaction="54.2" data-render="63.1">
+              <tr class="board-row board-leader" data-vendor="openai" data-overall="59.8" data-core="62.0" data-physics="56.3" data-interaction="70.6" data-render="61.2">
                 <td class="board-rank">01</td>
                 <th scope="row"><span class="board-model"><span class="board-mark"><img class="board-logo" src="./assets/models/logo-openai.png" alt="OpenAI logo" width="26" height="26" loading="lazy" decoding="async" /></span><span class="board-identity"><span class="board-name">GPT-6.2 Sol</span><span class="board-id"><span class="board-id-badge">Codex</span></span></span></span></th>
-                <td class="board-overall"><span class="board-meter"><span class="board-score">55.9</span><span class="board-track" aria-hidden="true"><span style="width:55.9%"></span></span></span></td>
-                <td>57.8</td>
-                <td>54.7</td>
-                <td>54.2</td>
-                <td>63.1</td>
+                <td class="board-overall"><span class="board-meter"><span class="board-score">59.8</span><span class="board-track" aria-hidden="true"><span style="width:59.8%"></span></span></span></td>
+                <td>62.0</td>
+                <td>56.3</td>
+                <td>70.6</td>
+                <td>61.2</td>
               </tr>
-              <tr class="board-row" data-vendor="openai" data-overall="55.4" data-core="51.2" data-physics="52.7" data-interaction="54.9" data-render="67.6">
+              <tr class="board-row" data-vendor="openai" data-overall="59.7" data-core="60.1" data-physics="54.8" data-interaction="64.4" data-render="68.1">
                 <td class="board-rank">02</td>
                 <th scope="row"><span class="board-model"><span class="board-mark"><img class="board-logo" src="./assets/models/logo-openai.png" alt="OpenAI logo" width="26" height="26" loading="lazy" decoding="async" /></span><span class="board-identity"><span class="board-name">GPT-6.2 Astra</span><span class="board-id"><span class="board-id-badge">Codex</span></span></span></span></th>
-                <td class="board-overall"><span class="board-meter"><span class="board-score">55.4</span><span class="board-track" aria-hidden="true"><span style="width:55.4%"></span></span></span></td>
-                <td>51.2</td>
-                <td>52.7</td>
-                <td>54.9</td>
-                <td>67.6</td>
+                <td class="board-overall"><span class="board-meter"><span class="board-score">59.7</span><span class="board-track" aria-hidden="true"><span style="width:59.7%"></span></span></span></td>
+                <td>60.1</td>
+                <td>54.8</td>
+                <td>64.4</td>
+                <td>68.1</td>
               </tr>
-              <tr class="board-row" data-vendor="claude" data-overall="45.3" data-core="40.6" data-physics="48.7" data-interaction="41.3" data-render="58.4">
+              <tr class="board-row" data-vendor="claude" data-overall="46.2" data-core="47.2" data-physics="43.5" data-interaction="56.5" data-render="41.2">
                 <td class="board-rank">03</td>
                 <th scope="row"><span class="board-model"><span class="board-mark"><img class="board-logo" src="./assets/models/logo-claude.png" alt="Anthropic logo" width="26" height="26" loading="lazy" decoding="async" /></span><span class="board-identity"><span class="board-name">Claude Opus 5.5</span><span class="board-id"><span class="board-id-badge">Claude Code</span></span></span></span></th>
-                <td class="board-overall"><span class="board-meter"><span class="board-score">45.3</span><span class="board-track" aria-hidden="true"><span style="width:45.3%"></span></span></span></td>
-                <td>40.6</td>
-                <td>48.7</td>
-                <td>41.3</td>
-                <td>58.4</td>
+                <td class="board-overall"><span class="board-meter"><span class="board-score">46.2</span><span class="board-track" aria-hidden="true"><span style="width:46.2%"></span></span></span></td>
+                <td>47.2</td>
+                <td>43.5</td>
+                <td>56.5</td>
+                <td>41.2</td>
               </tr>
-              <tr class="board-row" data-vendor="openai" data-overall="41.1" data-core="43.8" data-physics="33.8" data-interaction="45.4" data-render="42.8">
+              <tr class="board-row" data-vendor="openai" data-overall="45.5" data-core="46.1" data-physics="35.7" data-interaction="63.7" data-render="56.0">
                 <td class="board-rank">04</td>
                 <th scope="row"><span class="board-model"><span class="board-mark"><img class="board-logo" src="./assets/models/logo-openai.png" alt="OpenAI logo" width="26" height="26" loading="lazy" decoding="async" /></span><span class="board-identity"><span class="board-name">GPT-6 Astra</span><span class="board-id"><span class="board-id-badge">Codex</span></span></span></span></th>
-                <td class="board-overall"><span class="board-meter"><span class="board-score">41.1</span><span class="board-track" aria-hidden="true"><span style="width:41.1%"></span></span></span></td>
-                <td>43.8</td>
-                <td>33.8</td>
-                <td>45.4</td>
-                <td>42.8</td>
+                <td class="board-overall"><span class="board-meter"><span class="board-score">45.5</span><span class="board-track" aria-hidden="true"><span style="width:45.5%"></span></span></span></td>
+                <td>46.1</td>
+                <td>35.7</td>
+                <td>63.7</td>
+                <td>56.0</td>
               </tr>
-              <tr class="board-row" data-vendor="openai" data-overall="28.7" data-core="33.4" data-physics="23.0" data-interaction="23.4" data-render="44.6">
+              <tr class="board-row" data-vendor="openai" data-overall="36.6" data-core="44.8" data-physics="22.0" data-interaction="34.6" data-render="34.1">
                 <td class="board-rank">05</td>
                 <th scope="row"><span class="board-model"><span class="board-mark"><img class="board-logo" src="./assets/models/logo-openai.png" alt="OpenAI logo" width="26" height="26" loading="lazy" decoding="async" /></span><span class="board-identity"><span class="board-name">GPT-5.6</span><span class="board-id"><span class="board-id-badge">Codex</span></span></span></span></th>
-                <td class="board-overall"><span class="board-meter"><span class="board-score">28.7</span><span class="board-track" aria-hidden="true"><span style="width:28.7%"></span></span></span></td>
-                <td>33.4</td>
-                <td>23.0</td>
-                <td>23.4</td>
-                <td>44.6</td>
+                <td class="board-overall"><span class="board-meter"><span class="board-score">36.6</span><span class="board-track" aria-hidden="true"><span style="width:36.6%"></span></span></span></td>
+                <td>44.8</td>
+                <td>22.0</td>
+                <td>34.6</td>
+                <td>34.1</td>
               </tr>
-              <tr class="board-row" data-vendor="claude" data-overall="26.0" data-core="28.3" data-physics="22.9" data-interaction="22.2" data-render="35.5">
+              <tr class="board-row" data-vendor="claude" data-overall="31.4" data-core="32.1" data-physics="25.2" data-interaction="42.2" data-render="31.7">
                 <td class="board-rank">06</td>
                 <th scope="row"><span class="board-model"><span class="board-mark"><img class="board-logo" src="./assets/models/logo-claude.png" alt="Anthropic logo" width="26" height="26" loading="lazy" decoding="async" /></span><span class="board-identity"><span class="board-name">Claude Opus 5</span><span class="board-id"><span class="board-id-badge">Claude Code</span></span></span></span></th>
-                <td class="board-overall"><span class="board-meter"><span class="board-score">26.0</span><span class="board-track" aria-hidden="true"><span style="width:26.0%"></span></span></span></td>
-                <td>28.3</td>
-                <td>22.9</td>
-                <td>22.2</td>
-                <td>35.5</td>
+                <td class="board-overall"><span class="board-meter"><span class="board-score">31.4</span><span class="board-track" aria-hidden="true"><span style="width:31.4%"></span></span></span></td>
+                <td>32.1</td>
+                <td>25.2</td>
+                <td>42.2</td>
+                <td>31.7</td>
               </tr>
-              <tr class="board-row" data-vendor="kimi" data-overall="23.9" data-core="23.9" data-physics="15.2" data-interaction="33.8" data-render="36.0">
+              <tr class="board-row" data-vendor="kimi" data-overall="28.5" data-core="28.0" data-physics="22.8" data-interaction="42.4" data-render="34.5">
                 <td class="board-rank">07</td>
                 <th scope="row"><span class="board-model"><span class="board-mark"><img class="board-logo" src="./assets/models/logo-kimi.jpeg" alt="Kimi logo" width="26" height="26" loading="lazy" decoding="async" /></span><span class="board-identity"><span class="board-name">Kimi K3</span><span class="board-id"><span class="board-id-badge">Kimi CLI</span></span></span></span></th>
-                <td class="board-overall"><span class="board-meter"><span class="board-score">23.9</span><span class="board-track" aria-hidden="true"><span style="width:23.9%"></span></span></span></td>
-                <td>23.9</td>
-                <td>15.2</td>
-                <td>33.8</td>
-                <td>36.0</td>
+                <td class="board-overall"><span class="board-meter"><span class="board-score">28.5</span><span class="board-track" aria-hidden="true"><span style="width:28.5%"></span></span></span></td>
+                <td>28.0</td>
+                <td>22.8</td>
+                <td>42.4</td>
+                <td>34.5</td>
               </tr>
             </tbody>
           </table>
         </div>
-        <p class="board-note" data-i18n="board.note">Overall reports IRT-DW2 over 594 atomic scoring points across 65 games, weighting hidden checks 4× and capping each game at 2.5% to prevent overfitting. Capability columns use independent per-dimension IRT fits. Audio (9 points) is reported separately. The full technical report covers all 17 evaluated systems.</p>
+        <p class="board-note" data-i18n="board.note">Overall reports IRT-DW2 over 594 atomic scoring points across 65 games, weighting hidden checks 4× and capping each game at 2.5% to prevent overfitting. Capability columns use independent per-dimension IRT fits. Audio (9 points) is reported separately. 20+ models are being evaluated, with one new model added every day after launch.</p>
       </section>
 
       <!-- Why 3DGameAgentBench: aligned with HardBench-Core v2 actual evaluation stack -->
@@ -317,7 +321,7 @@
               </svg>
             </div>
             <h3 data-i18n="why.card3.title">Hidden-Weighted &amp; Anti-Gaming Scoring</h3>
-            <p class="hl-body" data-i18n="why.card3.body">594 audited atomic checks combine 4× hidden weighting, difficulty-squared weighting, a 2.5% per-game cap, and 1PL IRT calibration — blocking shortcut gaming and keeping ~44 points of headroom for next-gen models.</p>
+            <p class="hl-body" data-i18n="why.card3.body">594 audited atomic checks combine 4× hidden weighting, difficulty-squared weighting, a 2.5% per-game cap, and 1PL IRT calibration — blocking shortcut gaming and keeping ~40 points of headroom for next-gen models.</p>
             <span class="hl-more" aria-hidden="true"><span data-i18n="why.card3.more">Zero-drift calibration</span><svg><use href="#i-arrow" /></svg></span>
           </li>
           <li class="hl-card">
