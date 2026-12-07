@@ -1,0 +1,427 @@
+{
+  "date": "2026-10-31",
+  "description": "Approved four-category public showcase. Selection votes are not benchmark scores. Creation previews are unchanged.",
+  "cases": [
+    {
+      "selectionId": "M07",
+      "taskId": "sightline-aqueduct",
+      "title": "Sightline / Aqueduct",
+      "category": "Motion Fusion",
+      "selectionTaskId": "reconstruct-motion-art-sightline",
+      "reference": "./assets/media/selected-20261031/sightline-aqueduct/reference.mp4",
+      "referenceSha256": "4df560043f99702ca35f1e61b14186d3d2fe876b34fea1ec88524812c4ee3460",
+      "referenceBytes": 8039456,
+      "poster": "./assets/media/selected-20261031/sightline-aqueduct/reference.webp",
+      "posterSha256": "28f43e57af0f4c3026200a49628537c9820ea1ddf2b44b337d79bcb34af9d65b",
+      "posterTime": 3.8,
+      "resultStatus": "forthcoming",
+      "note": "Full-length HD presentation from the approved source; original frame cadence and audio streams retained.",
+      "sourceSha256": "fcdbfeaaa656e5e256a7488a1542aeea28350948b74f5290070403bf16a5c9e5",
+      "sourceDimensions": [
+        1920,
+        1080
+      ],
+      "webDimensions": [
+        1920,
+        1080
+      ],
+      "webFps": 30.0,
+      "webFrames": 300,
+      "encoding": "H.264 CRF 20, 6000 kb/s VBV ceiling; faststart"
+    },
+    {
+      "selectionId": "M12",
+      "taskId": "rainbow-cone",
+      "title": "Rainbow Cone",
+      "category": "Motion Fusion",
+      "selectionTaskId": "reconstruct-motion-education-rainbow-cone",
+      "reference": "./assets/media/selected-20261031/rainbow-cone/reference.mp4",
+      "referenceSha256": "417c0a3c156fce9376ca015ac2cab43284a50fbe4be6fc7f68b1501e73f151e0",
+      "referenceBytes": 6481258,
+      "poster": "./assets/media/selected-20261031/rainbow-cone/reference.webp",
+      "posterSha256": "47fede43740830f76daadc149c00332a65a3960f0cd63d076f2ad88bc882a9f6",
+      "posterTime": 1.8,
+      "resultStatus": "forthcoming",
+      "note": "Full-length HD presentation from the approved source; original frame cadence and audio streams retained.",
+      "sourceSha256": "2818a280ac8ae358b0c0b5d86731acefd0182d4fa6a5c23b4740712ace756825",
+      "sourceDimensions": [
+        1920,
+        1080
+      ],
+      "webDimensions": [
+        1920,
+        1080
+      ],
+      "webFps": 30.0,
+      "webFrames": 300,
+      "encoding": "H.264 CRF 20, 4800 kb/s VBV ceiling; faststart"
+    },
+    {
+      "selectionId": "M27",
+      "taskId": "apollo11-what-came-back",
+      "title": "Apollo 11 / What Came Back",
+      "category": "Motion Fusion",
+      "selectionTaskId": "reconstruct-motion-recap-apollo11-what-came-back",
+      "reference": "./assets/media/selected-20261031/apollo11-what-came-back/reference.mp4",
+      "referenceSha256": "5dcf09eee6d80189b1c1f30f8c61b1a88c7332856973f2c18490623d5df1c623",
+      "referenceBytes": 6466894,
+      "poster": "./assets/media/selected-20261031/apollo11-what-came-back/reference.webp",
+      "posterSha256": "97d4b420ee7177c4ab8f0dca43354592e2275d1b8fe1536f08112737d5f06d74",
+      "posterTime": 3.8,
+      "resultStatus": "forthcoming",
+      "note": "Full-length HD presentation from the approved source; original frame cadence and audio streams retained.",
+      "sourceSha256": "975379c04fbf692835e2a710ff916f63690a15b5ad5f55a8072d3975f751075a",
+      "sourceDimensions": [
+        1920,
+        1080
+      ],
+      "webDimensions": [
+        1920,
+        1080
+      ],
+      "webFps": 30.0,
+      "webFrames": 300,
+      "encoding": "H.264 CRF 20, 4800 kb/s VBV ceiling; faststart"
+    },
+    {
+      "selectionId": "M21",
+      "taskId": "fireball-double-boom",
+      "title": "Fireball / Double Boom",
+      "category": "Motion Fusion",
+      "selectionTaskId": "reconstruct-motion-news-fireball-double-boom",
+      "reference": "./assets/media/selected-20261031/fireball-double-boom/reference.mp4",
+      "referenceSha256": "f70597e8bc2088859bb0da3bf65b48b10f8e9a6c7b3eb2a46b5c5fdd23120cf2",
+      "referenceBytes": 6450682,
+      "poster": "./assets/media/selected-20261031/fireball-double-boom/reference.webp",
+      "posterSha256": "39cfd6d15bc390ac1431f601793d44ee16aba332bd4bbeb3d7c8d9311f1cf2c9",
+      "posterTime": 1.8,
+      "resultStatus": "forthcoming",
+      "note": "Full-length HD presentation from the approved source; original frame cadence and audio streams retained.",
+      "sourceSha256": "71d585c918d4578610fe1696db8121c8e898480074fc7ee08ae0be3041b8c367",
+      "sourceDimensions": [
+        1920,
+        1080
+      ],
+      "webDimensions": [
+        1920,
+        1080
+      ],
+      "webFps": 30.0,
+      "webFrames": 300,
+      "encoding": "H.264 CRF 20, 4800 kb/s VBV ceiling; faststart"
+    },
+    {
+      "selectionId": "F29",
+      "taskId": "printing",
+      "title": "Printing",
+      "category": "Footage Editing",
+      "selectionTaskId": "reconstruct-footage-printing",
+      "reference": "./assets/media/asset-composition/printing/reference.mp4",
+      "referenceSha256": "4106896573923517cfcdbd2656dfac5915903c5d3d35f9131aa1d0e86c622212",
+      "referenceBytes": 4482447,
+      "poster": "./assets/media/asset-composition/printing/reference.jpg",
+      "posterSha256": "da487bc468c40a8556b020bf3ad4926c974bc51a4aaf738b6acd3224e20d2249",
+      "posterTime": null,
+      "resultStatus": "historical-unscored",
+      "note": "Preserves the previously published reference/output pair. Historical score and model attribution are withheld pending verification."
+    },
+    {
+      "selectionId": "F23",
+      "taskId": "magnific",
+      "title": "Magnific",
+      "category": "Footage Editing",
+      "selectionTaskId": "reconstruct-footage-magnific",
+      "reference": "./assets/media/selected-20261031/magnific/reference.mp4",
+      "referenceSha256": "13962a48ca0ddb199ef02698784d20a8a2321b4e516e38cd199e9f4be022ae08",
+      "referenceBytes": 8995914,
+      "poster": "./assets/media/selected-20261031/magnific/reference.webp",
+      "posterSha256": "9645c77e9e6f5078878fe2fef3b291ac5911d40f7496cdc440765252eb23d1e5",
+      "posterTime": 2.7,
+      "resultStatus": "forthcoming",
+      "note": "Full-length HD presentation from the approved source; original frame cadence and audio streams retained.",
+      "sourceSha256": "3df37f2d61e398628e6c221f4feeec7bf5c0ee14e95a1dd50e218549f84ba960",
+      "sourceDimensions": [
+        1920,
+        1080
+      ],
+      "webDimensions": [
+        1920,
+        1080
+      ],
+      "webFps": 30.0,
+      "webFrames": 450,
+      "encoding": "H.264 stream copy; faststart"
+    },
+    {
+      "selectionId": "F41",
+      "taskId": "washington",
+      "title": "Washington",
+      "category": "Footage Editing",
+      "selectionTaskId": "reconstruct-footage-washington",
+      "reference": "./assets/media/selected-20261031/washington/reference.mp4",
+      "referenceSha256": "54c778d7a8cb27ed9075245652584e90e59fb3408c126c472f66d755eb7c20fd",
+      "referenceBytes": 4849139,
+      "poster": "./assets/media/selected-20261031/washington/reference.webp",
+      "posterSha256": "de9bc253f41f48c9c667f28dd8fa59da5c3ae1aa322ae5b0ae272eee16aec518",
+      "posterTime": 6.572,
+      "resultStatus": "forthcoming",
+      "note": "Full-length HD presentation from the approved source; original frame cadence and audio streams retained.",
+      "sourceSha256": "fd29a58fd0c03afae8ffc3f73bb413b632b2ee0b419a81c77c6649926b8abe5a",
+      "sourceDimensions": [
+        1280,
+        720
+      ],
+      "webDimensions": [
+        1280,
+        720
+      ],
+      "webFps": 30.0,
+      "webFrames": 318,
+      "encoding": "H.264 stream copy; faststart"
+    },
+    {
+      "selectionId": "F02",
+      "taskId": "astra",
+      "title": "Astra",
+      "category": "Footage Editing",
+      "selectionTaskId": "reconstruct-footage-astra",
+      "reference": "./assets/media/selected-20261031/astra/reference.mp4",
+      "referenceSha256": "b5cb7e9bfdf413830dc3413ed108885552751c8a15365dd25584cec8dccf9158",
+      "referenceBytes": 14136574,
+      "poster": "./assets/media/selected-20261031/astra/reference.webp",
+      "posterSha256": "93e6981ed6001ccfc5b598a7925b56c3c60473b9e4913adcfceeeb2fd0c1bc45",
+      "posterTime": 12.559,
+      "resultStatus": "forthcoming",
+      "note": "Full-length HD presentation from the approved source; original frame cadence and audio streams retained.",
+      "sourceSha256": "43a85345fd61b6cc9528d4bbe2160db0624d9b5b345beb145bd1872045ca45ca",
+      "sourceDimensions": [
+        1920,
+        1080
+      ],
+      "webDimensions": [
+        1920,
+        1080
+      ],
+      "webFps": 60.0,
+      "webFrames": 1980,
+      "encoding": "H.264 stream copy; faststart"
+    },
+    {
+      "selectionId": "C04",
+      "taskId": "classroom-chain-reaction",
+      "title": "Classroom Chain Reaction",
+      "category": "3D Camerawork",
+      "selectionTaskId": "reconstruct-camera3d-education-classroom-incline-cart",
+      "reference": "./assets/media/selected-20261031/classroom-chain-reaction/reference.mp4",
+      "referenceSha256": "8baa557d5e5ff55d7431925fd71343ef4ca040ffe833df465ec4dbcbdffe9b3e",
+      "referenceBytes": 6283638,
+      "poster": "./assets/media/selected-20261031/classroom-chain-reaction/reference.webp",
+      "posterSha256": "dc8e8a20e78bc554f882ccb5f3115cddac21fd0ab24f9ea08a86f137efda43b5",
+      "posterTime": 6.08,
+      "resultStatus": "forthcoming",
+      "note": "Full-length HD presentation from the approved source; original frame cadence and audio streams retained.",
+      "sourceSha256": "ed6c151c708f2ae3debb348545af6a64653c02fd4415478c6272a5e9f73bf93e",
+      "sourceDimensions": [
+        1280,
+        720
+      ],
+      "webDimensions": [
+        1280,
+        720
+      ],
+      "webFps": 30.0,
+      "webFrames": 480,
+      "encoding": "H.264 CRF 20, 3000 kb/s VBV ceiling; faststart"
+    },
+    {
+      "selectionId": "C32",
+      "taskId": "pavilion-dragon-gate",
+      "title": "Pavilion / Dragon Gate",
+      "category": "3D Camerawork",
+      "selectionTaskId": "authoring-camera3d-20261029-storytelling-pavilion-dragon-gate",
+      "reference": "./assets/media/selected-20261031/pavilion-dragon-gate/reference.mp4",
+      "referenceSha256": "acc5f930cc0ac5624bc6132e88ebfcf0399f632b6f18bdb9c48f8d58ded35db3",
+      "referenceBytes": 7785238,
+      "poster": "./assets/media/selected-20261031/pavilion-dragon-gate/reference.webp",
+      "posterSha256": "eca46c517f39ca7fb27da4e5a95ef0c8d2b9b35755abddba4165f7ea56e24114",
+      "posterTime": 10.0,
+      "resultStatus": "forthcoming",
+      "note": "Full-length HD presentation from the approved source; original frame cadence and audio streams retained.",
+      "sourceSha256": "401f041e709d05f415d4a68177294b62b6af94625a69eb2f0c073e7ba5cd8f57",
+      "sourceDimensions": [
+        1280,
+        720
+      ],
+      "webDimensions": [
+        1280,
+        720
+      ],
+      "webFps": 30.0,
+      "webFrames": 600,
+      "encoding": "H.264 CRF 20, 3000 kb/s VBV ceiling; faststart"
+    },
+    {
+      "selectionId": "C06",
+      "taskId": "barbershop-opening-routine",
+      "title": "Barbershop / Opening Routine",
+      "category": "3D Camerawork",
+      "selectionTaskId": "reconstruct-camera3d-howto-barbershop-chair-adjust",
+      "reference": "./assets/media/selected-20261031/barbershop-opening-routine/reference.mp4",
+      "referenceSha256": "23ea8b5895f1160cb1b07d96f19812fa3ea09a41802b7bfcc0c52dddd8ef96c7",
+      "referenceBytes": 6234021,
+      "poster": "./assets/media/selected-20261031/barbershop-opening-routine/reference.webp",
+      "posterSha256": "ad4852c3afd6eb8e6de38d615fb289cd965c8d7c6a25031b99b0e3ba1dd55497",
+      "posterTime": 2.88,
+      "resultStatus": "forthcoming",
+      "note": "Full-length HD presentation from the approved source; original frame cadence and audio streams retained.",
+      "sourceSha256": "12aa2cfb9aedccc9eb789e20f017c76e8bca655959b9063e415f6602ad6ee497",
+      "sourceDimensions": [
+        1280,
+        720
+      ],
+      "webDimensions": [
+        1280,
+        720
+      ],
+      "webFps": 30.0,
+      "webFrames": 480,
+      "encoding": "H.264 CRF 20, 3000 kb/s VBV ceiling; faststart"
+    },
+    {
+      "selectionId": "C11",
+      "taskId": "self-tidying-kitchen",
+      "title": "Self-Tidying Kitchen",
+      "category": "3D Camerawork",
+      "selectionTaskId": "reconstruct-camera3d-promotion-flat-kitchen-sweep",
+      "reference": "./assets/media/selected-20261031/self-tidying-kitchen/reference.mp4",
+      "referenceSha256": "8887eb785651c215fccaa9a7a06cd37b4b3e5c3c9eaf0231e41435e35cb6dbce",
+      "referenceBytes": 7009323,
+      "poster": "./assets/media/selected-20261031/self-tidying-kitchen/reference.webp",
+      "posterSha256": "55c823575da4f75199f3c2ce3855a7b5b31dbced7104d8438387d085a3c78dfb",
+      "posterTime": 3.24,
+      "resultStatus": "forthcoming",
+      "note": "Full-length HD presentation from the approved source; original frame cadence and audio streams retained.",
+      "sourceSha256": "0b291b350ea9efd601fd2fcabdbff869bcc121317d9d710b6ce40efbea3e67a5",
+      "sourceDimensions": [
+        1280,
+        720
+      ],
+      "webDimensions": [
+        1280,
+        720
+      ],
+      "webFps": 30.0,
+      "webFrames": 540,
+      "encoding": "H.264 CRF 20, 3000 kb/s VBV ceiling; faststart"
+    },
+    {
+      "selectionId": "V18",
+      "taskId": "remake-3",
+      "title": "Remake 3",
+      "category": "Visual Recreation",
+      "selectionTaskId": "reconstruct-visual-remake-3-20261023",
+      "reference": "./assets/media/selected-20261031/remake-3/reference.mp4",
+      "referenceSha256": "3110659c9dde505cea4e5aaf40f3c8c3622e88d5151b1b0c528ab46eabd60e06",
+      "referenceBytes": 10491654,
+      "poster": "./assets/media/selected-20261031/remake-3/reference.webp",
+      "posterSha256": "70fa05912f59c9623cec6bbd53fd641b985e5f25a1c0f236f29511a02a69aca7",
+      "posterTime": 11.446,
+      "resultStatus": "forthcoming",
+      "note": "Full-length HD presentation from the approved source; original frame cadence and audio streams retained.",
+      "sourceSha256": "16756cd8db26b8584c1222cf7ad1c9c76a6ed9531106db3ef98f057dbd3ca3fb",
+      "sourceDimensions": [
+        1280,
+        720
+      ],
+      "webDimensions": [
+        1280,
+        720
+      ],
+      "webFps": 60.0,
+      "webFrames": 1804,
+      "encoding": "H.264 stream copy; faststart"
+    },
+    {
+      "selectionId": "V24",
+      "taskId": "xreels-horizon",
+      "title": "X-Reels / Horizon",
+      "category": "Visual Recreation",
+      "selectionTaskId": "reconstruct-visual-xreels-horizon",
+      "reference": "./assets/media/selected-20261031/xreels-horizon/reference.mp4",
+      "referenceSha256": "e297784645f61f77f3c738442c121433024d93e37c288208b803c77da05ab104",
+      "referenceBytes": 12466596,
+      "poster": "./assets/media/selected-20261031/xreels-horizon/reference.webp",
+      "posterSha256": "673671e96aa1cb893f2fab3209e2e0917269888fb55f68ffc461215595aec97a",
+      "posterTime": 3.6,
+      "resultStatus": "forthcoming",
+      "note": "Full-length HD presentation from the approved source; original frame cadence and audio streams retained.",
+      "sourceSha256": "c62257b469b0d1c1cc6d177909eea5fa2b4ccd998f587b66c26bbc78885b72cf",
+      "sourceDimensions": [
+        1920,
+        1080
+      ],
+      "webDimensions": [
+        1920,
+        1080
+      ],
+      "webFps": 25.0,
+      "webFrames": 500,
+      "encoding": "H.264 CRF 20, 4800 kb/s VBV ceiling; faststart"
+    },
+    {
+      "selectionId": "V29",
+      "taskId": "xreels-sketchday",
+      "title": "X-Reels / Sketchday",
+      "category": "Visual Recreation",
+      "selectionTaskId": "reconstruct-visual-xreels-sketchday",
+      "reference": "./assets/media/selected-20261031/xreels-sketchday/reference.mp4",
+      "referenceSha256": "45d4d45bbab9366cb8a5f5ccae913a63712441764cdace9c434f3d3d85649d08",
+      "referenceBytes": 28789630,
+      "poster": "./assets/media/selected-20261031/xreels-sketchday/reference.webp",
+      "posterSha256": "cd0f4dcb3b1ef0c4581aa0c14958dae16e76ae8b4eb1bc34a67f2f2189293dbb",
+      "posterTime": 14.053,
+      "resultStatus": "forthcoming",
+      "note": "Full-length HD presentation from the approved source; original frame cadence and audio streams retained.",
+      "sourceSha256": "b72daa37de6f5f8b7eb93ba80e4512184fc70032051d4b5127364dcebaa2e8c8",
+      "sourceDimensions": [
+        1920,
+        1080
+      ],
+      "webDimensions": [
+        1280,
+        720
+      ],
+      "webFps": 30.0,
+      "webFrames": 2342,
+      "encoding": "H.264 CRF 20, 3300 kb/s VBV ceiling; faststart"
+    },
+    {
+      "selectionId": "V17",
+      "taskId": "remake-2",
+      "title": "Remake 2",
+      "category": "Visual Recreation",
+      "selectionTaskId": "reconstruct-visual-remake-2-20261023",
+      "reference": "./assets/media/selected-20261031/remake-2/reference.mp4",
+      "referenceSha256": "4c9acf04d1010c1f53bdf1f133689d5895b2ed5f14872fba89109dec513bd875",
+      "referenceBytes": 2588364,
+      "poster": "./assets/media/selected-20261031/remake-2/reference.webp",
+      "posterSha256": "06f10f880a0c22889f09c222a5606ace3a07ead64a6798b949c155f5272869ad",
+      "posterTime": 12.137,
+      "resultStatus": "forthcoming",
+      "note": "Full-length HD presentation from the approved source; original frame cadence and audio streams retained.",
+      "sourceSha256": "dbc671f2923217161a9706266fa533a37c26f363a073d387d7208a9001056329",
+      "sourceDimensions": [
+        1280,
+        720
+      ],
+      "webDimensions": [
+        1280,
+        720
+      ],
+      "webFps": 60.0,
+      "webFrames": 1913,
+      "encoding": "H.264 stream copy; faststart"
+    }
+  ],
+  "mediaUpdated": "2026-11-03"
+}

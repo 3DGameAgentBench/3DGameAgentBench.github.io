@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="288" height="288" viewBox="0 0 288 288" fill="none" role="img" aria-labelledby="gab-title">
+  <title id="gab-title">3DGameAgentBench</title>
+  <!-- Outer diamond and the two ink bars follow the surrounding text colour so the
+       mark stays legible on both light and dark surfaces. The middle bar keeps the
+       benchmark cyan. -->
+  <rect x="62" y="62" width="164" height="164" transform="rotate(45 144 144)" fill="none" stroke="currentColor" stroke-width="9"/>
+  <rect x="112" y="124" width="16" height="40" fill="currentColor"/>
+  <rect x="136" y="108" width="16" height="72" fill="#009F98"/>
+  <rect x="160" y="92" width="16" height="104" fill="currentColor"/>
+</svg>

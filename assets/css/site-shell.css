@@ -1,0 +1,272 @@
+/* Shared website chrome. Every public page loads this after its content styles. */
+:root {
+  --ui-rule: color-mix(in srgb, var(--text) 9%, transparent);
+  --ui-radius: 8px;
+  --ui-media-radius: 10px;
+  --site-gutter: 52px;
+}
+
+/* Keep the logo, menu and actions in the same place when changing pages. */
+.site-header {
+  height: 80px;
+  background: var(--bg);
+  border-bottom: 1px solid transparent;
+  backdrop-filter: none;
+}
+.site-header.is-scrolled { height: 68px; background: var(--bg); border-bottom-color: var(--ui-rule); backdrop-filter: none; }
+.site-header .header-inner.wrap, body .site-footer.wrap {
+  width: calc(100% - var(--site-gutter) * 2);
+  max-width: var(--page-width);
+}
+.site-header .header-inner { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 24px; }
+.site-header .header-inner > .brand { margin: 0; justify-self: start; font: 500 var(--type-subtitle)/var(--leading-subtitle) var(--font); letter-spacing: -.01em; }
+.site-header .brand :is(img, .brand-mark) { width: 36px; height: 36px; }
+.site-header .brand .brand-mark { color: var(--text); }
+.site-header .reading-progress { display: none; }
+.site-header #navigation { gap: 8px; margin: 0; justify-self: center; }
+.site-header #navigation a { position: relative; padding: 9px 14px; border: 0; border-radius: var(--ui-radius); color: var(--muted); font: 400 var(--type-ui)/var(--leading-ui) var(--font); transition: color 180ms, background 180ms; }
+.site-header #navigation a::after { display: none; }
+.site-header #navigation a[aria-current] { color: var(--accent); background: var(--accent-tint); }
+.site-header #navigation a:hover { color: var(--accent); background: var(--hover); }
+.site-header .header-actions { gap: 6px; }
+.site-header .theme-toggle { width: 44px; height: 44px; border-radius: 50%; }
+.site-header .header-actions .header-icon-link {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--ui-radius);
+  color: var(--muted);
+}
+.site-header .header-actions .nav-paper { order: 3; }
+.header-icon-link svg { width: 18px; height: 18px; }
+.site-header .header-actions .header-icon-link:is(:hover, :focus-visible) { color: var(--accent); background: var(--hover); }
+.header-icon-link::after {
+  content: attr(data-tooltip);
+  position: absolute;
+  top: 100%;
+  right: 0;
+  z-index: 2;
+  padding: 4px 8px;
+  border: 1px solid var(--ui-rule);
+  border-radius: 6px;
+  background: var(--surface-raised);
+  color: var(--text);
+  font: 400 var(--type-meta)/var(--leading-meta) var(--font);
+  white-space: nowrap;
+  visibility: hidden;
+}
+/* Icons that already show a notice on click keep only that notice. */
+.header-icon-link[data-coming-soon]::after { content: none; }
+.header-icon-link:focus-visible::after { visibility: visible; }
+@media (hover: hover) { .header-icon-link:hover::after { visibility: visible; } }
+/* Brand mark: clickable, and enlarged in a centred overlay. */
+.brand-mark-zoom {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  cursor: zoom-in;
+  transition: background 140ms ease;
+}
+.brand-mark-zoom:hover { background: var(--hover); }
+.brand-mark-zoom:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.logo-zoom {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: color-mix(in srgb, var(--bg) 88%, transparent);
+  backdrop-filter: blur(6px);
+}
+.logo-zoom[hidden] { display: none; }
+.logo-zoom-art {
+  display: grid;
+  place-items: center;
+  width: min(56vmin, 420px);
+  height: min(56vmin, 420px);
+  padding: clamp(20px, 4vmin, 40px);
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  background: var(--surface-raised);
+  color: var(--text);
+  box-shadow: 0 30px 80px -30px rgb(0 0 0 / .35);
+}
+.logo-zoom-art svg { width: 100%; height: 100%; }
+/* School emblems are small source files, so the frame shrinks to fit instead of
+   cropping the artwork into a large empty plate. */
+.logo-zoom-art.is-bitmap {
+  width: auto;
+  height: auto;
+  min-width: min(40vmin, 260px);
+  min-height: min(40vmin, 260px);
+  padding: clamp(18px, 3vmin, 32px);
+  background: #fff;
+}
+.logo-zoom-art.is-bitmap img {
+  display: block;
+  width: min(38vmin, 260px);
+  height: min(38vmin, 260px);
+  object-fit: contain;
+  image-rendering: auto;
+}
+.logo-zoom-close {
+  position: absolute;
+  top: clamp(16px, 4vmin, 32px);
+  right: clamp(16px, 4vmin, 32px);
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: var(--surface-raised);
+  color: var(--text);
+  cursor: pointer;
+}
+.logo-zoom-close:hover { border-color: var(--accent); color: var(--accent); }
+.logo-zoom-close svg { width: 18px; height: 18px; }
+html.is-logo-zoomed, html.is-logo-zoomed body { overflow: hidden; }
+@media (prefers-reduced-motion: reduce) { .brand-mark-zoom { transition: none; } }
+
+/* "Coming soon" toast for header icons that have no destination yet. */
+.coming-soon-notice {
+  position: fixed;
+  top: var(--notice-y, 72px);
+  left: var(--notice-x, 12px);
+  z-index: 60;
+  padding: 8px 12px;
+  border: 1px solid var(--ui-rule);
+  border-radius: 8px;
+  background: var(--surface-raised);
+  color: var(--text);
+  font: 400 var(--type-meta)/var(--leading-meta) var(--font);
+  box-shadow: 0 10px 28px rgb(0 0 0 / .12);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-4px);
+  transition: opacity 140ms ease, transform 140ms ease, visibility 0s linear 140ms;
+}
+.coming-soon-notice.is-visible {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition-delay: 0s;
+}
+@media (prefers-reduced-motion: reduce) {
+  .coming-soon-notice { transition: none; }
+}
+/* Language toggle: a compact pill to the right of the theme switch. */
+.site-header .header-actions .lang-toggle {
+  order: 1;
+  flex: none;
+  min-width: 44px;
+  height: 36px;
+  margin: 0 2px;
+  padding: 0 10px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--muted);
+  font: 500 12px/1 var(--font);
+  letter-spacing: .02em;
+  cursor: pointer;
+  transition: border-color 140ms ease, color 140ms ease;
+}
+.site-header .header-actions .lang-toggle:hover { border-color: var(--accent); color: var(--accent); }
+.site-header .header-actions .lang-toggle[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); }
+.site-header .header-actions .lang-toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.site-header .menu-toggle { border: 0; border-radius: var(--ui-radius); }
+.site-header :is(a, button):focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+
+/* Primary actions have the same shape, spacing, weight and motion on every page. */
+body .button.button-primary, body .button.button-secondary {
+  min-height: 48px;
+  gap: 28px;
+  padding: 12px 20px;
+  border-radius: var(--ui-radius);
+  font: 500 var(--type-ui)/var(--leading-ui) var(--font);
+  letter-spacing: 0;
+  text-decoration: none;
+  transition: background 180ms, color 180ms, box-shadow 180ms;
+}
+body .button.button-primary { border: 0; background: var(--accent); color: var(--on-accent); box-shadow: none; }
+body .button.button-primary:hover { background: var(--accent); color: var(--on-accent); transform: none; box-shadow: 0 4px 14px -8px var(--accent); }
+body .button.button-secondary { border: 1px solid var(--line); background: var(--surface); color: var(--text); }
+body .button.button-secondary:hover { border-color: var(--accent); background: var(--hover); transform: none; }
+body .button svg { width: 20px; height: 20px; transition: transform 220ms var(--motion-ease); }
+body .button:hover svg { transform: translateX(4px); }
+body .button:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+
+/* Directory navigation uses the same selection and hover language as the header. */
+.catalog-directory .track-tabs button, .catalog-directory .form-filter { border: 0; border-radius: var(--ui-radius); }
+.catalog-directory .track-tabs button[aria-pressed="true"], .catalog-directory .form-filter[aria-pressed="true"] { border: 0; color: var(--accent); background: var(--accent-tint); }
+.catalog-directory .track-tabs button:hover, .catalog-directory .form-filter:hover { background: var(--hover); }
+.catalog-directory :is(.track-tabs button, .form-filter):focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.catalog-results .task-poster { border: 0; border-radius: var(--ui-media-radius); }
+.catalog-results .task-card:hover .task-poster, .catalog-results .task-card:focus-visible .task-poster { border: 0; }
+
+/* Footer rhythm is independent of the page's body class and content length. */
+body .site-footer.wrap { padding-block: 28px; gap: 30px; border-top: 1px solid var(--ui-rule); }
+body .site-footer .brand { font: 500 var(--type-subtitle)/var(--leading-subtitle) var(--font); }
+body .site-footer .brand :is(img, .brand-mark) { width: 24px; height: 24px; }
+body .site-footer .brand .brand-mark { color: var(--text); }
+.footer-contact { position: relative; display: inline-flex; }
+body .site-footer .contact-options { position: absolute; z-index: 25; left: var(--contact-offset, 0px); bottom: calc(100% + 14px); display: flex; flex-direction: column; align-items: stretch; gap: 10px; width: 292px; max-width: calc(100vw - 32px); padding: 18px; border: 1px solid var(--ui-rule); border-radius: 12px; background: var(--surface-raised); box-shadow: 0 12px 40px -12px #0003; color: var(--text); }
+body .site-footer .contact-options[hidden] { display: none; }
+.contact-caption { color: var(--muted); font: 400 var(--type-meta)/var(--leading-meta) var(--font); }
+body .site-footer .contact-address { color: var(--text); font: 500 var(--type-ui)/var(--leading-ui) var(--font); overflow-wrap: anywhere; }
+.contact-actions { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+body .site-footer .contact-actions :is(a, button) { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 0; border: 0; background: transparent; color: var(--accent); font: 400 var(--type-meta)/var(--leading-meta) var(--font); cursor: pointer; }
+.contact-actions svg { width: 12px; height: 12px; }
+body .site-footer .contact-actions :is(a, button):hover, body .site-footer .contact-address:hover { text-decoration: underline; text-underline-offset: 4px; }
+.footer-contact :is(a, button):focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 3px; }
+.contact-status { color: var(--muted); font: 400 var(--type-meta)/var(--leading-meta) var(--font); }
+.contact-status:empty { display: none; }
+.team-roster, .contribution-steps article { border-color: var(--ui-rule); }
+
+@media (min-width: 961px) and (max-width: 1100px) {
+  .site-header .header-inner { gap: 16px; }
+  .site-header #navigation { gap: 2px; }
+  .site-header #navigation a { padding-inline: 10px; }
+  .site-header .header-actions { gap: 8px; }
+}
+@media (max-width: 960px) {
+  .site-header .header-inner { display: flex; gap: 12px; }
+  .site-header .header-inner > .brand { margin-right: auto; }
+  .site-header .header-actions { gap: 4px; }
+  .site-header #navigation { gap: 4px; margin: 0; padding: 12px var(--site-gutter) 16px; border-bottom-color: var(--ui-rule); }
+  .site-header #navigation a { padding: 12px 14px; }
+  .site-header .header-actions :is(.theme-toggle, .header-icon-link) { width: 36px; height: 36px; }
+}
+@media (max-width: 800px) { :root { --site-gutter: 24px; } }
+@media (max-width: 560px) {
+  :root { --site-gutter: 20px; --ui-media-radius: 6px; }
+  .site-header, .site-header.is-scrolled { height: 64px; }
+  .site-header .header-inner { gap: 8px; }
+  .site-header .header-inner > .brand { gap: 6px; font-size: 18px; }
+  .site-header .brand img { width: 28px; height: 28px; }
+  body .site-footer.wrap { gap: 22px; }
+}
+@media (max-width: 360px) {
+  .site-header .header-inner.wrap { width: calc(100% - 28px); }
+  .site-header .header-actions { gap: 0; }
+}
+html[data-motion="off"] :is(.site-header #navigation a, .button, .button svg) { transition: none; }
+html[data-motion="off"] .button:hover svg { transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  .site-header #navigation a, body .button, body .button svg { transition: none; }
+  body .button:hover svg { transform: none; }
+}
+
+/* Short document pages keep the footer at the bottom of the window instead of mid-screen. */
+body.citation-page { display: flex; flex-direction: column; min-height: 100vh; min-height: 100svh; }
+body.citation-page > main { flex: 1 0 auto; }
