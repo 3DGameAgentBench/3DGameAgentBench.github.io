@@ -6,7 +6,7 @@ const root = document.documentElement;
 const ease = "cubic-bezier(.16,1,.3,1)";
 let preferred = true;
 try {
-  preferred = localStorage.getItem("frontiervideo.motion") !== "off";
+  preferred = localStorage.getItem("3dgameagentbench.motion") !== "off";
 } catch {
   /* Preference storage is optional. */
 }
@@ -273,7 +273,7 @@ export function initMotion() {
     preferred = !preferred;
     enabled = preferred && !reduced.matches;
     try {
-      localStorage.setItem("frontiervideo.motion", preferred ? "on" : "off");
+      localStorage.setItem("3dgameagentbench.motion", preferred ? "on" : "off");
     } catch {
       /* Storage is optional. */
     }

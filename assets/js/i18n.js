@@ -4,14 +4,22 @@ const COPY = {
   en: {
     "nav.home": "Home",
     "nav.team": "Team",
+    "hero.badge": "HardBench-Core v2 · 65 3D Games",
     "hero.subtitle.1": "Benchmarking Coding Agents on Iterative",
-    "hero.subtitle.2": "Multi-Turn Game Development",
+    "hero.subtitle.2": "Multi-Turn 3D Game Development",
+    "hero.lead": "Agents build and repeatedly evolve playable Three.js 3D games across 5–11 rounds in one codebase — verified in real browsers and scored with anti-gaming IRT-DW2 calibration.",
     "hero.leaderboard": "View leaderboard",
-    "hero.play": "Try the games",
+    "hero.play": "Play in Arena",
     "hero.github": "GitHub",
     "hero.paper": "Paper",
+    "hero.hud.drag": "Drag to orbit",
+    "hero.hud.engine": "Three.js · Live 3D",
+    "kpi.games": "Playable 3D games",
+    "kpi.atoms": "Atomic scoring checks",
+    "kpi.genres": "Official game genres",
+    "kpi.systems": "Systems in tech report",
     "leaderboard.title": "Leaderboard",
-    "leaderboard.intro": "Seven systems on 65 3D games, graded by 594 scoring points.",
+    "leaderboard.intro": "Seven flagship systems across 65 3D games and 594 atomic scoring checks. Click any column to re-rank.",
     "board.rank": "Rank",
     "board.model": "Model",
     "board.overall": "Overall",
@@ -19,32 +27,41 @@ const COPY = {
     "board.physics": "Physics & timing",
     "board.interaction": "Interaction",
     "board.render": "Rendering & UI",
-    "board.note":
-      "Overall is the IRT-DW2 score over 594 scoring points across 65 games, with hidden points weighted four times to resist overfitting to the visible set. Capability columns come from independent per-dimension IRT fits. Audio is measured on five points only and reported separately rather than ranked. The technical report covers all 17 evaluated systems.",
+    "board.note": "Overall reports IRT-DW2 over 594 atomic scoring points across 65 games, weighting hidden checks 4× and capping each game at 2.5% to prevent overfitting. Capability columns use independent per-dimension IRT fits. Audio (9 points) is reported separately. The full technical report covers all 17 evaluated systems.",
     "why.title": "Why 3DGameAgentBench",
-    "why.subtitle": "A user who keeps changing their mind. Verifiable results.",
-    "why.stat.rounds": "requirement rounds per task",
-    "why.stat.codebase": "codebase, every round",
-    "why.stat.scores": "scores per system",
-    "why.stat.dims": "scoring dimensions per round",
-    "why.card1.title": "Iterative, Not One-Shot",
-    "why.card2.title": "Behaviour, Not Diffs",
-    "why.card3.title": "Regressions Count",
-    "why.card4.title": "Score the Whole Trajectory",
-    "why.card1.body":
-      "Most agent benchmarks hand over one requirement document and score one final artifact. Here a task is a sequence of 4–8 user requests: build a 3D game, then add a combo system, change a scoring value, add a start screen and a countdown — all in the same project.",
-    "why.card2.body":
-      "Each round the harness opens the agent's game in a browser and checks pre-designed scoring points — \"clicking a mole adds 25 points\", \"the game ends when the countdown hits zero\". Same behaviour earns credit however the code is written.",
-    "why.card3.body":
-      "Each round is scored on new features (0.4), regressions in earlier features (0.4) and requested removals (0.2). Nothing hides behind a good final screenshot: the leaderboard reports a trajectory score over all rounds next to the final-state score.",
-    "why.card4.body":
-      "Results aggregate into a trajectory score and a final-state score for each \"model + CLI\" combination. Every task ships with its reference rounds and grading rubric, so the leaderboard is reproducible rather than anecdotal.",
-    "why.card1.more": "A running conversation",
-    "why.card2.more": "How scoring works",
-    "why.card3.more": "Trace versus final state",
-    "why.card4.more": "See the leaderboard",
+    "why.subtitle": "Built for real long-horizon game engineering, not one-shot demos.",
+    "why.stat.games": "playable 3D games",
+    "why.stat.atoms": "atomic scoring checks",
+    "why.stat.hidden": "hidden check weight",
+    "why.stat.genres": "official game genres",
+    "why.card1.label": "5–11 rounds",
+    "why.card1.title": "Multi-Turn Same-Codebase Evolution",
+    "why.card1.body": "Instead of scoring a one-shot prompt, each task unfolds over 5–11 consecutive feature requests on the same 3D game codebase — testing whether agents can extend systems cleanly without breaking what already works.",
+    "why.card1.more": "Long-horizon iteration",
+    "why.card2.label": "dual-track",
+    "why.card2.title": "Runtime & Source Dual-Track Verification",
+    "why.card2.body": "Games are launched and probed in headless Chromium for live interaction, physics, and visual HUD checks, paired with full-source verification for deep rule compliance — rewarding real behavior over brittle code diffs.",
+    "why.card2.more": "Behavior-first judging",
+    "why.card3.label": "IRT-DW2",
+    "why.card3.title": "Hidden-Weighted & Anti-Gaming Scoring",
+    "why.card3.body": "594 audited atomic checks combine 4× hidden weighting, difficulty-squared weighting, a 2.5% per-game cap, and 1PL IRT calibration — blocking shortcut gaming and keeping ~44 points of headroom for next-gen models.",
+    "why.card3.more": "Zero-drift calibration",
+    "why.card4.label": "4 dims · 9 genres",
+    "why.card4.title": "Diagnostic Multi-Dimensional Profiles",
+    "why.card4.body": "Independent per-dimension IRT separates strengths across Core Mechanics, Physics & Timing, Interaction, and Rendering & UI over 9 game genres — revealing sharp capability trade-offs hidden by a single headline score.",
+    "why.card4.more": "Explore the rankings",
+    "genres.label": "9 Official Genres",
+    "genre.1": "Action Adventure",
+    "genre.2": "Sports",
+    "genre.3": "Shooter & Combat",
+    "genre.4": "Exploration & Survival",
+    "genre.5": "Strategy & Command",
+    "genre.6": "Racing & Driving",
+    "genre.7": "Simulation & Tycoon",
+    "genre.8": "Puzzle",
+    "genre.9": "Casual & Rhythm",
     "community.title": "Community",
-    "community.intro": "Contact the team or join the Feishu group.",
+    "community.intro": "Reach the research team or join our Feishu group for updates and playable demos.",
     "community.feishu": "Feishu group",
     "community.qrTitle": "Scan to join the Feishu group",
     "footer.contact": "Contact",
@@ -78,14 +95,22 @@ const COPY = {
   zh: {
     "nav.home": "首页",
     "nav.team": "团队",
-    "hero.subtitle.1": "面向多轮迭代式游戏开发的",
+    "hero.badge": "HardBench-Core v2 · 65 款 3D 游戏",
+    "hero.subtitle.1": "面向多轮迭代式 3D 游戏开发的",
     "hero.subtitle.2": "编程智能体基准评测",
+    "hero.lead": "智能体需在同一代码库上历经 5–11 轮连续需求演进，打造可玩的 Three.js 3D 游戏——结合真实浏览器交互与源码双轨核验，并采用抗刷榜 IRT-DW2 口径计分。",
     "hero.leaderboard": "查看排行榜",
-    "hero.play": "试玩游戏",
+    "hero.play": "进入试玩竞技场",
     "hero.github": "GitHub",
     "hero.paper": "论文",
+    "hero.hud.drag": "拖拽旋转视角",
+    "hero.hud.engine": "Three.js · 实时 3D",
+    "kpi.games": "款可玩 3D 游戏",
+    "kpi.atoms": "条原子级评分点",
+    "kpi.genres": "大官方游戏品类",
+    "kpi.systems": "套完整评测系统",
     "leaderboard.title": "排行榜",
-    "leaderboard.intro": "七套系统在 65 款 3D 游戏上的成绩，由 594 个评分点判定。",
+    "leaderboard.intro": "七套代表性系统在 65 款 3D 游戏、594 条原子评分点上的成绩。点击任意能力列可即时重排。",
     "board.rank": "排名",
     "board.model": "模型",
     "board.overall": "总分",
@@ -93,32 +118,41 @@ const COPY = {
     "board.physics": "物理与时序",
     "board.interaction": "操作交互",
     "board.render": "画面与界面",
-    "board.note":
-      "总分为 IRT-DW2 口径，覆盖 65 款游戏的 594 个评分点，其中隐藏评分点权重为四倍，以抑制对可见题集的过拟合。能力列来自各维度独立拟合的 IRT 分数。音频仅有 5 个评分点，单独报告而不参与排名。完整结果见技术报告（共 17 套评测系统）。",
+    "board.note": "总分为 IRT-DW2 口径，覆盖 65 款游戏的 594 条原子评分点，其中隐藏评分点权重为 4×、单题权重上限 2.5% 以防过拟合。各能力列采用分维度独立 IRT 拟合。音频维度（9 条）因样本量小单独报告而不参与排名。完整技术报告涵盖全部 17 套评测系统。",
     "why.title": "为什么是 3DGameAgentBench",
-    "why.subtitle": "一个不断改主意的用户。可验证的结果。",
-    "why.stat.rounds": "每题的需求轮数",
-    "why.stat.codebase": "每轮都在同一份代码上",
-    "why.stat.scores": "每套系统的分数",
-    "why.stat.dims": "每轮的评分维度",
-    "why.card1.title": "多轮迭代，而非一次成稿",
-    "why.card2.title": "验证行为，而非比对代码",
-    "why.card3.title": "回归同样计入",
-    "why.card4.title": "对整条轨迹打分",
-    "why.card1.body":
-      "多数智能体基准只给一份需求文档、只看一个最终产物。这里的每道题是一串 4–8 轮的连续需求：先做出一个 3D 游戏，再加连击系统，再改数值，再加开始界面与倒计时——全部在同一个工程里完成。",
-    "why.card2.body":
-      "每轮结束后，评测框架会在浏览器里打开智能体写的游戏，逐条检查预先设计的评分点——例如「点击地鼠加 25 分」「倒计时归零游戏结束」。只要行为一致，代码怎么写都得分。",
-    "why.card3.body":
-      "每轮分别按新功能（0.4）、旧功能回归（0.4）、按要求删除（0.2）计分。漂亮的最终截图掩盖不了问题：排行榜同时给出全轮轨迹分与终态分。",
-    "why.card4.body":
-      "结果汇总为每个「模型 + CLI」组合的轨迹分与终态分。每道题都附带参考轮次与评分标准，因此排行榜可复现，而非口口相传。",
-    "why.card1.more": "一轮真实对话",
-    "why.card2.more": "评分如何工作",
-    "why.card3.more": "轨迹分与终态分",
-    "why.card4.more": "查看排行榜",
-    "community.title": "社区",
-    "community.intro": "联系团队或加入飞书交流群。",
+    "why.subtitle": "面向真实长程游戏工程，而非一次成稿的玩具演示。",
+    "why.stat.games": "款可玩 3D 游戏",
+    "why.stat.atoms": "条原子级评分点",
+    "why.stat.hidden": "隐藏评分点权重",
+    "why.stat.genres": "大官方游戏品类",
+    "why.card1.label": "5–11 轮演进",
+    "why.card1.title": "多轮同仓持续演进",
+    "why.card1.body": "告别“一份文档一次成稿”。每道题包含 5–11 轮连续递增的开发需求，智能体必须在同一份 3D 游戏代码库上不断扩展机制与界面，真正考验长程工程维护能力。",
+    "why.card1.more": "长程迭代开发",
+    "why.card2.label": "双轨核验",
+    "why.card2.title": "浏览器运行 + 源码双轨验证",
+    "why.card2.body": "在无头 Chromium 中真实拉起游戏，自动完成交互操作、状态抓取与视觉 HUD 检查，并结合全源码核验深度规则合规——只看真实行为，不绑死代码写法。",
+    "why.card2.more": "行为导向判定",
+    "why.card3.label": "IRT-DW2",
+    "why.card3.title": "隐藏加权与抗刷榜校准",
+    "why.card3.body": "594 条经多轮盲审清洗的原子评分点，叠加 4× 隐藏权重、难度平方加权、单题 2.5% 封顶与 1PL IRT 校准——有效阻断刷榜捷径，并为未来模型留出约 44 分演进空间。",
+    "why.card3.more": "零漂移科学计分",
+    "why.card4.label": "4 维度 · 9 品类",
+    "why.card4.title": "多维能力与全品类画像",
+    "why.card4.body": "通过分维度独立 IRT 拆解核心机制、物理时序、操作交互与画面 UI 四大能力，横跨 9 大官方游戏品类，让总分背后真实的模型偏科一目了然。",
+    "why.card4.more": "查看分维排名",
+    "genres.label": "覆盖 9 大游戏品类",
+    "genre.1": "动作冒险",
+    "genre.2": "体育竞技",
+    "genre.3": "射击战斗",
+    "genre.4": "探索生存",
+    "genre.5": "策略指挥",
+    "genre.6": "竞速驾驶",
+    "genre.7": "模拟经营",
+    "genre.8": "益智解谜",
+    "genre.9": "休闲与节奏",
+    "community.title": "社区与交流",
+    "community.intro": "联系研究团队，或加入飞书交流群获取最新进展与试玩入口。",
     "community.feishu": "飞书交流群",
     "community.qrTitle": "飞书扫码加入交流群",
     "footer.contact": "联系我们",
@@ -153,7 +187,6 @@ const COPY = {
 
 const STORAGE_KEY = "3dgameagentbench.lang";
 
-// Expose for modules that need a localised phrase before touching the DOM.
 globalThis.__siteI18n = { copy: COPY };
 
 function readSaved() {
@@ -171,17 +204,14 @@ function apply(lang) {
     const text = table[node.dataset.i18n];
     if (typeof text === "string") node.textContent = text;
   }
-  // Localised attributes for controls that describe themselves.
   for (const node of document.querySelectorAll("[data-i18n-aria]")) {
     const text = table[node.dataset.i18nAria];
     if (typeof text === "string") node.setAttribute("aria-label", text);
   }
-  // Native title tooltips (emblem thumbnails) follow the same switch.
   for (const node of document.querySelectorAll("[data-i18n-title]")) {
     const text = table[node.dataset.i18nTitle];
     if (typeof text === "string") node.setAttribute("title", text);
   }
-  // Hover tooltips are drawn from data-tooltip via CSS, so update the attribute.
   for (const node of document.querySelectorAll("[data-i18n-tooltip]")) {
     const text = table[node.dataset.i18nTooltip];
     if (typeof text === "string") node.setAttribute("data-tooltip", text);
@@ -194,8 +224,6 @@ function apply(lang) {
   }
 }
 
-// Default is English. The saved choice wins; the browser language is ignored so
-// the published site always opens in English until someone switches.
 let current = readSaved() || "en";
 apply(current);
 

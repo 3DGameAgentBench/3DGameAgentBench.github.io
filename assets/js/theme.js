@@ -1,6 +1,6 @@
 // Run before styles and first paint; a saved choice takes priority over the system.
 (() => {
-  const key = "frontiervideo.theme";
+  const key = "3dgameagentbench.theme";
   const system = matchMedia("(prefers-color-scheme: dark)");
   let choice;
   try {
@@ -12,7 +12,7 @@
     const theme = choice || (system.matches ? "dark" : "light");
     document.documentElement.classList.add("theme-changing");
     document.documentElement.dataset.theme = theme;
-    document.querySelector('meta[name="theme-color"]')?.setAttribute("content", theme === "dark" ? "#15191d" : "#f6f5f1");
+    document.querySelector('meta[name="theme-color"]')?.setAttribute("content", theme === "dark" ? "#141312" : "#faf9f5");
     // Dark-theme image sources default to the system query (no-JS case); follow the active theme instead.
     for (const source of document.querySelectorAll("source[data-theme-dark]")) source.media = theme === "dark" ? "all" : "not all";
     for (const button of document.querySelectorAll("[data-theme-toggle]")) {

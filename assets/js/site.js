@@ -90,8 +90,12 @@ if (comingSoon.length) {
     const words = phrase();
     notice.textContent = words.template(button.dataset.label || words.fallback);
     const rect = button.getBoundingClientRect();
-    notice.style.setProperty("--notice-x", `${Math.max(12, Math.round(rect.right - 190))}px`);
-    notice.style.setProperty("--notice-y", `${Math.round(rect.bottom + 8)}px`);
+    const x = Math.min(Math.max(12, Math.round(rect.right - 190)), Math.max(12, window.innerWidth - 220));
+    const y = rect.bottom + 48 > window.innerHeight
+      ? Math.max(12, Math.round(rect.top - 44))
+      : Math.round(rect.bottom + 8);
+    notice.style.setProperty("--notice-x", `${x}px`);
+    notice.style.setProperty("--notice-y", `${y}px`);
     notice.classList.add("is-visible");
     reset = setTimeout(() => notice.classList.remove("is-visible"), 2400);
   };
@@ -181,7 +185,7 @@ if (contact) {
   panel.className = "contact-options";
   panel.hidden = true;
   panel.setAttribute("role", "group");
-  panel.setAttribute("aria-label", "Email FrontierVideo");
+  panel.setAttribute("aria-label", "Email 3DGameAgentBench");
   panel.innerHTML = `<span class="contact-caption">Get in touch</span>
     <a class="contact-address"></a>
     <span class="contact-actions"><a class="contact-gmail" target="_blank" rel="noopener noreferrer">Open Gmail ${icon("north")}</a><button class="contact-copy" type="button">Copy email</button></span>

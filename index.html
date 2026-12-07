@@ -3,9 +3,9 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#f6f5f1" />
-    <script src="./assets/js/theme.js?v=emblems-20261128"></script>
-    <link rel="icon" href="./assets/brand/favicon.svg?v=gab1" type="image/svg+xml" />
+    <meta name="theme-color" content="#faf9f5" />
+    <script src="./assets/js/theme.js?v=claude-20261208"></script>
+    <link rel="icon" href="./assets/brand/favicon.svg?v=claude-20261208" type="image/svg+xml" />
     <link rel="icon" href="./assets/brand/favicon-32.png?v=gab1" sizes="32x32" type="image/png" />
     <link rel="icon" href="./assets/brand/favicon-16.png?v=gab1" sizes="16x16" type="image/png" />
     <link rel="apple-touch-icon" href="./assets/brand/apple-touch-icon.png?v=gab1" />
@@ -18,28 +18,29 @@
     />
     <link rel="stylesheet" href="./styles.css" />
     <link rel="stylesheet" href="./assets/css/motion.css" />
-    <link rel="stylesheet" href="./assets/css/editorial.css?v=brand-mark-20261207" />
-    <link rel="stylesheet" href="./assets/css/theme.css?v=dark-fix-20261207" />
-    <link rel="stylesheet" href="./assets/css/pages.css" />
-    <link rel="stylesheet" href="./assets/css/home.css?v=community-section-20261129" />
-    <link rel="stylesheet" href="./assets/css/site-shell.css?v=hint-20261208" />
-    <link rel="stylesheet" href="./assets/css/leaderboard.css?v=paper-20261207" />
-    <link rel="stylesheet" href="./assets/css/highlights.css?v=home-refine-20261128" />
-    <title>3DGameAgentBench: Benchmarking Coding Agents on Iterative Game Development</title>
-    <meta name="description" content="3DGameAgentBench benchmarks coding agents on multi-turn, iterative game development: agents build and repeatedly revise playable 3D games in one codebase, checked by task-local scoring points." />
+    <link rel="stylesheet" href="./assets/css/editorial.css?v=claude-20261208" />
+    <link rel="stylesheet" href="./assets/css/theme.css?v=claude-20261208" />
+    <link rel="stylesheet" href="./assets/css/pages.css?v=claude-20261208" />
+    <link rel="stylesheet" href="./assets/css/home.css?v=claude-20261208" />
+    <link rel="stylesheet" href="./assets/css/site-shell.css?v=claude-20261208" />
+    <link rel="stylesheet" href="./assets/css/leaderboard.css?v=claude-20261208" />
+    <link rel="stylesheet" href="./assets/css/highlights.css?v=claude-20261208" />
+    <title>3DGameAgentBench: Benchmarking Coding Agents on Iterative Multi-Turn 3D Game Development</title>
+    <meta name="description" content="3DGameAgentBench benchmarks coding agents on multi-turn, iterative 3D game development across 65 playable Three.js games and 594 atomic scoring points with IRT-DW2 calibration." />
     <link rel="canonical" href="https://3dgameagentbench.github.io/" />
     <meta name="robots" content="index, follow, max-image-preview:large" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="3DGameAgentBench" />
     <meta property="og:locale" content="en_US" />
     <meta property="og:url" content="https://3dgameagentbench.github.io/" />
-    <meta property="og:title" content="3DGameAgentBench: Benchmarking Coding Agents on Iterative Game Development" />
-    <meta property="og:description" content="Coding agents follow a user who keeps changing their mind: build and revise playable 3D games across multiple rounds in the same codebase." />
+    <meta property="og:title" content="3DGameAgentBench: Benchmarking Coding Agents on Iterative 3D Game Development" />
+    <meta property="og:description" content="Coding agents build and repeatedly evolve playable 3D games across 5–11 rounds in one codebase, scored by 594 atomic checks across 65 games." />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="3DGameAgentBench: Benchmarking Coding Agents on Iterative Game Development" />
-    <meta name="twitter:description" content="Coding agents follow a user who keeps changing their mind: build and revise playable 3D games across multiple rounds in the same codebase." />
-    <script type="module" src="./assets/js/site.js?v=notices-20261208"></script>
-    <script type="module" src="./assets/js/i18n.js?v=tooltips-20261208"></script>
+    <meta name="twitter:title" content="3DGameAgentBench: Benchmarking Coding Agents on Iterative 3D Game Development" />
+    <meta name="twitter:description" content="Coding agents build and repeatedly evolve playable 3D games across 5–11 rounds in one codebase, scored by 594 atomic checks across 65 games." />
+    <script type="module" src="./assets/js/site.js?v=claude-20261208"></script>
+    <script type="module" src="./assets/js/i18n.js?v=claude-20261208"></script>
+    <script type="module" src="./assets/js/home-interactive.js?v=claude-20261208"></script>
   </head>
   <body class="home-page">
     <svg
@@ -56,67 +57,11 @@
       <symbol id="i-play" viewBox="0 0 24 24">
         <path d="m9 5 11 7-11 7Z" />
       </symbol>
-      <symbol id="i-pause" viewBox="0 0 24 24">
-        <path d="M8 5v14M16 5v14" />
-      </symbol>
       <symbol id="i-close" viewBox="0 0 24 24">
         <path d="m6 6 12 12M6 18 18 6" />
       </symbol>
-      <symbol id="i-search" viewBox="0 0 24 24">
-        <circle cx="10.5" cy="10.5" r="6.5" />
-        <path d="m16 16 4 4" />
-      </symbol>
-      <symbol id="i-copy" viewBox="0 0 24 24">
-        <rect x="8" y="8" width="12" height="12" rx="1" />
-        <path d="M16 8V4H4v12h4" />
-      </symbol>
-      <symbol id="i-grid" viewBox="0 0 24 24">
-        <rect x="4" y="4" width="6" height="6" rx="1" />
-        <rect x="14" y="4" width="6" height="6" rx="1" />
-        <rect x="4" y="14" width="6" height="6" rx="1" />
-        <rect x="14" y="14" width="6" height="6" rx="1" />
-      </symbol>
-      <symbol id="i-visual" viewBox="0 0 24 24">
-        <rect x="3" y="5" width="18" height="14" rx="2" />
-        <path d="m10 9 5 3-5 3Z" />
-      </symbol>
-      <symbol id="i-footage" viewBox="0 0 24 24">
-        <rect x="3" y="5" width="18" height="14" rx="2" />
-        <path d="M7 5v14M17 5v14M3 10h4m-4 4h4m10-4h4m-4 4h4" />
-      </symbol>
-      <symbol id="i-motion" viewBox="0 0 24 24">
-        <path d="m12 3 9 5-9 5-9-5Zm-9 9 9 5 9-5m-18 5 9 5 9-5" />
-      </symbol>
-      <symbol id="i-camera3d" viewBox="0 0 24 24">
-        <path d="m12 5 6 3.5v7L12 19l-6-3.5v-7Zm-6 3.5 6 3.5 6-3.5M12 12v7" />
-        <path d="M4 5H2v4m18 10h2v-4" />
-      </symbol>
-      <symbol id="i-typography" viewBox="0 0 24 24">
-        <path d="M4 7V4h16v3M12 4v16m-4 0h8" />
-      </symbol>
-      <symbol id="i-data" viewBox="0 0 24 24">
-        <path d="M4 4v16h16M8 16v-4m5 4V9m5 7V5" />
-      </symbol>
-      <symbol id="i-ui" viewBox="0 0 24 24">
-        <rect x="3" y="4" width="18" height="16" rx="2" />
-        <path d="M3 9h18M8 9v11m4-7h5m-5 3h3" />
-      </symbol>
-      <symbol id="i-explainer" viewBox="0 0 24 24">
-        <rect x="3" y="4" width="7" height="7" rx="1" />
-        <rect x="14" y="13" width="7" height="7" rx="1" />
-        <path d="M14 7h4v6m-2-2 2 2 2-2M6 15v3h4" />
-      </symbol>
       <symbol id="i-menu" viewBox="0 0 24 24">
         <path d="M4 8h16M4 16h16" />
-      </symbol>
-      <symbol id="i-sound" viewBox="0 0 24 24">
-        <path d="m11 5-5 4H3v6h3l5 4ZM16 8c3 2 3 6 0 8M19 5c5 4 5 10 0 14" />
-      </symbol>
-      <symbol id="i-mute" viewBox="0 0 24 24">
-        <path d="m11 5-5 4H3v6h3l5 4ZM16 9l6 6m-6 0 6-6" />
-      </symbol>
-      <symbol id="i-expand" viewBox="0 0 24 24">
-        <path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5" />
       </symbol>
       <symbol id="i-qr" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="6" height="6" rx="1" fill="none" stroke="currentColor" stroke-width="1.6"/><rect x="14.5" y="3.5" width="6" height="6" rx="1" fill="none" stroke="currentColor" stroke-width="1.6"/><rect x="3.5" y="14.5" width="6" height="6" rx="1" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M14.5 14.5h2.5v2.5h-2.5zm4 0h2v2.5m-2 4h2v-2.5M14.5 20h2.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
       <symbol id="i-mail" viewBox="0 0 24 24"><path d="M3.5 6.5h17v11h-17z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="m4 7 8 6.2L20 7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
@@ -124,12 +69,6 @@
         <path
           d="M9 19c-4 1-4-2-6-2m13 5v-3.9c0-1 .1-1.4-.5-2 4-.4 6.5-1.9 6.5-5.8 0-1.4-.5-2.7-1.5-3.7.2-1 .2-2.1-.5-3.6-2 0-3.3.9-4 1.4a13 13 0 0 0-7 0C8.3 3.9 7 3 5 3c-.7 1.5-.7 2.6-.5 3.6C3.5 7.6 3 8.9 3 10.3c0 3.9 2.5 5.4 6.5 5.8-.6.6-.5 1-.5 2V22"
         />
-      </symbol>
-      <symbol id="i-frame-back" viewBox="0 0 24 24">
-        <path d="M5 5v14m13-14-10 7 10 7Z" />
-      </symbol>
-      <symbol id="i-frame-next" viewBox="0 0 24 24">
-        <path d="M19 5v14M6 5l10 7-10 7Z" />
       </symbol>
     </svg>
     <a href="#main" class="skip-link">Skip to content</a>
@@ -139,9 +78,9 @@
           ><span class="brand-mark-zoom" data-logo-zoom><svg class="brand-mark" viewBox="0 0 288 288" fill="none" aria-hidden="true" focusable="false">
             <rect x="62" y="62" width="164" height="164" transform="rotate(45 144 144)" stroke="currentColor" stroke-width="9"/>
             <rect x="112" y="124" width="16" height="40" fill="currentColor"/>
-            <rect x="136" y="108" width="16" height="72" fill="#009F98"/>
+            <rect x="136" y="108" width="16" height="72" fill="#D97757"/>
             <rect x="160" y="92" width="16" height="104" fill="currentColor"/>
-          </svg></span><span>3DGameAgent<span class="brand-video">Bench</span></span></a
+          </svg></span><span>3DGameAgent<span class="brand-accent">Bench</span></span></a
         >
         <nav id="navigation" aria-label="Main navigation">
           <a href="./" data-page="home" aria-current="page" data-i18n="nav.home">Home</a>
@@ -161,21 +100,56 @@
       <section class="hero" aria-labelledby="hero-title">
         <div class="wrap hero-grid">
           <div class="hero-copy">
+            <div class="hero-badge"><span class="hero-badge-dot" aria-hidden="true"></span><span data-i18n="hero.badge">HardBench-Core v2 · 65 3D Games</span></div>
             <div class="hero-main">
-            <h1 id="hero-title">
-              <span class="hero-title-name"><span class="hero-wordmark"><span class="hero-wordmark-frontier">3DGame</span><span class="hero-wordmark-video">AgentBench</span></span><span class="hero-title-colon">:</span></span>
-              <span class="hero-scrubber" aria-hidden="true"><span class="hero-scrubber-track"><span class="hero-scrubber-fill"></span><span class="hero-scrubber-head"></span></span></span>
-              <span class="hero-title-topic">
-                <span class="hero-title-phrase" data-i18n="hero.subtitle.1">Benchmarking Coding Agents on Iterative</span>
-                <span class="hero-title-phrase" data-i18n="hero.subtitle.2">Multi-Turn Game Development</span>
-              </span>
-            </h1>
+              <h1 id="hero-title">
+                <span class="hero-title-name"><span class="hero-wordmark"><span class="hero-wordmark-main">3DGame</span><span class="hero-wordmark-accent">AgentBench</span></span><span class="hero-title-colon">:</span></span>
+                <span class="hero-title-topic">
+                  <span class="hero-title-phrase" data-i18n="hero.subtitle.1">Benchmarking Coding Agents on Iterative</span>
+                  <span class="hero-title-phrase" data-i18n="hero.subtitle.2">Multi-Turn 3D Game Development</span>
+                </span>
+              </h1>
             </div>
+            <p class="hero-lead" data-i18n="hero.lead">Agents build and repeatedly evolve playable Three.js 3D games across 5–11 rounds in one codebase — verified in real browsers and scored with anti-gaming IRT-DW2 calibration.</p>
             <div class="hero-actions">
-              <a class="button button-primary" href="#leaderboard" data-i18n="hero.leaderboard">View leaderboard<svg aria-hidden="true"><use href="#i-arrow" /></svg></a>
-              <a class="button button-secondary" href="https://suyoumo.github.io/3DGameAgentBench_Guess_Arena_latest_publish/#/" target="_blank" rel="noopener noreferrer"> <svg aria-hidden="true"><use href="#i-play" /></svg><span data-i18n="hero.play">Try the games</span></a>
+              <a class="button button-primary" href="#leaderboard"><span data-i18n="hero.leaderboard">View leaderboard</span><svg aria-hidden="true"><use href="#i-arrow" /></svg></a>
+              <a class="button button-secondary" href="https://suyoumo.github.io/3DGameAgentBench_Guess_Arena_latest_publish/#/" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#i-play" /></svg><span data-i18n="hero.play">Play in Arena</span></a>
               <button class="hero-browse-link" type="button" data-coming-soon data-i18n-label="comingSoon.github" aria-label="GitHub repository, coming soon"><span class="hero-action-label"><svg aria-hidden="true"><use href="#i-github" /></svg><span data-i18n="hero.github">GitHub</span></span><svg aria-hidden="true"><use href="#i-north" /></svg></button>
               <button class="hero-browse-link" type="button" data-coming-soon data-i18n-label="comingSoon.paper" aria-label="Paper, coming soon"><span class="hero-action-label"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M8 13h8m-8 4h8" /></svg><span data-i18n="hero.paper">Paper</span></span><svg aria-hidden="true"><use href="#i-north" /></svg></button>
+            </div>
+          </div>
+          <div class="hero-visual" aria-label="Interactive 3D wireframe preview">
+            <div class="hero-canvas-header">
+              <span class="hero-canvas-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span>scene_harness · 60fps</span>
+              <span class="hero-canvas-status">IRT-DW2</span>
+            </div>
+            <div class="hero-canvas-wrap">
+              <canvas id="hero-3d-canvas"></canvas>
+              <div class="hero-canvas-hud">
+                <span class="hero-hud-pill" data-i18n="hero.hud.engine">Three.js · Live 3D</span>
+                <span class="hero-hud-pill" data-i18n="hero.hud.drag">Drag to orbit</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="wrap">
+          <div class="hero-kpi-bar">
+            <div class="hero-kpi-item">
+              <span class="hero-kpi-val">65</span>
+              <span class="hero-kpi-label" data-i18n="kpi.games">Playable 3D games</span>
+            </div>
+            <div class="hero-kpi-item">
+              <span class="hero-kpi-val">594</span>
+              <span class="hero-kpi-label" data-i18n="kpi.atoms">Atomic scoring checks</span>
+            </div>
+            <div class="hero-kpi-item">
+              <span class="hero-kpi-val">9</span>
+              <span class="hero-kpi-label" data-i18n="kpi.genres">Official game genres</span>
+            </div>
+            <div class="hero-kpi-item">
+              <span class="hero-kpi-val">17<span>+</span></span>
+              <span class="hero-kpi-label" data-i18n="kpi.systems">Systems in tech report</span>
             </div>
           </div>
         </div>
@@ -184,81 +158,81 @@
       <section class="leaderboard-section wrap section chapter" id="leaderboard" aria-labelledby="leaderboard-title">
         <div class="section-heading">
           <div class="chapter-title"><span class="chapter-index" aria-hidden="true">01</span><h2 id="leaderboard-title" data-i18n="leaderboard.title">Leaderboard</h2></div>
-          <p class="section-intro" data-i18n="leaderboard.intro">Seven systems on 65 3D games, graded by 594 scoring points.</p>
+          <p class="section-intro" data-i18n="leaderboard.intro">Seven flagship systems across 65 3D games and 594 atomic scoring checks. Click any column to re-rank.</p>
         </div>
         <div class="board-wrap" role="region" aria-label="HardBench-Core v2 rankings" tabindex="0">
           <table class="board-table">
             <caption class="sr-only">Models ranked by overall score on HardBench-Core v2 (IRT-DW2, 594 scoring points over 65 tasks), followed by the four capability dimensions.</caption>
-            <colgroup><col class="board-rank-col" /><col /><col class="board-overall-col" /><col /><col /><col /><col /></colgroup>
+            <colgroup><col class="board-rank-col" /><col class="board-model-col" /><col class="board-overall-col" /><col /><col /><col /><col /></colgroup>
             <thead>
               <tr>
                 <th scope="col"><span class="sr-only" data-i18n="board.rank">Rank</span></th>
                 <th scope="col" data-i18n="board.model">Model</th>
-                <th scope="col" class="board-overall-head" data-i18n="board.overall">Overall</th>
-                <th scope="col" data-i18n="board.core">Core mechanics</th>
-                <th scope="col" data-i18n="board.physics">Physics &amp; timing</th>
-                <th scope="col" data-i18n="board.interaction">Interaction</th>
-                <th scope="col" data-i18n="board.render">Rendering &amp; UI</th>
+                <th scope="col" class="board-overall-head" aria-sort="descending"><button type="button" class="board-sort-btn" data-sort-key="overall" aria-pressed="true"><span data-i18n="board.overall">Overall</span><span class="board-sort-arrow" aria-hidden="true">↓</span></button></th>
+                <th scope="col" aria-sort="none"><button type="button" class="board-sort-btn" data-sort-key="core" aria-pressed="false"><span data-i18n="board.core">Core mechanics</span><span class="board-sort-arrow" aria-hidden="true">↓</span></button></th>
+                <th scope="col" aria-sort="none"><button type="button" class="board-sort-btn" data-sort-key="physics" aria-pressed="false"><span data-i18n="board.physics">Physics &amp; timing</span><span class="board-sort-arrow" aria-hidden="true">↓</span></button></th>
+                <th scope="col" aria-sort="none"><button type="button" class="board-sort-btn" data-sort-key="interaction" aria-pressed="false"><span data-i18n="board.interaction">Interaction</span><span class="board-sort-arrow" aria-hidden="true">↓</span></button></th>
+                <th scope="col" aria-sort="none"><button type="button" class="board-sort-btn" data-sort-key="render" aria-pressed="false"><span data-i18n="board.render">Rendering &amp; UI</span><span class="board-sort-arrow" aria-hidden="true">↓</span></button></th>
               </tr>
             </thead>
             <tbody>
-              <tr class="board-row board-leader" data-vendor="openai">
+              <tr class="board-row board-leader" data-vendor="openai" data-overall="55.9" data-core="57.8" data-physics="54.7" data-interaction="54.2" data-render="63.1">
                 <td class="board-rank">01</td>
-                <th scope="row"><span class="board-model"><span class="board-mark"><img class="board-logo" src="./assets/models/logo-openai.png" alt="OpenAI logo" width="26" height="26" loading="lazy" decoding="async" /></span><span class="board-identity"><span class="board-name">GPT-6.2 Sol</span><span class="board-id">Codex</span></span></span></th>
+                <th scope="row"><span class="board-model"><span class="board-mark"><img class="board-logo" src="./assets/models/logo-openai.png" alt="OpenAI logo" width="26" height="26" loading="lazy" decoding="async" /></span><span class="board-identity"><span class="board-name">GPT-6.2 Sol</span><span class="board-id"><span class="board-id-badge">Codex</span></span></span></span></th>
                 <td class="board-overall"><span class="board-meter"><span class="board-score">55.9</span><span class="board-track" aria-hidden="true"><span style="width:55.9%"></span></span></span></td>
                 <td>57.8</td>
                 <td>54.7</td>
                 <td>54.2</td>
                 <td>63.1</td>
               </tr>
-              <tr class="board-row" data-vendor="openai">
+              <tr class="board-row" data-vendor="openai" data-overall="55.4" data-core="51.2" data-physics="52.7" data-interaction="54.9" data-render="67.6">
                 <td class="board-rank">02</td>
-                <th scope="row"><span class="board-model"><span class="board-mark"><img class="board-logo" src="./assets/models/logo-openai.png" alt="OpenAI logo" width="26" height="26" loading="lazy" decoding="async" /></span><span class="board-identity"><span class="board-name">GPT-6.2 Astra</span><span class="board-id">Codex</span></span></span></th>
+                <th scope="row"><span class="board-model"><span class="board-mark"><img class="board-logo" src="./assets/models/logo-openai.png" alt="OpenAI logo" width="26" height="26" loading="lazy" decoding="async" /></span><span class="board-identity"><span class="board-name">GPT-6.2 Astra</span><span class="board-id"><span class="board-id-badge">Codex</span></span></span></span></th>
                 <td class="board-overall"><span class="board-meter"><span class="board-score">55.4</span><span class="board-track" aria-hidden="true"><span style="width:55.4%"></span></span></span></td>
                 <td>51.2</td>
                 <td>52.7</td>
                 <td>54.9</td>
                 <td>67.6</td>
               </tr>
-              <tr class="board-row" data-vendor="claude">
+              <tr class="board-row" data-vendor="claude" data-overall="45.3" data-core="40.6" data-physics="48.7" data-interaction="41.3" data-render="58.4">
                 <td class="board-rank">03</td>
-                <th scope="row"><span class="board-model"><span class="board-mark"><img class="board-logo" src="./assets/models/logo-claude.png" alt="Anthropic logo" width="26" height="26" loading="lazy" decoding="async" /></span><span class="board-identity"><span class="board-name">Claude Opus 5.5</span><span class="board-id">Claude Code</span></span></span></th>
+                <th scope="row"><span class="board-model"><span class="board-mark"><img class="board-logo" src="./assets/models/logo-claude.png" alt="Anthropic logo" width="26" height="26" loading="lazy" decoding="async" /></span><span class="board-identity"><span class="board-name">Claude Opus 5.5</span><span class="board-id"><span class="board-id-badge">Claude Code</span></span></span></span></th>
                 <td class="board-overall"><span class="board-meter"><span class="board-score">45.3</span><span class="board-track" aria-hidden="true"><span style="width:45.3%"></span></span></span></td>
                 <td>40.6</td>
                 <td>48.7</td>
                 <td>41.3</td>
                 <td>58.4</td>
               </tr>
-              <tr class="board-row" data-vendor="openai">
+              <tr class="board-row" data-vendor="openai" data-overall="41.1" data-core="43.8" data-physics="33.8" data-interaction="45.4" data-render="42.8">
                 <td class="board-rank">04</td>
-                <th scope="row"><span class="board-model"><span class="board-mark"><img class="board-logo" src="./assets/models/logo-openai.png" alt="OpenAI logo" width="26" height="26" loading="lazy" decoding="async" /></span><span class="board-identity"><span class="board-name">GPT-6 Astra</span><span class="board-id">Codex</span></span></span></th>
+                <th scope="row"><span class="board-model"><span class="board-mark"><img class="board-logo" src="./assets/models/logo-openai.png" alt="OpenAI logo" width="26" height="26" loading="lazy" decoding="async" /></span><span class="board-identity"><span class="board-name">GPT-6 Astra</span><span class="board-id"><span class="board-id-badge">Codex</span></span></span></span></th>
                 <td class="board-overall"><span class="board-meter"><span class="board-score">41.1</span><span class="board-track" aria-hidden="true"><span style="width:41.1%"></span></span></span></td>
                 <td>43.8</td>
                 <td>33.8</td>
                 <td>45.4</td>
                 <td>42.8</td>
               </tr>
-              <tr class="board-row" data-vendor="openai">
+              <tr class="board-row" data-vendor="openai" data-overall="28.7" data-core="33.4" data-physics="23.0" data-interaction="23.4" data-render="44.6">
                 <td class="board-rank">05</td>
-                <th scope="row"><span class="board-model"><span class="board-mark"><img class="board-logo" src="./assets/models/logo-openai.png" alt="OpenAI logo" width="26" height="26" loading="lazy" decoding="async" /></span><span class="board-identity"><span class="board-name">GPT-5.6</span><span class="board-id">Codex</span></span></span></th>
+                <th scope="row"><span class="board-model"><span class="board-mark"><img class="board-logo" src="./assets/models/logo-openai.png" alt="OpenAI logo" width="26" height="26" loading="lazy" decoding="async" /></span><span class="board-identity"><span class="board-name">GPT-5.6</span><span class="board-id"><span class="board-id-badge">Codex</span></span></span></span></th>
                 <td class="board-overall"><span class="board-meter"><span class="board-score">28.7</span><span class="board-track" aria-hidden="true"><span style="width:28.7%"></span></span></span></td>
                 <td>33.4</td>
                 <td>23.0</td>
                 <td>23.4</td>
                 <td>44.6</td>
               </tr>
-              <tr class="board-row" data-vendor="claude">
+              <tr class="board-row" data-vendor="claude" data-overall="26.0" data-core="28.3" data-physics="22.9" data-interaction="22.2" data-render="35.5">
                 <td class="board-rank">06</td>
-                <th scope="row"><span class="board-model"><span class="board-mark"><img class="board-logo" src="./assets/models/logo-claude.png" alt="Anthropic logo" width="26" height="26" loading="lazy" decoding="async" /></span><span class="board-identity"><span class="board-name">Claude Opus 5</span><span class="board-id">Claude Code</span></span></span></th>
+                <th scope="row"><span class="board-model"><span class="board-mark"><img class="board-logo" src="./assets/models/logo-claude.png" alt="Anthropic logo" width="26" height="26" loading="lazy" decoding="async" /></span><span class="board-identity"><span class="board-name">Claude Opus 5</span><span class="board-id"><span class="board-id-badge">Claude Code</span></span></span></span></th>
                 <td class="board-overall"><span class="board-meter"><span class="board-score">26.0</span><span class="board-track" aria-hidden="true"><span style="width:26.0%"></span></span></span></td>
                 <td>28.3</td>
                 <td>22.9</td>
                 <td>22.2</td>
                 <td>35.5</td>
               </tr>
-              <tr class="board-row" data-vendor="kimi">
+              <tr class="board-row" data-vendor="kimi" data-overall="23.9" data-core="23.9" data-physics="15.2" data-interaction="33.8" data-render="36.0">
                 <td class="board-rank">07</td>
-                <th scope="row"><span class="board-model"><span class="board-mark"><img class="board-logo" src="./assets/models/logo-kimi.jpeg" alt="Kimi logo" width="26" height="26" loading="lazy" decoding="async" /></span><span class="board-identity"><span class="board-name">Kimi K3</span><span class="board-id">Kimi CLI</span></span></span></th>
+                <th scope="row"><span class="board-model"><span class="board-mark"><img class="board-logo" src="./assets/models/logo-kimi.jpeg" alt="Kimi logo" width="26" height="26" loading="lazy" decoding="async" /></span><span class="board-identity"><span class="board-name">Kimi K3</span><span class="board-id"><span class="board-id-badge">Kimi CLI</span></span></span></span></th>
                 <td class="board-overall"><span class="board-meter"><span class="board-score">23.9</span><span class="board-track" aria-hidden="true"><span style="width:23.9%"></span></span></span></td>
                 <td>23.9</td>
                 <td>15.2</td>
@@ -268,153 +242,163 @@
             </tbody>
           </table>
         </div>
-        <p class="board-note" data-i18n="board.note">Overall is the IRT-DW2 score over 594 scoring points across 65 games, with hidden points weighted four times to resist overfitting to the visible set. Capability columns come from independent per-dimension IRT fits. Audio is measured on five points only and reported separately rather than ranked. The technical report covers all 17 evaluated systems.</p>
+        <p class="board-note" data-i18n="board.note">Overall reports IRT-DW2 over 594 atomic scoring points across 65 games, weighting hidden checks 4× and capping each game at 2.5% to prevent overfitting. Capability columns use independent per-dimension IRT fits. Audio (9 points) is reported separately. The full technical report covers all 17 evaluated systems.</p>
       </section>
 
-      <!-- Why 3DGameAgentBench: the evaluation claims, mirroring the project README. Keep numbers in step with the published runs. -->
+      <!-- Why 3DGameAgentBench: aligned with HardBench-Core v2 actual evaluation stack -->
       <section class="highlights wrap section chapter" id="highlights" aria-labelledby="highlights-title">
         <div class="hl-head">
           <div class="hl-title section-heading">
             <span class="chapter-index" aria-hidden="true">02</span>
             <h2 id="highlights-title" data-i18n="why.title">Why 3DGameAgentBench</h2>
-            <p class="section-intro" data-i18n="why.subtitle">A user who keeps changing their mind. Verifiable results.</p>
+            <p class="section-intro" data-i18n="why.subtitle">Built for real long-horizon game engineering, not one-shot demos.</p>
           </div>
           <dl class="hl-stats">
-            <div><dt data-i18n="why.stat.rounds">requirement rounds per task</dt><dd>4<small>–8</small></dd></div>
-            <div><dt data-i18n="why.stat.codebase">codebase, every round</dt><dd>1</dd></div>
-            <div><dt data-i18n="why.stat.scores">scores per system</dt><dd>2</dd></div>
-            <div><dt data-i18n="why.stat.dims">scoring dimensions per round</dt><dd>3</dd></div>
+            <div><dt data-i18n="why.stat.games">playable 3D games</dt><dd>65</dd></div>
+            <div><dt data-i18n="why.stat.atoms">atomic scoring checks</dt><dd>594</dd></div>
+            <div><dt data-i18n="why.stat.hidden">hidden check weight</dt><dd>4<small>×</small></dd></div>
+            <div><dt data-i18n="why.stat.genres">official game genres</dt><dd>9</dd></div>
           </dl>
         </div>
         <ol class="hl-grid">
           <li class="hl-card">
-            <div class="hl-stage" aria-hidden="true"><span class="hl-index">01</span><span class="hl-label">4–8 rounds</span>
-              <svg class="hl-art hl-art--forms" viewBox="0 0 176 88" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round">
+            <div class="hl-stage" aria-hidden="true"><span class="hl-index">01</span><span class="hl-label" data-i18n="why.card1.label">5–11 rounds</span>
+              <svg class="hl-art hl-art--forms" viewBox="0 0 176 88" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round">
                 <g class="hl-tiles">
-                  <g><rect class="hl-tile" x="1" y="6" width="27" height="36" rx="5" /><rect x="7" y="23" width="8" height="8" rx="1.5" /><circle class="hl-accent" cx="19" cy="21" r="4" /></g>
-                  <g><rect class="hl-tile" x="38" y="6" width="27" height="36" rx="5" /><rect x="43" y="17" width="17" height="14" rx="2" /><path d="M43 21h17M43 27h17" opacity=".55" /><path class="hl-accent" d="M51.5 13v22" stroke-dasharray="2 2" /></g>
-                  <g><rect class="hl-tile" x="75" y="6" width="27" height="36" rx="5" /><path class="hl-accent" d="M80 31c4-14 13 2 17-12" /><circle cx="80" cy="31" r="1.8" fill="currentColor" stroke="none" /><circle cx="97" cy="19" r="1.8" fill="currentColor" stroke="none" /></g>
-                  <g><rect class="hl-tile" x="112" y="6" width="27" height="36" rx="5" /><rect x="116" y="19" width="12" height="10" rx="2" /><path class="hl-accent" d="m128 22 6-3.5v11l-6-3.5" /></g>
-                  <g class="hl-iris"><rect class="hl-tile" x="149" y="6" width="27" height="36" rx="5" /><rect x="155" y="14" width="15" height="20" rx="2" /><path d="M158.5 20h8M158.5 24h8M158.5 28h5" /></g>
+                  <g><rect class="hl-tile" x="2" y="10" width="28" height="36" rx="6" /><rect x="9" y="24" width="10" height="10" rx="2" /><circle class="hl-accent" cx="21" cy="21" r="3.5" /></g>
+                  <g><rect class="hl-tile" x="39" y="10" width="28" height="36" rx="6" /><path class="hl-accent" d="M45 34c4-12 12 2 16-12" /><circle cx="45" cy="34" r="1.8" fill="currentColor" stroke="none" /><circle cx="61" cy="22" r="1.8" fill="currentColor" stroke="none" /></g>
+                  <g><rect class="hl-tile" x="76" y="10" width="28" height="36" rx="6" /><rect x="82" y="20" width="16" height="12" rx="2" /><path d="M82 25h16" opacity=".55" /><path class="hl-accent" d="M90 16v20" stroke-dasharray="2 2" /></g>
+                  <g><rect class="hl-tile" x="113" y="10" width="28" height="36" rx="6" /><path d="M120 22h14M120 28h10M120 34h12" /><circle class="hl-accent" cx="134" cy="34" r="2.5" /></g>
+                  <g class="hl-iris"><rect class="hl-tile" x="150" y="10" width="25" height="36" rx="6" /><path class="hl-accent" d="m157 28 4 4 7-9" stroke-width="1.7" /></g>
                 </g>
-                <path class="hl-accent" d="M2 64h136" opacity=".7" />
-                <path class="hl-iris" d="M150 64h25" opacity=".7" />
-                <text class="hl-tag" x="70" y="80" text-anchor="middle">the same codebase, round after round</text>
+                <path class="hl-accent" d="M4 62h168" opacity=".75" />
+                <circle class="hl-fill" cx="162" cy="62" r="3.5" />
+                <text class="hl-tag" x="88" y="79" text-anchor="middle">one evolving 3D codebase</text>
               </svg>
             </div>
-            <h3 data-i18n="why.card1.title">Iterative, Not One-Shot</h3>
-            <p class="hl-body" data-i18n="why.card1.body">Most agent benchmarks hand over one requirement document and score one final artifact. Here a task is a sequence of 4–8 user requests: build a 3D game, then add a combo system, change a scoring value, add a start screen and a countdown — all in the same project.</p>
-            <span class="hl-more" aria-hidden="true" data-i18n="why.card1.more">A running conversation<svg><use href="#i-arrow" /></svg></span>
+            <h3 data-i18n="why.card1.title">Multi-Turn Same-Codebase Evolution</h3>
+            <p class="hl-body" data-i18n="why.card1.body">Instead of scoring a one-shot prompt, each task unfolds over 5–11 consecutive feature requests on the same 3D game codebase — testing whether agents can extend systems cleanly without breaking what already works.</p>
+            <span class="hl-more" aria-hidden="true"><span data-i18n="why.card1.more">Long-horizon iteration</span><svg><use href="#i-arrow" /></svg></span>
           </li>
           <li class="hl-card">
-            <div class="hl-stage" aria-hidden="true"><span class="hl-index">02</span><span class="hl-label">per scoring point</span>
-              <svg class="hl-art hl-art--object" viewBox="0 0 176 88" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round">
-              <rect x="8" y="8" width="160" height="72" rx="6" opacity=".55" />
-              <path class="hl-accent" d="M32 62C62 20 104 18 138 36" stroke-dasharray="2 4" />
-              <circle cx="32" cy="62" r="2" fill="currentColor" opacity=".5" />
-              <circle cx="84" cy="27" r="2" fill="currentColor" opacity=".5" />
-              <circle cx="32" cy="62" r="9" opacity=".22" />
-              <rect x="40" y="48" width="14" height="14" rx="2" opacity=".5" />
-              <g class="hl-object">
-                <rect class="hl-accent" x="125" y="23" width="26" height="26" rx="3" stroke-dasharray="3 3" />
-                <circle class="hl-fill" cx="138" cy="36" r="8" />
-                <text class="hl-tag" x="125" y="18">#03</text>
-              </g>
-            </svg>
+            <div class="hl-stage" aria-hidden="true"><span class="hl-index">02</span><span class="hl-label" data-i18n="why.card2.label">dual-track</span>
+              <svg class="hl-art hl-art--object" viewBox="0 0 176 88" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="8" y="10" width="160" height="68" rx="8" opacity=".55" />
+                <path d="M8 24h160" opacity=".35" />
+                <circle cx="18" cy="17" r="2" fill="currentColor" stroke="none" opacity=".5" />
+                <circle cx="26" cy="17" r="2" fill="currentColor" stroke="none" opacity=".5" />
+                <path class="hl-accent" d="M28 60C58 26 98 26 132 44" stroke-dasharray="3 3" />
+                <rect x="22" y="48" width="16" height="14" rx="3" opacity=".65" />
+                <g class="hl-object">
+                  <rect class="hl-accent" x="122" y="32" width="28" height="26" rx="5" />
+                  <circle class="hl-fill" cx="136" cy="45" r="7" />
+                  <text class="hl-tag" x="123" y="22">PASS</text>
+                </g>
+              </svg>
             </div>
-            <h3 data-i18n="why.card2.title">Behaviour, Not Diffs</h3>
-            <p class="hl-body" data-i18n="why.card2.body">Each round the harness opens the agent's game in a browser and checks pre-designed scoring points — "clicking a mole adds 25 points", "the game ends when the countdown hits zero". Same behaviour earns credit however the code is written.</p>
-            <span class="hl-more" aria-hidden="true" data-i18n="why.card2.more">How scoring works<svg><use href="#i-arrow" /></svg></span>
+            <h3 data-i18n="why.card2.title">Runtime &amp; Source Dual-Track Verification</h3>
+            <p class="hl-body" data-i18n="why.card2.body">Games are launched and probed in headless Chromium for live interaction, physics, and visual HUD checks, paired with full-source verification for deep rule compliance — rewarding real behavior over brittle code diffs.</p>
+            <span class="hl-more" aria-hidden="true"><span data-i18n="why.card2.more">Behavior-first judging</span><svg><use href="#i-arrow" /></svg></span>
           </li>
           <li class="hl-card">
-            <div class="hl-stage" aria-hidden="true"><span class="hl-index">03</span><span class="hl-label">per round</span>
-              <svg class="hl-art hl-art--probe" viewBox="0 0 176 88" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round">
-              <g opacity=".75">
-                <rect x="8" y="8" width="34" height="32" rx="3" />
-                <rect x="50" y="8" width="34" height="32" rx="3" />
-                <rect x="92" y="8" width="34" height="32" rx="3" />
-                <rect x="134" y="8" width="34" height="32" rx="3" />
-              </g>
-              <circle cx="61" cy="25" r="5" opacity=".7" /><path d="M76 19v6m3-6v6" opacity=".7" />
-              <circle cx="109" cy="25" r="5" stroke-dasharray="2 2" opacity=".4" /><circle class="hl-miss" cx="117" cy="30" r="5" />
-              <circle class="hl-fill" cx="151" cy="25" r="5" />
-              <text class="hl-tag" x="25" y="52" text-anchor="middle">round 1</text>
-              <text class="hl-tag" x="67" y="52" text-anchor="middle">round 2</text>
-              <text class="hl-tag" x="109" y="52" text-anchor="middle">round 3</text>
-              <text class="hl-tag" x="151" y="52" text-anchor="middle">round 4</text>
-              <g class="hl-verdicts" stroke-width="1.6">
-                <path class="hl-check" d="m21 64 4 4 7-8" />
-                <path class="hl-x" d="m63 64 8 8m0-8-8 8" />
-                <path class="hl-x" d="m105 64 8 8m0-8-8 8" />
-                <path class="hl-check" d="m146 68 4 4 7-8" />
-              </g>
-            </svg>
+            <div class="hl-stage" aria-hidden="true"><span class="hl-index">03</span><span class="hl-label" data-i18n="why.card3.label">IRT-DW2</span>
+              <svg class="hl-art hl-art--probe" viewBox="0 0 176 88" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M16 68h144" opacity=".4" />
+                <path d="M16 14v54" opacity=".4" />
+                <path class="hl-accent" d="M20 62C56 60 76 48 92 34C108 20 128 16 156 14" stroke-width="1.8" />
+                <g class="hl-verdicts">
+                  <circle class="hl-fill" cx="48" cy="56" r="4" />
+                  <circle class="hl-fill" cx="88" cy="38" r="4.5" />
+                  <circle class="hl-fill" cx="124" cy="20" r="5" />
+                  <circle class="hl-fill" cx="150" cy="15" r="4" />
+                </g>
+                <text class="hl-tag" x="124" y="52">Hidden 4×</text>
+                <text class="hl-tag" x="124" y="63">Cap ≤ 2.5%</text>
+              </svg>
             </div>
-            <h3 data-i18n="why.card3.title">Regressions Count</h3>
-            <p class="hl-body" data-i18n="why.card3.body">Each round is scored on new features (0.4), regressions in earlier features (0.4) and requested removals (0.2). Nothing hides behind a good final screenshot: the leaderboard reports a trajectory score over all rounds next to the final-state score.</p>
-            <span class="hl-more" aria-hidden="true" data-i18n="why.card3.more">Trace versus final state<svg><use href="#i-arrow" /></svg></span>
+            <h3 data-i18n="why.card3.title">Hidden-Weighted &amp; Anti-Gaming Scoring</h3>
+            <p class="hl-body" data-i18n="why.card3.body">594 audited atomic checks combine 4× hidden weighting, difficulty-squared weighting, a 2.5% per-game cap, and 1PL IRT calibration — blocking shortcut gaming and keeping ~44 points of headroom for next-gen models.</p>
+            <span class="hl-more" aria-hidden="true"><span data-i18n="why.card3.more">Zero-drift calibration</span><svg><use href="#i-arrow" /></svg></span>
           </li>
           <li class="hl-card">
-            <div class="hl-stage" aria-hidden="true"><span class="hl-index">04</span><span class="hl-label">per model + CLI</span>
-              <svg class="hl-art hl-art--diagnose" viewBox="0 0 176 88" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round">
-              <text class="hl-tag" x="8" y="21">Final state</text>
-              <text class="hl-tag" x="8" y="39">Trajectory</text>
-              <text class="hl-tag" x="8" y="57">Regressions</text>
-              <text class="hl-tag" x="8" y="75">Cleanup</text>
-              <g stroke-width="5" opacity=".16"><path d="M66 18h100M66 36h100M66 54h100M66 72h100" /></g>
-              <g class="hl-bars" stroke-width="5">
-                <path class="hl-fillbar" d="M66 18h74" />
-                <path class="hl-fillbar" d="M66 36h80" />
-                <path class="hl-fillbar" d="M66 54h86" />
-                <path class="hl-fillbar hl-weak" d="M66 72h40" />
-              </g>
-              <path class="hl-miss" d="M112 66v12" stroke-dasharray="2 2" />
-            </svg>
+            <div class="hl-stage" aria-hidden="true"><span class="hl-index">04</span><span class="hl-label" data-i18n="why.card4.label">4 dims · 9 genres</span>
+              <svg class="hl-art hl-art--diagnose" viewBox="0 0 176 88" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round">
+                <text class="hl-tag" x="8" y="21">Core</text>
+                <text class="hl-tag" x="8" y="39">Physics</text>
+                <text class="hl-tag" x="8" y="57">Input</text>
+                <text class="hl-tag" x="8" y="75">Render</text>
+                <g stroke-width="5.5" opacity=".16"><path d="M56 18h110M56 36h110M56 54h110M56 72h110" /></g>
+                <g class="hl-bars" stroke-width="5.5">
+                  <path class="hl-fillbar" d="M56 18h78" />
+                  <path class="hl-fillbar" d="M56 36h70" />
+                  <path class="hl-fillbar" d="M56 54h84" />
+                  <path class="hl-fillbar hl-weak" d="M56 72h96" />
+                </g>
+              </svg>
             </div>
-            <h3 data-i18n="why.card4.title">Score the Whole Trajectory</h3>
-            <p class="hl-body" data-i18n="why.card4.body">Results aggregate into a trajectory score and a final-state score for each "model + CLI" combination. Every task ships with its reference rounds and grading rubric, so the leaderboard is reproducible rather than anecdotal.</p>
-            <span class="hl-more" aria-hidden="true" data-i18n="why.card4.more">See the leaderboard<svg><use href="#i-arrow" /></svg></span>
+            <h3 data-i18n="why.card4.title">Diagnostic Multi-Dimensional Profiles</h3>
+            <p class="hl-body" data-i18n="why.card4.body">Independent per-dimension IRT separates strengths across Core Mechanics, Physics &amp; Timing, Interaction, and Rendering &amp; UI over 9 game genres — revealing sharp capability trade-offs hidden by a single headline score.</p>
+            <span class="hl-more" aria-hidden="true"><span data-i18n="why.card4.more">Explore the rankings</span><svg><use href="#i-arrow" /></svg></span>
           </li>
         </ol>
+        <div class="genre-strip" aria-label="Game genres covered">
+          <span class="genre-strip-label" data-i18n="genres.label">9 Official Genres</span>
+          <ul class="genre-pills">
+            <li data-i18n="genre.1">Action Adventure</li>
+            <li data-i18n="genre.2">Sports</li>
+            <li data-i18n="genre.3">Shooter &amp; Combat</li>
+            <li data-i18n="genre.4">Exploration &amp; Survival</li>
+            <li data-i18n="genre.5">Strategy &amp; Command</li>
+            <li data-i18n="genre.6">Racing &amp; Driving</li>
+            <li data-i18n="genre.7">Simulation &amp; Tycoon</li>
+            <li data-i18n="genre.8">Puzzle</li>
+            <li data-i18n="genre.9">Casual &amp; Rhythm</li>
+          </ul>
+        </div>
       </section>
 
       <section class="community-section wrap section chapter" id="community" aria-labelledby="community-title">
-        <div class="section-heading"><div class="chapter-title"><span class="chapter-index" aria-hidden="true">03</span><h2 id="community-title" data-i18n="community.title">Community</h2></div><p class="section-intro" data-i18n="community.intro">Contact the team or join the Feishu group.</p></div>
-        <ul class="community-links">
-          <li><a href="mailto:xyh920691910@outlook.com"><svg aria-hidden="true"><use href="#i-mail" /></svg>xyh920691910@outlook.com</a></li>
-          <li class="community-qr-host">
-            <button type="button" aria-expanded="false" aria-controls="home-feishu-qr"><svg aria-hidden="true"><use href="#i-qr" /></svg data-i18n="community.feishu">飞书交流群</button>
-            <div class="community-qr" id="home-feishu-qr" role="group" aria-label="飞书交流群二维码">
-              <img src="./assets/community/feishu-qr.png" width="400" height="400" alt="飞书交流群二维码" loading="lazy" decoding="async" />
-              <p class="community-qr-title" data-i18n="community.qrTitle">飞书扫码加入交流群</p>
-            </div>
-          </li>
-        </ul>
+        <div class="community-card">
+          <div class="section-heading" style="margin-bottom:0">
+            <div class="chapter-title"><span class="chapter-index" aria-hidden="true">03</span><h2 id="community-title" data-i18n="community.title">Community</h2></div>
+            <p class="section-intro" data-i18n="community.intro">Reach the research team or join our Feishu group for updates and playable demos.</p>
+          </div>
+          <ul class="community-links">
+            <li><a href="mailto:xyh920691910@outlook.com"><svg aria-hidden="true"><use href="#i-mail" /></svg>xyh920691910@outlook.com</a></li>
+            <li class="community-qr-host">
+              <button type="button" aria-expanded="false" aria-controls="home-feishu-qr"><svg aria-hidden="true"><use href="#i-qr" /></svg><span data-i18n="community.feishu">Feishu group</span></button>
+              <div class="community-qr" id="home-feishu-qr" role="group" aria-label="飞书交流群二维码">
+                <img src="./assets/community/feishu-qr.png" width="400" height="400" alt="飞书交流群二维码" loading="lazy" decoding="async" />
+                <p class="community-qr-title" data-i18n="community.qrTitle">Scan to join the Feishu group</p>
+              </div>
+            </li>
+          </ul>
+        </div>
       </section>
     </main>
 
-
     <footer class="site-footer wrap">
-
       <a class="brand" href="./"
         ><span class="brand-mark-zoom" data-logo-zoom><svg class="brand-mark" viewBox="0 0 288 288" fill="none" aria-hidden="true" focusable="false">
             <rect x="62" y="62" width="164" height="164" transform="rotate(45 144 144)" stroke="currentColor" stroke-width="9"/>
             <rect x="112" y="124" width="16" height="40" fill="currentColor"/>
-            <rect x="136" y="108" width="16" height="72" fill="#009F98"/>
+            <rect x="136" y="108" width="16" height="72" fill="#D97757"/>
             <rect x="160" y="92" width="16" height="104" fill="currentColor"/>
-          </svg></span><span>3DGameAgentBench</span></a
+          </svg></span><span>3DGameAgent<span class="brand-accent">Bench</span></span></a
       >
       <p>3DGameAgentBench Team</p>
       <div>
         <a href="mailto:xyh920691910@outlook.com" data-i18n="footer.contact">Contact</a>
-        <a
-          href="https://github.com/3DGameAgentBench"
-          target="_blank"
-          rel="noopener noreferrer"
-          >GitHub ↗</a
-        ><span class="mono">© 2026</span>
+        <button
+          type="button"
+          class="footer-link-btn"
+          data-coming-soon
+          data-i18n-label="comingSoon.github"
+          aria-label="GitHub repository, coming soon"
+          data-i18n="footer.github"
+        >GitHub ↗</button><span class="mono">© 2026</span>
       </div>
     </footer>
-  <script type="module" src="./assets/js/community.js?v=community-section-20261129"></script>
+    <script type="module" src="./assets/js/community.js?v=claude-20261208"></script>
   </body>
 </html>

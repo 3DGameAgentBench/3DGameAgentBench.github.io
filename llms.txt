@@ -1,16 +1,13 @@
 # 3DGameAgentBench
 
-> 3DGameAgentBench benchmarks coding agents on multi-turn, iterative game development: agents build a playable 3D game from a brief, then keep revising the same codebase as the user changes requirements across rounds.
+> 3DGameAgentBench benchmarks coding agents on multi-turn, iterative 3D game development: agents build and repeatedly evolve playable Three.js 3D games across 5–11 consecutive rounds in one codebase.
 
-Most agentic coding benchmarks hand the model one requirement document and score a single final artifact. Real users do not work that way. They ask for a game, then add a combo system, then change a scoring value, then add a start screen and a countdown. 3DGameAgentBench measures what happens to the codebase under that kind of continued use: are the new requirements implemented, did earlier features break, and was everything asked to be deleted actually removed?
-
-Each round the harness runs the agent's code in a browser and checks pre-designed scoring points. Results aggregate into a trajectory score and a final-state score, ranked on the leaderboard.
+HardBench-Core v2 evaluates coding agents across 65 playable 3D games spanning 9 official game genres and 594 audited atomic scoring points. Verification combines headless Chromium runtime probing (interaction, physics, and visual HUD checks) with full-source verification, scored via anti-gaming IRT-DW2 calibration (4x hidden check weighting and a 2.5% per-game cap) alongside four independent capability dimensions: Core Mechanics, Physics & Timing, Interaction, and Rendering & UI.
 
 ## Project
 
-- [3DGameAgentBench](https://3dgameagentbench.github.io/): Home leaderboard, benchmark rationale and team.
-- [Team](https://3dgameagentbench.github.io/team.html): Core team and contributors.
-- [GitHub organization](https://github.com/3DGameAgentBench): Public project presence.
+- [3DGameAgentBench](https://3dgameagentbench.github.io/): Home leaderboard, benchmark highlights, and community.
+- [Team](https://3dgameagentbench.github.io/team.html): Project lead, core team, and contributors.
 
 ## Contact
 
