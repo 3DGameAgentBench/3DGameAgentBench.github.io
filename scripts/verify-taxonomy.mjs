@@ -64,7 +64,7 @@ try {
   await page.locator("#taxonomy-title").click();
   console.log("PASS All eleven motion samples, offscreen suspension and system reduced motion");
   for (const theme of ["light", "dark"]) {
-    await page.evaluate(theme => { localStorage.setItem("frontiervideo.theme", theme); }, theme);
+    await page.evaluate(theme => { localStorage.setItem("3dgameagentbench.theme", theme); }, theme);
     await page.reload();
     await page.waitForFunction(() => document.documentElement.dataset.taxonomy === "ready");
     for (const width of [320, 390, 600, 768, 1024, 1440]) {

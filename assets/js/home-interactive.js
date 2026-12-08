@@ -266,6 +266,7 @@ function initSortableBoard() {
       const th = btn.closest("th");
       if (th) th.setAttribute("aria-sort", active ? "descending" : "none");
     });
+    renderBarChart(key);
   }
 
   buttons.forEach(btn => {
@@ -601,8 +602,9 @@ function initModelDetailDialog() {
     dialog.showModal();
   }
 
-  document.querySelectorAll("[data-open-model]").forEach(btn => {
-    btn.addEventListener("click", () => openModel(btn.dataset.openModel));
+  document.addEventListener("click", e => {
+    const trigger = e.target.closest("[data-open-model]");
+    if (trigger) openModel(trigger.dataset.openModel);
   });
   closeBtn?.addEventListener("click", () => dialog.close());
   dialog.addEventListener("click", e => {
@@ -610,8 +612,63 @@ function initModelDetailDialog() {
   });
 }
 
+function renderBarChart(sortKey = "overall") {
+  const container = document.getElementById("aa-bar-chart");
+  const metricEl = document.getElementById("board-chart-metric");
+  const table = document.querySelector("#leaderboard .board-table");
+  if (!container || !table) return;
+
+  const activeBtn = table.querySelector(`.board-sort-btn[data-sort-key="${sortKey}"] span[data-i18n]`);
+  if (metricEl && activeBtn) metricEl.textContent = activeBtn.textContent;
+
+  const items = Array.from(table.querySelectorAll("tbody tr.board-row")).map(row => ({
+    id: row.dataset.modelId,
+    vendor: row.dataset.vendor,
+    name: row.querySelector(".board-name")?.childNodes[0]?.textContent?.trim() || row.dataset.modelId,
+    logo: row.querySelector(".board-logo")?.getAttribute("src") || "",
+    score: parseFloat(row.dataset[sortKey] || "0"),
+  }));
+
+  items.sort((a, b) => b.score - a.score);
+  const maxScale = Math.max(70, Math.ceil(Math.max(...items.map(i => i.score)) / 10) * 10);
+
+  const gridHtml = `
+    <div class="aa-gridlines" aria-hidden="true">
+      <span class="aa-gridline"></span>
+      <span class="aa-gridline"></span>
+      <span class="aa-gridline"></span>
+      <span class="aa-gridline"></span>
+      <span class="aa-gridline"></span>
+    </div>
+  `;
+
+  const colsHtml = items.map(item => {
+    const pct = Math.max(8, (item.score / maxScale) * 100);
+    return `
+      <div class="aa-col" data-vendor="${item.vendor}" role="listitem">
+        <div class="aa-bar-area">
+          <button
+            type="button"
+            class="aa-bar"
+            data-open-model="${item.id}"
+            style="height:${pct.toFixed(1)}%"
+            aria-label="${item.name}: ${item.score.toFixed(1)}%"
+          >${item.score.toFixed(1)}</button>
+        </div>
+        <div class="aa-axis-meta">
+          <span class="aa-logo-chip"><img src="${item.logo}" alt="" width="16" height="16" loading="lazy" /></span>
+          <span class="aa-label-wrap"><span class="aa-model-label">${item.name}</span></span>
+        </div>
+      </div>
+    `;
+  }).join("");
+
+  container.innerHTML = gridHtml + colsHtml;
+}
+
 document.addEventListener("DOMContentLoaded", () => {
   initHero3D();
   initSortableBoard();
+  renderBarChart("overall");
   initModelDetailDialog();
 });

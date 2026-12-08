@@ -1,8 +1,8 @@
 # Search discovery
 
-Implemented 2026-10-11 for https://frontiervideo.github.io/.
+Implemented 2026-10-11 for https://3dgameagentbench.github.io/.
 
-FrontierVideo benchmarks coding agents on professional video production through code, with Reconstruction and Creation tasks.
+3DGameAgentBench benchmarks coding agents on professional video production through code, with Reconstruction and Creation tasks.
 
 Audience: researchers and developers evaluating coding agents, code-based video production, video reconstruction and Harbor tasks. The public website remains English. Primary discovery surfaces are Google/Bing and AI search such as ChatGPT and Perplexity.
 
@@ -38,8 +38,8 @@ No authenticated Google Search Console or Bing Webmaster Tools property was avai
 
 The project maintainer's next steps:
 
-1. Verify a URL-prefix property for `https://frontiervideo.github.io/` in Google Search Console and Bing Webmaster Tools. Add the provider's real verification file/tag when issued; do not use placeholder verification values.
-2. Submit `https://frontiervideo.github.io/sitemap.xml` and inspect Home, Tasks and Evaluation with the provider's URL inspection tool.
+1. Verify a URL-prefix property for `https://3dgameagentbench.github.io/` in Google Search Console and Bing Webmaster Tools. Add the provider's real verification file/tag when issued; do not use placeholder verification values.
+2. Submit `https://3dgameagentbench.github.io/sitemap.xml` and inspect Home, Tasks and Evaluation with the provider's URL inspection tool.
 3. After indexation is confirmed, record a baseline and compare monthly: indexed pages, relevant query impressions/clicks, and visits to Tasks/Contribute. Google AI-feature traffic is part of its Web performance reporting; do not assume a separate report exists.
 
 A first manual AI retrieval panel is planned after indexation confirmation, not executed or scheduled as an automation. Test brand lookup, coding-agent video benchmarks, code-based video reconstruction, video-and-code evaluation, and Harbor video tasks. Use three paraphrases and three runs per intent in ChatGPT search and Perplexity. Record source URLs, mentions and recommendations separately; compare persistent changes rather than one answer. Do not report a percentage without this baseline.
@@ -50,7 +50,7 @@ These are follow-up opportunities, not messages sent or listings secured:
 
 | Target | Relevant discovery intent | Concrete next step |
 | --- | --- | --- |
-| FrontierVideo's GitHub organization and benchmark repository | Find the official project or task format | Keep the same description and website URL in public repository documentation when the benchmark is released. |
+| 3DGameAgentBench's GitHub organization and benchmark repository | Find the official project or task format | Keep the same description and website URL in public repository documentation when the benchmark is released. |
 | Harbor's dataset registry | Find runnable agent benchmarks | Once task packaging and public release are ready, assess the registry contribution requirements and propose the actual released dataset. |
 | Hugging Face dataset/model cards used for released artifacts | Find reproducible video benchmark data and runs | Publish cards only for real released artifacts, with links to the site and exact evaluation protocol. |
 | A real arXiv paper/project page | Find the benchmark paper and citation | Link the PDF and identifier only after publication; then add scholarly metadata to the citation page. |

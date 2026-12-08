@@ -34,7 +34,7 @@ const entrypoints = new Set([
   "community.html",
   "team.html",
   "citation.html",
-  "frontiervideo-report.pdf",
+  "3dgameagentbench-report.pdf",
   "styles.css",
   "app.js",
   "robots.txt",
@@ -115,5 +115,5 @@ createServer(async (req, res) => {
       .end("Unable to serve this file");
   }
 }).listen(port, "127.0.0.1", () =>
-  console.log(`FrontierVideo preview: http://127.0.0.1:${port}/`),
+  console.log(`3DGameAgentBench preview: http://127.0.0.1:${port}/`),
 );

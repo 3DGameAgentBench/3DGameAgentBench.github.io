@@ -83,7 +83,7 @@ try {
   run("open", url);
   check(
     "The homepage introduces Benchmarks without embedding the directory or evaluation workbench",
-    `Boolean(document.querySelector('h1')?.textContent.replace(/\\s+/g, ' ').trim() === 'FrontierVideo: Benchmarking Coding Agents for Professional Video Production' && !document.querySelector('.hero-description') && document.querySelector('#benchmarks') && !document.querySelector('#task-grid, #evaluation-workbench'))`,
+    `Boolean(document.querySelector('h1')?.textContent.replace(/\\s+/g, ' ').trim() === '3DGameAgentBench: Benchmarking Coding Agents for Professional Video Production' && !document.querySelector('.hero-description') && document.querySelector('#benchmarks') && !document.querySelector('#task-grid, #evaluation-workbench'))`,
   );
   for (const form of ["visual", "footage", "motion", "camera3d"]) {
     run("open", url);

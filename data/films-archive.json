@@ -249,7 +249,7 @@
       "Published playback copies: 1280 × 720, 30 fps, 9 s.",
       "Reconstruct the reference through code, preserving visible motion, layering and timing."
     ],
-    "studyNote": "Motion Study publishes Sol and Astra outputs for this reference. The 720p H.264 playback copies retain the full source timeline. Run settings are shown with each model. No similarity score is published; these are development previews, not FrontierVideo benchmark scores.",
+    "studyNote": "Motion Study publishes Sol and Astra outputs for this reference. The 720p H.264 playback copies retain the full source timeline. Run settings are shown with each model. No similarity score is published; these are development previews, not 3DGameAgentBench benchmark scores.",
     "studyUrl": "https://motion-study-gt-sol-comparison.joey110551567.chatgpt.site/",
     "events": [],
     "audioSource": "reference"
@@ -302,7 +302,7 @@
       "Published playback copies: 1280 × 720, 30 fps, 9 s.",
       "Reconstruct the reference through code, preserving visible motion, layering and timing."
     ],
-    "studyNote": "Motion Study publishes Sol and Astra outputs for this reference. The 720p H.264 playback copies retain the full source timeline. Run settings are shown with each model. No similarity score is published; these are development previews, not FrontierVideo benchmark scores.",
+    "studyNote": "Motion Study publishes Sol and Astra outputs for this reference. The 720p H.264 playback copies retain the full source timeline. Run settings are shown with each model. No similarity score is published; these are development previews, not 3DGameAgentBench benchmark scores.",
     "studyUrl": "https://motion-study-gt-sol-comparison.joey110551567.chatgpt.site/",
     "events": []
   },
@@ -346,7 +346,7 @@
       "Published playback copies: 1280 × 720, 30 fps, 10 s.",
       "Reconstruct the reference through code, preserving visible motion, layering and timing."
     ],
-    "studyNote": "Motion Study publishes a Sol output for this reference. The 720p H.264 playback copies retain the full source timeline. Run settings are shown with each model. No similarity score is published; these are development previews, not FrontierVideo benchmark scores. No verified Astra output is available for this case. The earlier study record reports unequal tools: the reference used a supplied shoe asset and WebGL, while the agent lacked that asset and network access and fell back to software Canvas. These conditions limit capability comparisons.",
+    "studyNote": "Motion Study publishes a Sol output for this reference. The 720p H.264 playback copies retain the full source timeline. Run settings are shown with each model. No similarity score is published; these are development previews, not 3DGameAgentBench benchmark scores. No verified Astra output is available for this case. The earlier study record reports unequal tools: the reference used a supplied shoe asset and WebGL, while the agent lacked that asset and network access and fell back to software Canvas. These conditions limit capability comparisons.",
     "studyUrl": "https://motion-study-gt-sol-comparison.joey110551567.chatgpt.site/",
     "events": [],
     "attribution": "Reference shoe model and textures: MaterialsVariantsShoe, © 2021 Shopify, CC BY 4.0. This study retains the historical 720p compatibility previews.",
@@ -393,7 +393,7 @@
       "Published playback copies: 1280 × 720, 30 fps, 10 s.",
       "Reconstruct the reference through code, preserving visible motion, layering and timing."
     ],
-    "studyNote": "Motion Study publishes a Sol output for this reference. The 720p H.264 playback copies retain the full source timeline. Run settings are shown with each model. No similarity score is published; these are development previews, not FrontierVideo benchmark scores. No verified Astra output is available for this case.",
+    "studyNote": "Motion Study publishes a Sol output for this reference. The 720p H.264 playback copies retain the full source timeline. Run settings are shown with each model. No similarity score is published; these are development previews, not 3DGameAgentBench benchmark scores. No verified Astra output is available for this case.",
     "studyUrl": "https://motion-study-gt-sol-comparison.joey110551567.chatgpt.site/",
     "events": []
   },

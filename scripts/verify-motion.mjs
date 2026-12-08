@@ -131,13 +131,13 @@ try {
     "Tasks update the result count accessibly without a separate coverage line",
     `!document.querySelector('.catalog-coverage') && Boolean(document.querySelector('#result-count').getAttribute('role') === 'status' && !document.querySelector('#motion-toggle'))`,
   );
-  inspect(`localStorage.setItem('frontiervideo.motion','off');true`);
+  inspect(`localStorage.setItem('3dgameagentbench.motion','off');true`);
   run("open", url);
   check(
     "Tasks respect an existing motion-off preference",
     `document.documentElement.dataset.motion==='off' && [...document.querySelectorAll('#task-grid video')].every(v=>v.paused)`,
   );
-  inspect(`localStorage.removeItem('frontiervideo.motion');true`);
+  inspect(`localStorage.removeItem('3dgameagentbench.motion');true`);
   run("set", "media", "dark", "reduced-motion");
   run("open", url);
   check(

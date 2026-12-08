@@ -138,6 +138,6 @@ console.log("PASS: score ranges, 20-task ranking, all task/model bindings, sourc
   const benchmarks = html.indexOf('id="benchmarks"');
   assert(leaderboardEnd > 0 && compute > leaderboardEnd && (benchmarks < 0 || compute < benchmarks), "Token partner card sits after the leaderboard");
   assert(html.includes('class="compute-chip" href="#tokens"'), "Hero chip links to the compute card");
-  assert(html.includes('href="mailto:tianfuwang.cs@gmail.com?subject=FrontierVideo%20token%20partnership"'), "Contribute action opens a prefilled email");
+  assert(html.includes('href="mailto:tianfuwang.cs@gmail.com?subject=3DGameAgentBench%20token%20partnership"'), "Contribute action opens a prefilled email");
   assert(html.includes("assets/css/compute-call.css?v="), "Compute card styles are loaded");
 }

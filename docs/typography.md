@@ -1,11 +1,11 @@
-# FrontierVideo typography
+# 3DGameAgentBench typography
 
 The interface uses one scale based on content roles. Sizes are defined in rem so browser font preferences remain effective. Instrument Sans is used for prose and controls; IBM Plex Mono is reserved for code, time codes and aligned counts.
 
 | Role | Desktop | Tablet | Phone | Use |
 | --- | --- | --- | --- | --- |
 | Display | 56px | 44px | 36px | Page titles and guide page title |
-| Home wordmark | 56–76px | 72px | 52px; 44px below 360px | FrontierVideo, the first part of the paper title |
+| Home wordmark | 56–76px | 72px | 52px; 44px below 360px | 3DGameAgentBench, the first part of the paper title |
 | Home title topic | 22–28px | 30px | 22px; 20px below 360px | Benchmarking Coding Agents for Professional Video Production |
 | Section title | 28px | 28px | 24px | Tasks, examples, evaluation, advisors, contribution and citation |
 | Subheading | 20px | 20px | 20px | Track names, film titles, evidence titles and paper title |

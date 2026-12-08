@@ -81,7 +81,7 @@ try {
   }
 
   for (const theme of ["dark", "light"]) {
-    await page.evaluate(theme => localStorage.setItem("frontiervideo.theme", theme), theme);
+    await page.evaluate(theme => localStorage.setItem("3dgameagentbench.theme", theme), theme);
     for (const width of [320, 390, 640, 768, 1440]) {
       await page.setViewportSize({ width, height: 1000 });
       await page.goto(`${base}/tasks.html?task=camera3d-rungholt-dolly-zoom`);

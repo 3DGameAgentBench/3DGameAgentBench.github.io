@@ -1,4 +1,4 @@
-# FrontierVideo visual direction
+# 3DGameAgentBench visual direction
 
 ## Homepage sections planned on 2026-10-11
 
@@ -6,9 +6,9 @@ The project owner requested a reserved Leaderboard module, hidden by default, wi
 
 The two later sections are **Authoring** and **Findings**. The owner confirmed that Authoring means task design and construction: task cards, reference material, Harbor packaging, scoring calibration, and admission. Findings should use documented case observations and actual evidence. These are planned additions; neither is currently shown on the homepage.
 
-Reviewed on 8 October 2026 through award pages and the live sites. These are references for hierarchy, scale and interaction; FrontierVideo uses its own logo, local fonts, photographs and development films.
+Reviewed on 8 October 2026 through award pages and the live sites. These are references for hierarchy, scale and interaction; 3DGameAgentBench uses its own logo, local fonts, photographs and development films.
 
-| Reference | Verified recognition | Observation | FrontierVideo adaptation |
+| Reference | Verified recognition | Observation | 3DGameAgentBench adaptation |
 | --- | --- | --- | --- |
 | [Siena Film Foundation](https://siena.film/) | [Awwwards Site of the Day, 18 March 2025](https://www.awwwards.com/sites/siena-film-foundation) | Film imagery dominates; titles, credits and navigation have distinct scales. The project view treats a film as the main object. | A precise research introduction paired with reference/agent films. Actual films carry the visual identity. |
 | [CA Film Creatives](https://www.charlesalexandertv.com/) | [CSS Design Awards Website of the Day, 19 August 2026](https://www.cssdesignawards.com/sites/ca-film-creatives/49885/) | Quiet navigation, a film-sized composition and an explicit viewing action. | Restrained navigation, real paired previews, a visible inspection action and an actual playback progress line. |
@@ -16,7 +16,7 @@ Reviewed on 8 October 2026 through award pages and the live sites. These are ref
 
 ## Decisions
 
-- The headline remains explicit: FrontierVideo benchmarks video creation through code. The overview also names coding agents and Reconstruction.
+- The headline remains explicit: 3DGameAgentBench benchmarks video creation through code. The overview also names coding agents and Reconstruction.
 - Glacier cyan remains the accent. Charcoal is used for viewing films; neutral paper surfaces distinguish evidence and researcher credits.
 - Reference and agent films are visible together. The existing inspector remains the place for shared seeking, wipe comparison and frame stepping.
 - “Benchmark Tasks”, with the eyebrow “Tasks”, introduces the benchmark's tasks immediately after the hero, before development examples. Parallel visual workflows distinguish reference reconstruction from brief-led creation and show the shared write/run/revise process. Real development stills illustrate the outputs. Reconstruction's three form shortcuts open the appropriate collection filter; Creation has no invented subcategories.
@@ -36,7 +36,7 @@ Typography is defined by shared content roles rather than individual section val
 
 ## Institution strip and introduction film, 2026-10-10
 
-[OpenRSI Index](https://index.openrsi.foundation/) uses two identical institution-logo groups to make a seamless horizontal loop. FrontierVideo adopts that structural pattern with a slower pace, original colors, a pause control, an inert accessible-hidden duplicate and native horizontal scrolling on phones or reduced-motion settings. The strip uses no visible school-name captions or attached wordmarks; image alt text identifies the institutions. No sponsor or partnership claim was supplied. Exact identity references and asset URLs are in `assets/institutions/sources.json`.
+[OpenRSI Index](https://index.openrsi.foundation/) uses two identical institution-logo groups to make a seamless horizontal loop. 3DGameAgentBench adopts that structural pattern with a slower pace, original colors, a pause control, an inert accessible-hidden duplicate and native horizontal scrolling on phones or reduced-motion settings. The strip uses no visible school-name captions or attached wordmarks; image alt text identifies the institutions. No sponsor or partnership claim was supplied. Exact identity references and asset URLs are in `assets/institutions/sources.json`.
 
 The cover now reserves one 16:9 introduction film about the benchmark. It displays the FV mark and “Coming soon” until the team provides that film. Existing reference/agent comparisons remain in Development examples.
 
@@ -82,7 +82,7 @@ Motion centers on thin temporal frames in the introduction slot and the code-to-
 
 ## Full paper title on the cover, 2026-10-10
 
-The homepage h1 is now the supplied paper title: “FrontierVideo: Benchmarking Coding Agents for Professional Video Production”. The supporting paragraph beneath it was removed at the user's request. The title prefix and topic share one paper-title role, with balanced wrapping; the introduction film remains alongside it on desktop and follows it below 960px. The primary task link remains below the title.
+The homepage h1 is now the supplied paper title: “3DGameAgentBench: Benchmarking Coding Agents for Professional Video Production”. The supporting paragraph beneath it was removed at the user's request. The title prefix and topic share one paper-title role, with balanced wrapping; the introduction film remains alongside it on desktop and follows it below 960px. The primary task link remains below the title.
 
 ## Purpose and motion taxonomy maps, 2026-10-10
 

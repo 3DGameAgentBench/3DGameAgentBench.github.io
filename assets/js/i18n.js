@@ -28,6 +28,7 @@ const COPY = {
     "board.physics": "Physics & timing",
     "board.interaction": "Interaction",
     "board.render": "Rendering & UI",
+    "chart.title": "Score Comparison",
     "board.note": "Overall reports HardBench-Core v3.1 (Denoised Classic DW2) over 580 atomic scoring points across 65 games, weighting hidden checks 4× and capping each game at 2.5%. Click any model row to view its full multi-dimensional breakdown (5 capabilities, 9 genres, and Hidden/Public generalization). 20+ models are being evaluated, with one new model added every day after launch.",
     "why.title": "Why 3DGameAgentBench",
     "why.subtitle": "Built for real long-horizon game engineering, not one-shot demos.",
@@ -78,7 +79,7 @@ const COPY = {
     "team.coreContribution": "Core Contribution",
     "team.coreCount": "16 members",
     "team.alphabetical": "alphabetical",
-    "team.authorCount": "61 authors",
+    "team.authorCount": "64 authors",
     "team.authorOrder": "Alphabetical by family name",
     "team.emblems": "Click an emblem to enlarge it",
     "team.member": "Member",
@@ -120,6 +121,7 @@ const COPY = {
     "board.physics": "物理与时序",
     "board.interaction": "操作交互",
     "board.render": "画面与界面",
+    "chart.title": "模型得分柱状对比",
     "board.note": "总分为 HardBench-Core v3.1（去噪经典 DW2）口径，覆盖 65 款游戏的 580 条原子评分点，其中隐藏评分点权重 4×、单题上限 2.5%。点击任意模型行可查看完整多维得分（5 大能力维、9 大游戏品类与 Hidden/Public 泛化拆解）。共涵盖 20+ 模型，发布后每天更新 1 个模型的评测结果。",
     "why.title": "为什么是 3DGameAgentBench",
     "why.subtitle": "面向真实长程游戏工程，而非一次成稿的玩具演示。",
@@ -170,7 +172,7 @@ const COPY = {
     "team.coreContribution": "核心贡献",
     "team.coreCount": "16 位成员",
     "team.alphabetical": "按姓氏排序",
-    "team.authorCount": "61 位作者",
+    "team.authorCount": "64 位作者",
     "team.authorOrder": "按姓氏字母排序",
     "team.emblems": "点击徽标可放大查看",
     "team.member": "成员",
@@ -224,6 +226,9 @@ function apply(lang) {
     button.setAttribute("aria-label", table["lang.label"]);
     button.setAttribute("aria-pressed", String(lang === "zh"));
   }
+  const activeSortLabel = document.querySelector('#leaderboard .board-sort-btn[aria-pressed="true"] span[data-i18n]');
+  const metricEl = document.getElementById("board-chart-metric");
+  if (activeSortLabel && metricEl) metricEl.textContent = activeSortLabel.textContent;
 }
 
 let current = readSaved() || "en";

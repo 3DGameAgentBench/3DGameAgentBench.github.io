@@ -103,7 +103,7 @@ try {
     await page.waitForFunction(() => !document.querySelector("#task-dialog").open);
     await page.goto(`${url}/community.html`); await page.waitForFunction(() => document.documentElement.dataset.motion !== undefined);
     assert.equal(await page.getAttribute("html", "data-theme"), theme);
-    assert.equal(await page.locator('a[download="frontiervideo-task-card.md"]').isVisible(), true);
+    assert.equal(await page.locator('a[download="3dgameagentbench-task-card.md"]').isVisible(), true);
     const contributionColors = await page.locator("#contribute").evaluate(section => ({
       background: getComputedStyle(section).backgroundColor,
       image: getComputedStyle(section).backgroundImage,

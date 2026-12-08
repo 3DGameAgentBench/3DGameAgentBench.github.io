@@ -147,7 +147,7 @@ try {
   await page.goto(`${url}/contribute.html`);
   await page.waitForURL("**/community.html");
   assert.equal(await page.locator("h1").textContent(), "Community");
-  assert.equal(await page.locator('a[download="frontiervideo-task-card.md"]').count(), 1);
+  assert.equal(await page.locator('a[download="3dgameagentbench-task-card.md"]').count(), 1);
   await page.getByRole("link", { name: "Read design guide" }).click();
   await page.waitForURL("**/guide.html");
   assert((await page.locator("#evaluation").textContent()).includes("tests/"));
@@ -156,7 +156,7 @@ try {
   await page.goto(url);
   await page.goto(`${url}/citation.html`);
   await page.waitForURL("**/citation.html");
-  const bib = await (await page.request.get(`${url}/assets/docs/frontiervideo.bib`)).text();
+  const bib = await (await page.request.get(`${url}/assets/docs/3dgameagentbench.bib`)).text();
   assert.equal((await page.locator("#citation-bibtex").textContent()).trim(), bib.trim());
   assert(bib.includes("year = {2026}"));
   assert(bib.includes("url = {https://www.alphaxiv.org/abs/2611.frontier-video}"));

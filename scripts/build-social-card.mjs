@@ -14,7 +14,7 @@ try {
     h1{margin:52px 0 0;font-size:60px;font-weight:500;line-height:1.16;letter-spacing:-2.1px}h1 span{color:#186f71}
     footer{position:absolute;bottom:64px;left:76px;right:76px;display:flex;align-items:center;justify-content:space-between;font-size:22px;color:#59666e}
     footer strong{font-weight:400;color:#186f71}
-  </style></head><body><header><img src="data:image/svg+xml;base64,${logo}" alt="">FrontierVideo</header><h1>Benchmarking Coding Agents<br>for Professional<br><span>Video Production</span></h1><footer><strong>Reconstruction &nbsp;·&nbsp; Creation</strong><span>frontiervideo.github.io</span></footer></body></html>`);
+  </style></head><body><header><img src="data:image/svg+xml;base64,${logo}" alt="">3DGameAgentBench</header><h1>Benchmarking Coding Agents<br>for Professional<br><span>Video Production</span></h1><footer><strong>Reconstruction &nbsp;·&nbsp; Creation</strong><span>3dgameagentbench.github.io</span></footer></body></html>`);
   await page.evaluate(() => document.fonts.ready);
   await page.screenshot({ path: new URL('assets/brand/social-card.png', root).pathname });
   console.log('Generated 1200 × 630 social preview using the existing wordmark, palette and font.');

@@ -23,7 +23,7 @@
     <link rel="stylesheet" href="./assets/css/pages.css?v=claude-20261208" />
     <link rel="stylesheet" href="./assets/css/home.css?v=claude-20261208" />
     <link rel="stylesheet" href="./assets/css/site-shell.css?v=claude-20261208" />
-    <link rel="stylesheet" href="./assets/css/leaderboard.css?v=claude-20261208v32" />
+    <link rel="stylesheet" href="./assets/css/leaderboard.css?v=claude-20261208v33" />
     <link rel="stylesheet" href="./assets/css/highlights.css?v=claude-20261208" />
     <title>3DGameAgentBench: Benchmarking Coding Agents on Iterative Multi-Turn 3D Game Development</title>
     <meta name="description" content="3DGameAgentBench benchmarks coding agents on multi-turn, iterative 3D game development across 65 playable Three.js games and 580 atomic scoring points with IRT-DW2 calibration." />
@@ -39,8 +39,8 @@
     <meta name="twitter:title" content="3DGameAgentBench: Benchmarking Coding Agents on Iterative 3D Game Development" />
     <meta name="twitter:description" content="Coding agents build and repeatedly evolve playable 3D games across 5–11 rounds in one codebase, scored by 580 atomic checks across 65 games." />
     <script type="module" src="./assets/js/site.js?v=claude-20261208"></script>
-    <script type="module" src="./assets/js/i18n.js?v=claude-20261208v31"></script>
-    <script type="module" src="./assets/js/home-interactive.js?v=claude-20261208v31"></script>
+    <script type="module" src="./assets/js/i18n.js?v=claude-20261208v33"></script>
+    <script type="module" src="./assets/js/home-interactive.js?v=claude-20261208v33"></script>
   </head>
   <body class="home-page">
     <svg
@@ -247,6 +247,15 @@
           </table>
         </div>
         <p class="board-note" data-i18n="board.note">Overall reports HardBench-Core v3.1 (Denoised Classic DW2) over 580 atomic scoring points across 65 games, weighting hidden checks 4× and capping each game at 2.5%. Click any model row to view its full multi-dimensional breakdown (5 capabilities, 9 genres, and Hidden/Public generalization). 20+ models are being evaluated, with one new model added every day after launch.</p>
+        <div class="board-chart-card" id="board-bar-chart" aria-label="Leaderboard bar chart">
+          <div class="board-chart-head">
+            <span class="board-chart-title" data-i18n="chart.title">Score Comparison</span>
+            <span class="board-chart-metric" id="board-chart-metric" data-i18n="board.overall">Overall</span>
+          </div>
+          <div class="aa-chart-scroll">
+            <div class="aa-chart" id="aa-bar-chart" role="list"></div>
+          </div>
+        </div>
       </section>
 
       <!-- Why 3DGameAgentBench: aligned with HardBench-Core v2 actual evaluation stack -->

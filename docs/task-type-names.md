@@ -13,4 +13,4 @@ These four types belong to Reconstruction. Creation categories remain pending. C
 
 Existing category keys and task IDs remain stable. Visual Recreation adds the `visual` key; it currently has no catalog preview and uses the directory's normal empty state. Display names do not change individual study titles such as Motion Remix.
 
-The benchmark's authoritative definitions and task-design workflow are maintained in `FrontierVideo/docs/task-design.md`.
+The benchmark's authoritative definitions and task-design workflow are maintained in `3DGameAgentBench/docs/task-design.md`.

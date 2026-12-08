@@ -1,22 +1,22 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 
 const root = new URL('../', import.meta.url);
-const origin = 'https://frontiervideo.github.io/';
-const description = 'FrontierVideo benchmarks coding agents on professional video production through code, with Reconstruction and Creation tasks.';
-const paperTitle = 'FrontierVideo: Benchmarking Coding Agents for Professional Video Production';
+const origin = 'https://3dgameagentbench.github.io/';
+const description = '3DGameAgentBench benchmarks coding agents on professional video production through code, with Reconstruction and Creation tasks.';
+const paperTitle = '3DGameAgentBench: Benchmarking Coding Agents for Professional Video Production';
 const image = `${origin}assets/brand/social-card.png`;
 const films = JSON.parse(readFileSync(new URL('data/films.json', root), 'utf8'));
 const displayedFilms = ['reconstruct', 'create'].flatMap(track => films.filter(film => film.track === track));
 const forms = { visual: 'Visual Recreation', footage: 'Footage Editing', motion: 'Motion Fusion', camera3d: '3D Camerawork' };
 const pages = [
-  { file: 'index.html', path: '', name: 'FrontierVideo', title: paperTitle, description },
-  { file: 'tasks.html', path: 'tasks.html', name: 'Tasks', title: 'Video Reconstruction & Creation Tasks — FrontierVideo', description: 'Explore FrontierVideo video reconstruction and creation previews, compare reference films with agent outputs, and inspect task-level evaluation evidence.', type: 'CollectionPage' },
-  { file: 'evaluation.html', path: 'evaluation.html', name: 'Evaluation', title: 'Video & Code Evaluation — FrontierVideo', description: 'Explore FrontierVideo evaluation: code-level and frame-level evidence for Reconstruction, and a developing brief-based protocol for Creation.' },
-  { file: 'script-study.html', path: 'script-study.html', name: 'Script Realization study', title: 'Script Realization Study — FrontierVideo', description: 'Compare nine models across the 20 scored briefs of the Script Realization study, and synchronize six earlier video previews for each of two showcase cases.' },
-  { file: 'team.html', path: 'team.html', name: 'Team', title: 'Team — FrontierVideo', description: 'FrontierVideo Core Team, Contributors and Advisory Committee: Hui Xiong (Chair), Qiang Yang, Dacheng Tao, Nicholas Jing Yuan, Yi Zhu, Li Shen, Xuming Hu, Zishuo Ding, Jiawei Chen and Xike Xie.', type: 'AboutPage' },
-  { file: 'community.html', path: 'community.html', name: 'Community', title: 'Community — FrontierVideo', description: 'Join the FrontierVideo community on WeChat, Discord and GitHub, follow the upcoming call for community tasks, and see what comes next after Reconstruction.' },
-  { file: 'guide.html', path: 'guide.html', name: 'Task design guide', title: 'Task Design Guide for Coding Agents — FrontierVideo', description: 'Design FrontierVideo tasks with clear inputs, renderable solutions and task-local tests. Read the guide to task forms, naming, calibration and Harbor packaging.' },
-  { file: 'citation.html', path: 'citation.html', name: 'Citation', title: 'Cite FrontierVideo — Coding Agent Video Benchmark', description: 'Citation and BibTeX for FrontierVideo: Benchmarking Coding Agents for Professional Video Production, by FrontierVideo Bench Team, 2026.' },
+  { file: 'index.html', path: '', name: '3DGameAgentBench', title: paperTitle, description },
+  { file: 'tasks.html', path: 'tasks.html', name: 'Tasks', title: 'Video Reconstruction & Creation Tasks — 3DGameAgentBench', description: 'Explore 3DGameAgentBench video reconstruction and creation previews, compare reference films with agent outputs, and inspect task-level evaluation evidence.', type: 'CollectionPage' },
+  { file: 'evaluation.html', path: 'evaluation.html', name: 'Evaluation', title: 'Video & Code Evaluation — 3DGameAgentBench', description: 'Explore 3DGameAgentBench evaluation: code-level and frame-level evidence for Reconstruction, and a developing brief-based protocol for Creation.' },
+  { file: 'script-study.html', path: 'script-study.html', name: 'Script Realization study', title: 'Script Realization Study — 3DGameAgentBench', description: 'Compare nine models across the 20 scored briefs of the Script Realization study, and synchronize six earlier video previews for each of two showcase cases.' },
+  { file: 'team.html', path: 'team.html', name: 'Team', title: 'Team — 3DGameAgentBench', description: '3DGameAgentBench Core Team, Contributors and Advisory Committee: Hui Xiong (Chair), Qiang Yang, Dacheng Tao, Nicholas Jing Yuan, Yi Zhu, Li Shen, Xuming Hu, Zishuo Ding, Jiawei Chen and Xike Xie.', type: 'AboutPage' },
+  { file: 'community.html', path: 'community.html', name: 'Community', title: 'Community — 3DGameAgentBench', description: 'Join the 3DGameAgentBench community on WeChat, Discord and GitHub, follow the upcoming call for community tasks, and see what comes next after Reconstruction.' },
+  { file: 'guide.html', path: 'guide.html', name: 'Task design guide', title: 'Task Design Guide for Coding Agents — 3DGameAgentBench', description: 'Design 3DGameAgentBench tasks with clear inputs, renderable solutions and task-local tests. Read the guide to task forms, naming, calibration and Harbor packaging.' },
+  { file: 'citation.html', path: 'citation.html', name: 'Citation', title: 'Cite 3DGameAgentBench — Coding Agent Video Benchmark', description: 'Citation and BibTeX for 3DGameAgentBench: Benchmarking Coding Agents for Professional Video Production, by 3DGameAgentBench Bench Team, 2026.' },
 ];
 const escape = value => String(value).replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char]);
 const taskURL = film => `${origin}tasks.html?task=${encodeURIComponent(film.id)}`;
@@ -27,15 +27,15 @@ for (const page of pages) {
   const graph = [webpage];
   if (page.file === 'index.html') {
     graph.unshift(
-      { '@type': 'ResearchProject', '@id': `${origin}#project`, name: 'FrontierVideo', url: origin, description, sameAs: ['https://github.com/FrontierVideo'] },
-      { '@type': 'WebSite', '@id': `${origin}#website`, name: 'FrontierVideo', url: origin, description, inLanguage: 'en', publisher: { '@id': `${origin}#project` } },
+      { '@type': 'ResearchProject', '@id': `${origin}#project`, name: '3DGameAgentBench', url: origin, description, sameAs: ['https://github.com/3DGameAgentBench'] },
+      { '@type': 'WebSite', '@id': `${origin}#website`, name: '3DGameAgentBench', url: origin, description, inLanguage: 'en', publisher: { '@id': `${origin}#project` } },
     );
   }
   if (page.file === 'tasks.html') {
-    webpage.mainEntity = { '@type': 'ItemList', name: 'FrontierVideo development previews', numberOfItems: films.length, itemListElement: displayedFilms.map((film, index) => ({ '@type': 'ListItem', position: index + 1, name: film.title, url: taskURL(film) })) };
+    webpage.mainEntity = { '@type': 'ItemList', name: '3DGameAgentBench development previews', numberOfItems: films.length, itemListElement: displayedFilms.map((film, index) => ({ '@type': 'ListItem', position: index + 1, name: film.title, url: taskURL(film) })) };
   }
   if (page.file === 'citation.html') {
-    webpage.mainEntity = { '@type': 'CreativeWork', name: paperTitle, url, author: { '@type': 'Organization', name: 'FrontierVideo Bench Team', url: `${origin}team.html` } };
+    webpage.mainEntity = { '@type': 'CreativeWork', name: paperTitle, url, author: { '@type': 'Organization', name: '3DGameAgentBench Bench Team', url: `${origin}team.html` } };
   }
   const metadata = `<!-- BEGIN DISCOVERY METADATA: generated by scripts/build-discovery.mjs -->
     <title>${escape(page.title)}</title>
@@ -43,7 +43,7 @@ for (const page of pages) {
     <link rel="canonical" href="${url}" />
     <meta name="robots" content="index, follow, max-image-preview:large" />
     <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="FrontierVideo" />
+    <meta property="og:site_name" content="3DGameAgentBench" />
     <meta property="og:locale" content="en_US" />
     <meta property="og:url" content="${url}" />
     <meta property="og:title" content="${escape(page.title)}" />
@@ -97,7 +97,7 @@ for (const page of pages) {
 }
 outputs.set('robots.txt', `User-agent: *\nAllow: /\n\nSitemap: ${origin}sitemap.xml\n`);
 outputs.set('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${pages.map(page => `  <url><loc>${origin + page.path}</loc></url>`).join('\n')}\n</urlset>\n`);
-outputs.set('llms.txt', `# FrontierVideo\n\n> ${description}\n\nAgents deliver a rendered video and the complete, renderable program. Both tracks, Reconstruction and Creation, are released. The Home leaderboard covers four Reconstruction forms and one Creation form with equal weights. Overall requires five complete form scores. Seven systems are ranked by Overall, the mean of the five forms at 20% each. Script scores come from the Script Realization study (20 tasks, four properties) including Kimi K3, MiMo V2.6 Pro and Step 5 Preview, which were run later on the same tasks. Each Reconstruction form ranks the systems by its 20-task mean. The dataset is not yet released.\n\n## Project\n\n${pages.map(page => `- [${page.name}](${origin + page.path}): ${page.description}`).join('\n')}\n- [GitHub organization](https://github.com/FrontierVideo): Public project presence.\n\n## Tasks\n\nReconstruction forms: Visual Recreation, Footage Editing, Motion Fusion, and 3D Camerawork. Creation includes Script Realization tasks, starting from a creative brief.\n\n- [Preview catalog](${origin}data/films.json): Public case metadata and media paths.\n\n## Citation\n\nTitle: ${paperTitle}\nAuthor: FrontierVideo Bench Team\nYear: 2026\n\n- [Paper on alphaXiv](https://www.alphaxiv.org/abs/2611.frontier-video)\n\nContact: tianfuwang.cs@gmail.com\n`);
+outputs.set('llms.txt', `# 3DGameAgentBench\n\n> ${description}\n\nAgents deliver a rendered video and the complete, renderable program. Both tracks, Reconstruction and Creation, are released. The Home leaderboard covers four Reconstruction forms and one Creation form with equal weights. Overall requires five complete form scores. Seven systems are ranked by Overall, the mean of the five forms at 20% each. Script scores come from the Script Realization study (20 tasks, four properties) including Kimi K3, MiMo V2.6 Pro and Step 5 Preview, which were run later on the same tasks. Each Reconstruction form ranks the systems by its 20-task mean. The dataset is not yet released.\n\n## Project\n\n${pages.map(page => `- [${page.name}](${origin + page.path}): ${page.description}`).join('\n')}\n- [GitHub organization](https://github.com/3DGameAgentBench): Public project presence.\n\n## Tasks\n\nReconstruction forms: Visual Recreation, Footage Editing, Motion Fusion, and 3D Camerawork. Creation includes Script Realization tasks, starting from a creative brief.\n\n- [Preview catalog](${origin}data/films.json): Public case metadata and media paths.\n\n## Citation\n\nTitle: ${paperTitle}\nAuthor: 3DGameAgentBench Bench Team\nYear: 2026\n\n- [Paper on alphaXiv](https://www.alphaxiv.org/abs/2611.frontier-video)\n\nContact: tianfuwang.cs@gmail.com\n`);
 let stale = false;
 for (const [file, content] of outputs) {
   if (process.argv.includes('--check')) {
