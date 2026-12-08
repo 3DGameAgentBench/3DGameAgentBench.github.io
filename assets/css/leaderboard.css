@@ -161,7 +161,112 @@
 }
 .board-logo { display: block; width: 22px; height: 22px; object-fit: contain; }
 .board-identity { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
-.board-name { font: 600 15px/1.3 var(--font); color: var(--text); letter-spacing: -0.01em; }
+.board-name { font: 600 15px/1.3 var(--font); color: var(--text); letter-spacing: -0.01em; display: inline-flex; align-items: center; gap: 5px; }
+.board-model-btn {
+  display: block;
+  width: 100%;
+  padding: 6px 8px;
+  margin: -6px -8px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+  transition: background 150ms ease;
+}
+.board-model-btn:hover { background: color-mix(in srgb, var(--accent) 8%, transparent); }
+.board-model-btn:hover .board-name { color: var(--accent-strong); }
+.board-detail-hint { font-size: 12px; color: var(--accent); opacity: 0.55; transition: opacity 150ms ease, transform 150ms ease; }
+.board-model-btn:hover .board-detail-hint { opacity: 1; transform: translate(1px, -1px); }
+
+/* Model detail modal */
+.model-detail-dialog {
+  width: min(780px, calc(100vw - 24px));
+  max-height: min(88vh, 840px);
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: var(--surface-raised);
+  color: var(--text);
+  box-shadow: 0 28px 70px -20px rgba(0, 0, 0, 0.35);
+  overflow: hidden;
+}
+.model-detail-dialog::backdrop {
+  background: rgba(20, 19, 18, 0.55);
+  backdrop-filter: blur(6px);
+}
+.model-detail-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 18px 22px;
+  border-bottom: 1px solid var(--line);
+  background: var(--surface);
+}
+.model-detail-title-wrap { display: flex; align-items: center; gap: 14px; }
+.model-detail-title-wrap h3 { margin: 0; font: 600 18px/1.25 var(--font); letter-spacing: -0.02em; }
+.model-detail-meta { margin: 3px 0 0; font: 400 12.5px/1.3 var(--mono); color: var(--muted); }
+.model-detail-close {
+  display: grid; place-items: center; width: 36px; height: 36px; border: 1px solid var(--line);
+  border-radius: 50%; background: var(--surface-raised); color: var(--muted); cursor: pointer;
+}
+.model-detail-close:hover { color: var(--text); border-color: var(--accent-line); }
+.model-detail-close svg { width: 16px; height: 16px; }
+.model-detail-body {
+  padding: 20px 22px 24px;
+  overflow-y: auto;
+  max-height: calc(min(88vh, 840px) - 76px);
+  display: grid;
+  gap: 20px;
+}
+.md-summary-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+.md-stat-card {
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+}
+.md-stat-val { font: 700 20px/1.15 var(--mono); color: var(--text); }
+.md-stat-val.is-accent { color: var(--accent-strong); }
+.md-stat-lbl { margin-top: 4px; font: 400 11.5px/1.3 var(--font); color: var(--muted); }
+.md-section-title {
+  margin: 0 0 10px;
+  font: 600 12px/1.2 var(--mono);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--accent-strong);
+}
+.md-bars-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px 18px;
+}
+.md-bar-row { display: grid; gap: 5px; }
+.md-bar-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; font: 500 12.5px/1.3 var(--font); }
+.md-bar-val { font: 600 12.5px/1.3 var(--mono); color: var(--text); }
+.md-bar-rank { font: 500 11px/1 var(--mono); color: var(--muted); margin-left: 4px; }
+.md-bar-track { height: 7px; border-radius: 999px; background: color-mix(in srgb, var(--line) 70%, transparent); overflow: hidden; }
+.md-bar-track > span { display: block; height: 100%; border-radius: inherit; background: var(--accent); }
+.md-split-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+.md-box {
+  padding: 14px 16px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--surface);
+}
+@media (max-width: 640px) {
+  .md-summary-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .md-bars-grid, .md-split-grid { grid-template-columns: minmax(0, 1fr); }
+}
 .board-id {
   display: inline-flex;
   align-items: center;

@@ -273,7 +273,345 @@ function initSortableBoard() {
   });
 }
 
+const MODEL_DETAILS = {
+  "gpt62astra-codex": {
+    name: "GPT-6.2 Astra",
+    agent: "Codex",
+    logo: "./assets/models/logo-openai.png",
+    rank: 1,
+    overall: 55.3,
+    raw: 54.5,
+    ci: "[47.2%, 63.1%]",
+    pass: 359, fail: 79, unk: 142, decPct: 75.5,
+    s1: { rank: 2, score: 58.2 }, s2: { rank: 1, score: 55.0 },
+    vis: { hidden: 54.8, hiddenRk: 2, pub: 58.4, pubRk: 1 },
+    evals: [
+      { en: "Visual & Multimodal", zh: "视觉/多模态整合", score: 56.2, rank: 1 },
+      { en: "Pure State Logic", zh: "纯状态逻辑", score: 53.5, rank: 1 },
+      { en: "3D Geometry & Space", zh: "3D几何与空间", score: 55.0, rank: 3 },
+    ],
+    caps: [
+      { en: "Core Mechanics", zh: "核心机制与状态机", score: 57.6, rank: 2 },
+      { en: "Physics & Timing", zh: "物理、碰撞与时序", score: 46.6, rank: 2 },
+      { en: "Interaction", zh: "操作与交互响应", score: 61.9, rank: 3 },
+      { en: "Rendering & UI", zh: "画面渲染与UI/HUD", score: 61.3, rank: 1 },
+      { en: "Audio (Tier-C)", zh: "音频表现 †", score: 36.2, rank: 1 },
+    ],
+    genres: [
+      { en: "Action Adventure", zh: "动作冒险", score: 43.6, rank: 3 },
+      { en: "Sports", zh: "体育竞技", score: 66.4, rank: 2 },
+      { en: "Shooter & Combat", zh: "射击战斗", score: 64.8, rank: 1 },
+      { en: "Exploration & Survival", zh: "探索生存", score: 58.1, rank: 1 },
+      { en: "Strategy & Command", zh: "策略指挥", score: 37.1, rank: 6 },
+      { en: "Racing & Driving", zh: "竞速驾驶", score: 70.4, rank: 1 },
+      { en: "Simulation & Tycoon", zh: "模拟经营", score: 51.9, rank: 1 },
+      { en: "Puzzle †", zh: "益智解谜 †", score: 37.0, rank: 3 },
+      { en: "Casual & Rhythm †", zh: "休闲与节奏 †", score: 67.0, rank: 2 },
+    ],
+  },
+  "gpt62sol": {
+    name: "GPT-6.2 Sol",
+    agent: "Codex",
+    logo: "./assets/models/logo-openai.png",
+    rank: 2,
+    overall: 55.0,
+    raw: 53.7,
+    ci: "[47.1%, 62.4%]",
+    pass: 344, fail: 101, unk: 135, decPct: 76.7,
+    s1: { rank: 1, score: 58.8 }, s2: { rank: 2, score: 52.7 },
+    vis: { hidden: 55.7, hiddenRk: 1, pub: 52.6, pubRk: 3 },
+    evals: [
+      { en: "Visual & Multimodal", zh: "视觉/多模态整合", score: 55.4, rank: 2 },
+      { en: "Pure State Logic", zh: "纯状态逻辑", score: 53.4, rank: 2 },
+      { en: "3D Geometry & Space", zh: "3D几何与空间", score: 65.8, rank: 1 },
+    ],
+    caps: [
+      { en: "Core Mechanics", zh: "核心机制与状态机", score: 58.8, rank: 1 },
+      { en: "Physics & Timing", zh: "物理、碰撞与时序", score: 50.8, rank: 1 },
+      { en: "Interaction", zh: "操作与交互响应", score: 65.6, rank: 1 },
+      { en: "Rendering & UI", zh: "画面渲染与UI/HUD", score: 55.2, rank: 5 },
+      { en: "Audio (Tier-C)", zh: "音频表现 †", score: 0.1, rank: 17 },
+    ],
+    genres: [
+      { en: "Action Adventure", zh: "动作冒险", score: 46.6, rank: 2 },
+      { en: "Sports", zh: "体育竞技", score: 66.6, rank: 1 },
+      { en: "Shooter & Combat", zh: "射击战斗", score: 56.6, rank: 2 },
+      { en: "Exploration & Survival", zh: "探索生存", score: 50.8, rank: 2 },
+      { en: "Strategy & Command", zh: "策略指挥", score: 58.0, rank: 1 },
+      { en: "Racing & Driving", zh: "竞速驾驶", score: 62.3, rank: 2 },
+      { en: "Simulation & Tycoon", zh: "模拟经营", score: 51.2, rank: 2 },
+      { en: "Puzzle †", zh: "益智解谜 †", score: 36.9, rank: 4 },
+      { en: "Casual & Rhythm †", zh: "休闲与节奏 †", score: 59.5, rank: 9 },
+    ],
+  },
+  "opus5.5": {
+    name: "Claude Opus 5.5",
+    agent: "Claude Code",
+    logo: "./assets/models/logo-claude.png",
+    rank: 3,
+    overall: 42.1,
+    raw: 40.9,
+    ci: "[36.2%, 48.2%]",
+    pass: 328, fail: 140, unk: 112, decPct: 80.7,
+    s1: null, s2: null,
+    vis: { hidden: 40.1, hiddenRk: 3, pub: 53.9, pubRk: 2 },
+    evals: [
+      { en: "Visual & Multimodal", zh: "视觉/多模态整合", score: 42.6, rank: 3 },
+      { en: "Pure State Logic", zh: "纯状态逻辑", score: 38.4, rank: 5 },
+      { en: "3D Geometry & Space", zh: "3D几何与空间", score: 58.0, rank: 2 },
+    ],
+    caps: [
+      { en: "Core Mechanics", zh: "核心机制与状态机", score: 45.4, rank: 3 },
+      { en: "Physics & Timing", zh: "物理、碰撞与时序", score: 34.3, rank: 3 },
+      { en: "Interaction", zh: "操作与交互响应", score: 52.4, rank: 5 },
+      { en: "Rendering & UI", zh: "画面渲染与UI/HUD", score: 42.1, rank: 7 },
+      { en: "Audio (Tier-C)", zh: "音频表现 †", score: 7.8, rank: 2 },
+    ],
+    genres: [
+      { en: "Action Adventure", zh: "动作冒险", score: 46.6, rank: 1 },
+      { en: "Sports", zh: "体育竞技", score: 44.1, rank: 7 },
+      { en: "Shooter & Combat", zh: "射击战斗", score: 44.7, rank: 6 },
+      { en: "Exploration & Survival", zh: "探索生存", score: 43.4, rank: 3 },
+      { en: "Strategy & Command", zh: "策略指挥", score: 34.7, rank: 8 },
+      { en: "Racing & Driving", zh: "竞速驾驶", score: 40.7, rank: 7 },
+      { en: "Simulation & Tycoon", zh: "模拟经营", score: 39.7, rank: 4 },
+      { en: "Puzzle †", zh: "益智解谜 †", score: 27.9, rank: 7 },
+      { en: "Casual & Rhythm †", zh: "休闲与节奏 †", score: 46.4, rank: 10 },
+    ],
+  },
+  "gpt6astra": {
+    name: "GPT-6 Astra",
+    agent: "Codex",
+    logo: "./assets/models/logo-openai.png",
+    rank: 4,
+    overall: 41.6,
+    raw: 39.5,
+    ci: "[34.7%, 50.6%]",
+    pass: 321, fail: 137, unk: 122, decPct: 79.0,
+    s1: null, s2: null,
+    vis: { hidden: 39.8, hiddenRk: 4, pub: 50.6, pubRk: 4 },
+    evals: [
+      { en: "Visual & Multimodal", zh: "视觉/多模态整合", score: 38.9, rank: 5 },
+      { en: "Pure State Logic", zh: "纯状态逻辑", score: 42.9, rank: 3 },
+      { en: "3D Geometry & Space", zh: "3D几何与空间", score: 52.5, rank: 4 },
+    ],
+    caps: [
+      { en: "Core Mechanics", zh: "核心机制与状态机", score: 42.4, rank: 6 },
+      { en: "Physics & Timing", zh: "物理、碰撞与时序", score: 30.8, rank: 4 },
+      { en: "Interaction", zh: "操作与交互响应", score: 62.9, rank: 2 },
+      { en: "Rendering & UI", zh: "画面渲染与UI/HUD", score: 56.6, rank: 4 },
+      { en: "Audio (Tier-C)", zh: "音频表现 †", score: 3.0, rank: 13 },
+    ],
+    genres: [
+      { en: "Action Adventure", zh: "动作冒险", score: 37.7, rank: 7 },
+      { en: "Sports", zh: "体育竞技", score: 48.1, rank: 3 },
+      { en: "Shooter & Combat", zh: "射击战斗", score: 47.9, rank: 5 },
+      { en: "Exploration & Survival", zh: "探索生存", score: 33.4, rank: 7 },
+      { en: "Strategy & Command", zh: "策略指挥", score: 49.7, rank: 3 },
+      { en: "Racing & Driving", zh: "竞速驾驶", score: 29.1, rank: 12 },
+      { en: "Simulation & Tycoon", zh: "模拟经营", score: 40.1, rank: 3 },
+      { en: "Puzzle †", zh: "益智解谜 †", score: 48.7, rank: 1 },
+      { en: "Casual & Rhythm †", zh: "休闲与节奏 †", score: 42.5, rank: 12 },
+    ],
+  },
+  "gpt5.6": {
+    name: "GPT-5.6",
+    agent: "Codex",
+    logo: "./assets/models/logo-openai.png",
+    rank: 9,
+    overall: 33.0,
+    raw: 31.9,
+    ci: "[26.4%, 39.7%]",
+    pass: 277, fail: 203, unk: 100, decPct: 82.8,
+    s1: null, s2: null,
+    vis: { hidden: 32.1, hiddenRk: 10, pub: 39.6, pubRk: 8 },
+    evals: [
+      { en: "Visual & Multimodal", zh: "视觉/多模态整合", score: 34.1, rank: 8 },
+      { en: "Pure State Logic", zh: "纯状态逻辑", score: 32.8, rank: 9 },
+      { en: "3D Geometry & Space", zh: "3D几何与空间", score: 27.1, rank: 12 },
+    ],
+    caps: [
+      { en: "Core Mechanics", zh: "核心机制与状态机", score: 42.5, rank: 5 },
+      { en: "Physics & Timing", zh: "物理、碰撞与时序", score: 16.5, rank: 16 },
+      { en: "Interaction", zh: "操作与交互响应", score: 31.7, rank: 13 },
+      { en: "Rendering & UI", zh: "画面渲染与UI/HUD", score: 34.8, rank: 13 },
+      { en: "Audio (Tier-C)", zh: "音频表现 †", score: 3.1, rank: 12 },
+    ],
+    genres: [
+      { en: "Action Adventure", zh: "动作冒险", score: 38.3, rank: 6 },
+      { en: "Sports", zh: "体育竞技", score: 30.8, rank: 12 },
+      { en: "Shooter & Combat", zh: "射击战斗", score: 50.8, rank: 3 },
+      { en: "Exploration & Survival", zh: "探索生存", score: 30.9, rank: 9 },
+      { en: "Strategy & Command", zh: "策略指挥", score: 13.4, rank: 17 },
+      { en: "Racing & Driving", zh: "竞速驾驶", score: 32.1, rank: 10 },
+      { en: "Simulation & Tycoon", zh: "模拟经营", score: 24.7, rank: 9 },
+      { en: "Puzzle †", zh: "益智解谜 †", score: 33.1, rank: 5 },
+      { en: "Casual & Rhythm †", zh: "休闲与节奏 †", score: 31.0, rank: 15 },
+    ],
+  },
+  "opus5": {
+    name: "Claude Opus 5",
+    agent: "Claude Code",
+    logo: "./assets/models/logo-claude.png",
+    rank: 14,
+    overall: 26.7,
+    raw: 26.4,
+    ci: "[21.6%, 31.7%]",
+    pass: 242, fail: 247, unk: 91, decPct: 84.3,
+    s1: null, s2: null,
+    vis: { hidden: 26.0, hiddenRk: 14, pub: 31.1, pubRk: 16 },
+    evals: [
+      { en: "Visual & Multimodal", zh: "视觉/多模态整合", score: 27.6, rank: 14 },
+      { en: "Pure State Logic", zh: "纯状态逻辑", score: 23.1, rank: 14 },
+      { en: "3D Geometry & Space", zh: "3D几何与空间", score: 38.9, rank: 5 },
+    ],
+    caps: [
+      { en: "Core Mechanics", zh: "核心机制与状态机", score: 29.2, rank: 14 },
+      { en: "Physics & Timing", zh: "物理、碰撞与时序", score: 19.4, rank: 13 },
+      { en: "Interaction", zh: "操作与交互响应", score: 32.0, rank: 12 },
+      { en: "Rendering & UI", zh: "画面渲染与UI/HUD", score: 33.0, rank: 15 },
+      { en: "Audio (Tier-C)", zh: "音频表现 †", score: 7.6, rank: 6 },
+    ],
+    genres: [
+      { en: "Action Adventure", zh: "动作冒险", score: 21.7, rank: 15 },
+      { en: "Sports", zh: "体育竞技", score: 17.6, rank: 17 },
+      { en: "Shooter & Combat", zh: "射击战斗", score: 38.5, rank: 9 },
+      { en: "Exploration & Survival", zh: "探索生存", score: 17.6, rank: 15 },
+      { en: "Strategy & Command", zh: "策略指挥", score: 23.7, rank: 15 },
+      { en: "Racing & Driving", zh: "竞速驾驶", score: 42.6, rank: 4 },
+      { en: "Simulation & Tycoon", zh: "模拟经营", score: 27.3, rank: 8 },
+      { en: "Puzzle †", zh: "益智解谜 †", score: 20.2, rank: 12 },
+      { en: "Casual & Rhythm †", zh: "休闲与节奏 †", score: 66.0, rank: 4 },
+    ],
+  },
+  "kimik3": {
+    name: "Kimi K3",
+    agent: "Kimi CLI",
+    logo: "./assets/models/logo-kimi.jpeg",
+    rank: 16,
+    overall: 24.6,
+    raw: 24.0,
+    ci: "[19.2%, 30.1%]",
+    pass: 230, fail: 257, unk: 93, decPct: 84.0,
+    s1: null, s2: null,
+    vis: { hidden: 23.8, hiddenRk: 15, pub: 31.1, pubRk: 17 },
+    evals: [
+      { en: "Visual & Multimodal", zh: "视觉/多模态整合", score: 30.0, rank: 12 },
+      { en: "Pure State Logic", zh: "纯状态逻辑", score: 15.9, rank: 17 },
+      { en: "3D Geometry & Space", zh: "3D几何与空间", score: 38.7, rank: 6 },
+    ],
+    caps: [
+      { en: "Core Mechanics", zh: "核心机制与状态机", score: 26.1, rank: 17 },
+      { en: "Physics & Timing", zh: "物理、碰撞与时序", score: 19.3, rank: 14 },
+      { en: "Interaction", zh: "操作与交互响应", score: 29.8, rank: 14 },
+      { en: "Rendering & UI", zh: "画面渲染与UI/HUD", score: 36.3, rank: 11 },
+      { en: "Audio (Tier-C)", zh: "音频表现 †", score: 3.3, rank: 10 },
+    ],
+    genres: [
+      { en: "Action Adventure", zh: "动作冒险", score: 16.5, rank: 17 },
+      { en: "Sports", zh: "体育竞技", score: 28.4, rank: 14 },
+      { en: "Shooter & Combat", zh: "射击战斗", score: 26.3, rank: 17 },
+      { en: "Exploration & Survival", zh: "探索生存", score: 27.8, rank: 10 },
+      { en: "Strategy & Command", zh: "策略指挥", score: 25.9, rank: 14 },
+      { en: "Racing & Driving", zh: "竞速驾驶", score: 33.0, rank: 9 },
+      { en: "Simulation & Tycoon", zh: "模拟经营", score: 23.0, rank: 11 },
+      { en: "Puzzle †", zh: "益智解谜 †", score: 27.3, rank: 8 },
+      { en: "Casual & Rhythm †", zh: "休闲与节奏 †", score: 12.4, rank: 17 },
+    ],
+  },
+};
+
+function initModelDetailDialog() {
+  const dialog = document.getElementById("model-detail-dialog");
+  const markEl = document.getElementById("model-detail-mark");
+  const titleEl = document.getElementById("model-detail-title");
+  const metaEl = document.getElementById("model-detail-meta");
+  const bodyEl = document.getElementById("model-detail-body");
+  const closeBtn = document.getElementById("model-detail-close");
+  if (!dialog || !bodyEl) return;
+
+  function renderBars(items, isZh) {
+    return items.map(it => `
+      <div class="md-bar-row">
+        <div class="md-bar-head">
+          <span>${isZh ? it.zh : it.en}</span>
+          <span class="md-bar-val">${it.score.toFixed(1)}% <span class="md-bar-rank">#${it.rank}</span></span>
+        </div>
+        <div class="md-bar-track"><span style="width:${Math.min(100, Math.max(0, it.score))}%"></span></div>
+      </div>
+    `).join("");
+  }
+
+  function openModel(id) {
+    const m = MODEL_DETAILS[id];
+    if (!m) return;
+    const isZh = document.documentElement.lang === "zh-CN";
+    markEl.innerHTML = `<img class="board-logo" src="${m.logo}" alt="${m.name}" width="22" height="22" />`;
+    titleEl.textContent = m.name;
+    metaEl.textContent = isZh
+      ? `${m.agent} · 17 模型总榜 #${m.rank} · HardBench-Core v3.1 (580 原子)`
+      : `${m.agent} · Full 17-Model Rank #${m.rank} · HardBench-Core v3.1 (580 atoms)`;
+
+    const dualTrackHtml = (m.s1 && m.s2) ? `
+      <div class="md-bar-row">
+        <div class="md-bar-head"><span>${isZh ? "Stage-1 运行时轨" : "Stage-1 Runtime"}</span><span class="md-bar-val">${m.s1.score.toFixed(1)}% <span class="md-bar-rank">#${m.s1.rank}</span></span></div>
+        <div class="md-bar-track"><span style="width:${m.s1.score}%"></span></div>
+      </div>
+      <div class="md-bar-row">
+        <div class="md-bar-head"><span>${isZh ? "Stage-2 源码解锁轨" : "Stage-2 Source Unlock"}</span><span class="md-bar-val">${m.s2.score.toFixed(1)}% <span class="md-bar-rank">#${m.s2.rank}</span></span></div>
+        <div class="md-bar-track"><span style="width:${m.s2.score}%"></span></div>
+      </div>` : "";
+
+    bodyEl.innerHTML = `
+      <div class="md-summary-grid">
+        <div class="md-stat-card"><div class="md-stat-val is-accent">${m.overall.toFixed(1)}%</div><div class="md-stat-lbl">${isZh ? "v3.1 正式总分" : "v3.1 Official Score"}</div></div>
+        <div class="md-stat-card"><div class="md-stat-val">${m.raw.toFixed(1)}%</div><div class="md-stat-lbl">${isZh ? "Raw DW2 实测" : "Raw DW2"}</div></div>
+        <div class="md-stat-card"><div class="md-stat-val">${m.decPct.toFixed(1)}%</div><div class="md-stat-lbl">${isZh ? `已判定 (${m.pass}P / ${m.fail}F)` : `Decided (${m.pass}P / ${m.fail}F)`}</div></div>
+        <div class="md-stat-card"><div class="md-stat-val" style="font-size:15px;padding-top:3px">${m.ci}</div><div class="md-stat-lbl">${isZh ? "95% 置信区间" : "95% Bootstrap CI"}</div></div>
+      </div>
+      <div>
+        <h4 class="md-section-title">${isZh ? "5 大能力维度 (Dim-IRT)" : "5 Capability Dimensions (Dim-IRT)"}</h4>
+        <div class="md-bars-grid">${renderBars(m.caps, isZh)}</div>
+      </div>
+      <div class="md-split-grid">
+        <div class="md-box">
+          <h4 class="md-section-title">${isZh ? "评估方式分桶" : "Evaluation Buckets"}</h4>
+          <div style="display:grid;gap:10px">${renderBars(m.evals, isZh)}</div>
+        </div>
+        <div class="md-box">
+          <h4 class="md-section-title">${isZh ? "Hidden / Public 泛化" : "Hidden / Public Split"}</h4>
+          <div style="display:grid;gap:10px">
+            <div class="md-bar-row">
+              <div class="md-bar-head"><span>Hidden (H*, N=333)</span><span class="md-bar-val">${m.vis.hidden.toFixed(1)}% <span class="md-bar-rank">#${m.vis.hiddenRk}</span></span></div>
+              <div class="md-bar-track"><span style="width:${m.vis.hidden}%"></span></div>
+            </div>
+            <div class="md-bar-row">
+              <div class="md-bar-head"><span>Public (C*, N=247)</span><span class="md-bar-val">${m.vis.pub.toFixed(1)}% <span class="md-bar-rank">#${m.vis.pubRk}</span></span></div>
+              <div class="md-bar-track"><span style="width:${m.vis.pub}%"></span></div>
+            </div>
+            ${dualTrackHtml}
+          </div>
+        </div>
+      </div>
+      <div>
+        <h4 class="md-section-title">${isZh ? "9 大官方游戏类型得分" : "9 Official Game Genres"}</h4>
+        <div class="md-bars-grid">${renderBars(m.genres, isZh)}</div>
+      </div>
+    `;
+    dialog.showModal();
+  }
+
+  document.querySelectorAll("[data-open-model]").forEach(btn => {
+    btn.addEventListener("click", () => openModel(btn.dataset.openModel));
+  });
+  closeBtn?.addEventListener("click", () => dialog.close());
+  dialog.addEventListener("click", e => {
+    if (e.target === dialog) dialog.close();
+  });
+}
+
 document.addEventListener("DOMContentLoaded", () => {
   initHero3D();
   initSortableBoard();
+  initModelDetailDialog();
 });
