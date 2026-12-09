@@ -520,6 +520,41 @@ const MODEL_DETAILS = {
       { en: "Casual & Rhythm †", zh: "休闲与节奏 †", score: 12.4, rank: 17 },
     ],
   },
+  "minimaxm31flash": {
+    name: "MiniMax M3.1 Flash",
+    agent: "MiniMax",
+    logo: "./assets/models/logo-minimax.svg",
+    rank: 17,
+    overall: 23.2,
+    raw: 21.8,
+    ci: "[18.2%, 28.2%]",
+    pass: 241, fail: 222, unk: 117, decPct: 79.8,
+    s1: null, s2: null,
+    vis: { hidden: 21.3, hiddenRk: 17, pub: 33.4, pubRk: 13 },
+    evals: [
+      { en: "Visual & Multimodal", zh: "视觉/多模态整合", score: 24.4, rank: 17 },
+      { en: "Pure State Logic", zh: "纯状态逻辑", score: 21.6, rank: 16 },
+      { en: "3D Geometry & Space", zh: "3D几何与空间", score: 23.5, rank: 16 },
+    ],
+    caps: [
+      { en: "Core Mechanics", zh: "核心机制与状态机", score: 27.3, rank: 15 },
+      { en: "Physics & Timing", zh: "物理、碰撞与时序", score: 9.7, rank: 17 },
+      { en: "Interaction", zh: "操作与交互响应", score: 29.3, rank: 15 },
+      { en: "Rendering & UI", zh: "画面渲染与UI/HUD", score: 37.7, rank: 10 },
+      { en: "Audio (Tier-C)", zh: "音频表现 †", score: 3.3, rank: 11 },
+    ],
+    genres: [
+      { en: "Action Adventure", zh: "动作冒险", score: 23.3, rank: 13 },
+      { en: "Sports", zh: "体育竞技", score: 27.6, rank: 15 },
+      { en: "Shooter & Combat", zh: "射击战斗", score: 35.7, rank: 11 },
+      { en: "Exploration & Survival", zh: "探索生存", score: 15.9, rank: 17 },
+      { en: "Strategy & Command", zh: "策略指挥", score: 26.7, rank: 13 },
+      { en: "Racing & Driving", zh: "竞速驾驶", score: 17.8, rank: 16 },
+      { en: "Simulation & Tycoon", zh: "模拟经营", score: 12.6, rank: 16 },
+      { en: "Puzzle †", zh: "益智解谜 †", score: 7.4, rank: 17 },
+      { en: "Casual & Rhythm †", zh: "休闲与节奏 †", score: 64.1, rank: 5 },
+    ],
+  },
 };
 
 function initModelDetailDialog() {

@@ -304,6 +304,7 @@
 .board-row[data-vendor="openai"] .board-track { --board-bar: #10a37f; }
 .board-row[data-vendor="kimi"] .board-track { --board-bar: #2b7de9; }
 .board-row[data-vendor="deepseek"] .board-track { --board-bar: #4d6bfe; }
+.board-row[data-vendor="minimax"] .board-track { --board-bar: #e11d48; }
 .board-track > span {
   display: block;
   height: 100%;
@@ -406,10 +407,10 @@
 .aa-chart {
   position: relative;
   display: grid;
-  grid-template-columns: repeat(7, minmax(76px, 1fr));
+  grid-template-columns: repeat(8, minmax(76px, 1fr));
   align-items: end;
   gap: clamp(12px, 2vw, 24px);
-  min-width: 580px;
+  min-width: 660px;
   padding: 18px 14px 0;
 }
 
@@ -482,6 +483,7 @@
 .aa-col[data-vendor="openai"] .aa-bar { background: #4a9688; }
 .aa-col[data-vendor="claude"] .aa-bar { background: #d97757; }
 .aa-col[data-vendor="kimi"] .aa-bar { background: #4686d6; }
+.aa-col[data-vendor="minimax"] .aa-bar { background: #e11d48; }
 
 .aa-axis-meta {
   display: flex;
