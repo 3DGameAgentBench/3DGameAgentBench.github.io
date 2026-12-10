@@ -557,7 +557,7 @@ const MODEL_DETAILS = {
   },
   "glm53flash": {
     name: "GLM-5.3-Flash",
-    agent: "Zhipu AI",
+    agent: "ZCode",
     logo: "./assets/models/logo-glm.png",
     rank: 15,
     overall: 25.4,
