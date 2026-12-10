@@ -590,6 +590,41 @@ const MODEL_DETAILS = {
       { en: "Casual & Rhythm †", zh: "休闲与节奏 †", score: 35.0, rank: 14 },
     ],
   },
+  "qwen4max": {
+    name: "Qwen4-Max",
+    agent: "Qwen",
+    logo: "./assets/models/logo-qwen.png",
+    rank: 13,
+    overall: 28.5,
+    raw: 25.6,
+    ci: "[23.4%, 35.2%]",
+    pass: 280, fail: 186, unk: 114, decPct: 80.3,
+    s1: null, s2: null,
+    vis: { hidden: 27.5, hiddenRk: 13, pub: 33.9, pubRk: 12 },
+    evals: [
+      { en: "Visual & Multimodal", zh: "视觉/多模态整合", score: 27.9, rank: 13 },
+      { en: "Pure State Logic", zh: "纯状态逻辑", score: 27.9, rank: 12 },
+      { en: "3D Geometry & Space", zh: "3D几何与空间", score: 34.4, rank: 10 },
+    ],
+    caps: [
+      { en: "Core Mechanics", zh: "核心机制与状态机", score: 33.4, rank: 12 },
+      { en: "Physics & Timing", zh: "物理、碰撞与时序", score: 18.0, rank: 15 },
+      { en: "Interaction", zh: "操作与交互响应", score: 34.0, rank: 11 },
+      { en: "Rendering & UI", zh: "画面渲染与UI/HUD", score: 32.4, rank: 16 },
+      { en: "Audio (Tier-C)", zh: "音频表现 †", score: 1.3, rank: 16 },
+    ],
+    genres: [
+      { en: "Action Adventure", zh: "动作冒险", score: 22.7, rank: 14 },
+      { en: "Sports", zh: "体育竞技", score: 37.2, rank: 11 },
+      { en: "Shooter & Combat", zh: "射击战斗", score: 38.8, rank: 8 },
+      { en: "Exploration & Survival", zh: "探索生存", score: 34.7, rank: 6 },
+      { en: "Strategy & Command", zh: "策略指挥", score: 30.5, rank: 10 },
+      { en: "Racing & Driving", zh: "竞速驾驶", score: 23.9, rank: 13 },
+      { en: "Simulation & Tycoon", zh: "模拟经营", score: 11.2, rank: 17 },
+      { en: "Puzzle †", zh: "益智解谜 †", score: 26.9, rank: 9 },
+      { en: "Casual & Rhythm †", zh: "休闲与节奏 †", score: 38.5, rank: 13 },
+    ],
+  },
 };
 
 function initModelDetailDialog() {
