@@ -555,6 +555,41 @@ const MODEL_DETAILS = {
       { en: "Casual & Rhythm †", zh: "休闲与节奏 †", score: 64.1, rank: 5 },
     ],
   },
+  "glm53flash": {
+    name: "GLM-5.3-Flash",
+    agent: "Zhipu AI",
+    logo: "./assets/models/logo-glm.png",
+    rank: 15,
+    overall: 25.4,
+    raw: 23.8,
+    ci: "[20.1%, 30.2%]",
+    pass: 244, fail: 198, unk: 138, decPct: 76.2,
+    s1: null, s2: null,
+    vis: { hidden: 23.0, hiddenRk: 16, pub: 40.8, pubRk: 7 },
+    evals: [
+      { en: "Visual & Multimodal", zh: "视觉/多模态整合", score: 26.0, rank: 16 },
+      { en: "Pure State Logic", zh: "纯状态逻辑", score: 24.0, rank: 13 },
+      { en: "3D Geometry & Space", zh: "3D几何与空间", score: 26.6, rank: 13 },
+    ],
+    caps: [
+      { en: "Core Mechanics", zh: "核心机制与状态机", score: 27.2, rank: 16 },
+      { en: "Physics & Timing", zh: "物理、碰撞与时序", score: 19.5, rank: 12 },
+      { en: "Interaction", zh: "操作与交互响应", score: 26.1, rank: 16 },
+      { en: "Rendering & UI", zh: "画面渲染与UI/HUD", score: 41.6, rank: 8 },
+      { en: "Audio (Tier-C)", zh: "音频表现 †", score: 7.8, rank: 4 },
+    ],
+    genres: [
+      { en: "Action Adventure", zh: "动作冒险", score: 24.5, rank: 12 },
+      { en: "Sports", zh: "体育竞技", score: 22.5, rank: 16 },
+      { en: "Shooter & Combat", zh: "射击战斗", score: 28.3, rank: 14 },
+      { en: "Exploration & Survival", zh: "探索生存", score: 22.4, rank: 13 },
+      { en: "Strategy & Command", zh: "策略指挥", score: 39.2, rank: 5 },
+      { en: "Racing & Driving", zh: "竞速驾驶", score: 31.7, rank: 11 },
+      { en: "Simulation & Tycoon", zh: "模拟经营", score: 15.7, rank: 15 },
+      { en: "Puzzle †", zh: "益智解谜 †", score: 20.7, rank: 11 },
+      { en: "Casual & Rhythm †", zh: "休闲与节奏 †", score: 35.0, rank: 14 },
+    ],
+  },
 };
 
 function initModelDetailDialog() {
