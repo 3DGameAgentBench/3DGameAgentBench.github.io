@@ -485,6 +485,7 @@
 .aa-col[data-vendor="openai"] .aa-bar { background: #4a9688; }
 .aa-col[data-vendor="claude"] .aa-bar { background: #d97757; }
 .aa-col[data-vendor="kimi"] .aa-bar { background: #4686d6; }
+.aa-col[data-vendor="deepseek"] .aa-bar { background: #4d6bfe; }
 .aa-col[data-vendor="minimax"] .aa-bar { background: #e11d48; }
 .aa-col[data-vendor="glm"] .aa-bar { background: #5b5bd6; }
 .aa-col[data-vendor="qwen"] .aa-bar { background: #8b5cf6; }

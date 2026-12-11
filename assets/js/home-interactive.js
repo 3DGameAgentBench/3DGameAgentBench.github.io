@@ -419,7 +419,7 @@ const MODEL_DETAILS = {
     name: "GPT-5.6",
     agent: "Codex",
     logo: "./assets/models/logo-openai.png",
-    rank: 9,
+    rank: 10,
     overall: 33.0,
     raw: 31.9,
     ci: "[26.4%, 39.7%]",
@@ -454,7 +454,7 @@ const MODEL_DETAILS = {
     name: "Claude Opus 5",
     agent: "Claude Code",
     logo: "./assets/models/logo-claude.png",
-    rank: 14,
+    rank: 15,
     overall: 26.7,
     raw: 26.4,
     ci: "[21.6%, 31.7%]",
@@ -489,7 +489,7 @@ const MODEL_DETAILS = {
     name: "Kimi K3",
     agent: "Kimi CLI",
     logo: "./assets/models/logo-kimi.jpeg",
-    rank: 16,
+    rank: 17,
     overall: 24.6,
     raw: 24.0,
     ci: "[19.2%, 30.1%]",
@@ -524,7 +524,7 @@ const MODEL_DETAILS = {
     name: "MiniMax M3.1 Flash",
     agent: "MiniMax",
     logo: "./assets/models/logo-minimax.svg",
-    rank: 17,
+    rank: 18,
     overall: 23.2,
     raw: 21.8,
     ci: "[18.2%, 28.2%]",
@@ -559,7 +559,7 @@ const MODEL_DETAILS = {
     name: "GLM-5.3-Flash",
     agent: "ZCode",
     logo: "./assets/models/logo-glm.png",
-    rank: 15,
+    rank: 16,
     overall: 25.4,
     raw: 23.8,
     ci: "[20.1%, 30.2%]",
@@ -590,11 +590,46 @@ const MODEL_DETAILS = {
       { en: "Casual & Rhythm †", zh: "休闲与节奏 †", score: 35.0, rank: 14 },
     ],
   },
+  "deepseekv4pro": {
+    name: "DeepSeek-V4-Pro",
+    agent: "DeepSeek",
+    logo: "./assets/models/logo-deepseek.png",
+    rank: 13,
+    overall: 28.7,
+    raw: 26.9,
+    ci: "[21.7%, 35.2%]",
+    pass: 253, fail: 191, unk: 136, decPct: 76.6,
+    s1: null, s2: null,
+    vis: { hidden: 27.7, hiddenRk: 13, pub: 33.4, pubRk: 15 },
+    evals: [
+      { en: "Visual & Multimodal", zh: "视觉/多模态整合", score: 31.9, rank: 12 },
+      { en: "Pure State Logic", zh: "纯状态逻辑", score: 23.0, rank: 16 },
+      { en: "3D Geometry & Space", zh: "3D几何与空间", score: 37.1, rank: 9 },
+    ],
+    caps: [
+      { en: "Core Mechanics", zh: "核心机制与状态机", score: 32.9, rank: 14 },
+      { en: "Physics & Timing", zh: "物理、碰撞与时序", score: 24.5, rank: 11 },
+      { en: "Interaction", zh: "操作与交互响应", score: 20.6, rank: 18 },
+      { en: "Rendering & UI", zh: "画面渲染与UI/HUD", score: 35.6, rank: 13 },
+      { en: "Audio (Tier-C)", zh: "音频表现 †", score: 7.8, rank: 3 },
+    ],
+    genres: [
+      { en: "Action Adventure", zh: "动作冒险", score: 32.6, rank: 9 },
+      { en: "Sports", zh: "体育竞技", score: 28.9, rank: 14 },
+      { en: "Shooter & Combat", zh: "射击战斗", score: 35.3, rank: 12 },
+      { en: "Exploration & Survival", zh: "探索生存", score: 36.8, rank: 4 },
+      { en: "Strategy & Command", zh: "策略指挥", score: 29.0, rank: 12 },
+      { en: "Racing & Driving", zh: "竞速驾驶", score: 19.3, rank: 16 },
+      { en: "Simulation & Tycoon", zh: "模拟经营", score: 21.8, rank: 13 },
+      { en: "Puzzle †", zh: "益智解谜 †", score: 12.8, rank: 17 },
+      { en: "Casual & Rhythm †", zh: "休闲与节奏 †", score: 60.1, rank: 9 },
+    ],
+  },
   "qwen4max": {
     name: "Qwen4-Max",
     agent: "Qwen",
     logo: "./assets/models/logo-qwen.png",
-    rank: 13,
+    rank: 14,
     overall: 28.5,
     raw: 25.6,
     ci: "[23.4%, 35.2%]",
@@ -655,8 +690,8 @@ function initModelDetailDialog() {
     markEl.innerHTML = `<img class="board-logo" src="${m.logo}" alt="${m.name}" width="22" height="22" />`;
     titleEl.textContent = m.name;
     metaEl.textContent = isZh
-      ? `${m.agent} · 17 模型总榜 #${m.rank} · HardBench-Core v3.1 (580 原子)`
-      : `${m.agent} · Full 17-Model Rank #${m.rank} · HardBench-Core v3.1 (580 atoms)`;
+      ? `${m.agent} · 18 模型总榜 #${m.rank} · HardBench-Core v3.1 (580 原子)`
+      : `${m.agent} · Full 18-Model Rank #${m.rank} · HardBench-Core v3.1 (580 atoms)`;
 
     const dualTrackHtml = (m.s1 && m.s2) ? `
       <div class="md-bar-row">
