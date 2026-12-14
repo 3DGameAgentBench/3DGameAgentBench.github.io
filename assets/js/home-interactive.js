@@ -237,23 +237,29 @@ function initSortableBoard() {
   const rows = Array.from(tbody.querySelectorAll("tr.board-row"));
   const keys = ["overall", "core", "physics", "interaction", "render"];
 
+  const scoreOf = (row, key) => {
+    if (!row.dataset[key]) return -Infinity;
+    const value = Number(row.dataset[key]);
+    return Number.isFinite(value) ? value : -Infinity;
+  };
+
   // Mark highest score in each capability column
   for (let colIdx = 1; colIdx < keys.length; colIdx++) {
     const key = keys[colIdx];
     let best = -Infinity;
     for (const r of rows) {
-      const v = parseFloat(r.dataset[key] || "0");
+      const v = scoreOf(r, key);
       if (v > best) best = v;
     }
     for (const r of rows) {
-      const v = parseFloat(r.dataset[key] || "0");
+      const v = scoreOf(r, key);
       const cell = r.children[colIdx + 2]; // rank(0), model(1), overall(2), core(3)...
-      if (cell && Math.abs(v - best) < 0.001) cell.classList.add("board-cell-best");
+      if (cell && best > -Infinity && Math.abs(v - best) < 0.001) cell.classList.add("board-cell-best");
     }
   }
 
   function sortBy(key) {
-    rows.sort((a, b) => parseFloat(b.dataset[key] || "0") - parseFloat(a.dataset[key] || "0"));
+    rows.sort((a, b) => scoreOf(b, key) - scoreOf(a, key));
     rows.forEach((row, idx) => {
       const rankCell = row.querySelector(".board-rank");
       if (rankCell) rankCell.textContent = String(idx + 1).padStart(2, "0");
@@ -349,7 +355,7 @@ const MODEL_DETAILS = {
     name: "Claude Opus 5.5",
     agent: "Claude Code",
     logo: "./assets/models/logo-claude.png",
-    rank: 3,
+    rank: 4,
     overall: 42.1,
     raw: 40.9,
     ci: "[36.2%, 48.2%]",
@@ -384,7 +390,7 @@ const MODEL_DETAILS = {
     name: "GPT-6 Astra",
     agent: "Codex",
     logo: "./assets/models/logo-openai.png",
-    rank: 4,
+    rank: 5,
     overall: 41.6,
     raw: 39.5,
     ci: "[34.7%, 50.6%]",
@@ -419,7 +425,7 @@ const MODEL_DETAILS = {
     name: "GPT-5.6",
     agent: "Codex",
     logo: "./assets/models/logo-openai.png",
-    rank: 10,
+    rank: 12,
     overall: 33.0,
     raw: 31.9,
     ci: "[26.4%, 39.7%]",
@@ -454,7 +460,7 @@ const MODEL_DETAILS = {
     name: "Claude Opus 5",
     agent: "Claude Code",
     logo: "./assets/models/logo-claude.png",
-    rank: 15,
+    rank: 20,
     overall: 26.7,
     raw: 26.4,
     ci: "[21.6%, 31.7%]",
@@ -489,7 +495,7 @@ const MODEL_DETAILS = {
     name: "Kimi K3",
     agent: "Kimi CLI",
     logo: "./assets/models/logo-kimi.jpeg",
-    rank: 17,
+    rank: 23,
     overall: 24.6,
     raw: 24.0,
     ci: "[19.2%, 30.1%]",
@@ -524,7 +530,7 @@ const MODEL_DETAILS = {
     name: "MiniMax M3.1 Flash",
     agent: "MiniMax",
     logo: "./assets/models/logo-minimax.svg",
-    rank: 18,
+    rank: 24,
     overall: 23.2,
     raw: 21.8,
     ci: "[18.2%, 28.2%]",
@@ -559,7 +565,7 @@ const MODEL_DETAILS = {
     name: "GLM-5.3-Flash",
     agent: "ZCode",
     logo: "./assets/models/logo-glm.png",
-    rank: 16,
+    rank: 22,
     overall: 25.4,
     raw: 23.8,
     ci: "[20.1%, 30.2%]",
@@ -594,7 +600,7 @@ const MODEL_DETAILS = {
     name: "DeepSeek-V4-Pro",
     agent: "DeepSeek",
     logo: "./assets/models/logo-deepseek.png",
-    rank: 13,
+    rank: 17,
     overall: 28.7,
     raw: 26.9,
     ci: "[21.7%, 35.2%]",
@@ -629,7 +635,7 @@ const MODEL_DETAILS = {
     name: "Qwen4-Max",
     agent: "Qwen",
     logo: "./assets/models/logo-qwen.png",
-    rank: 14,
+    rank: 18,
     overall: 28.5,
     raw: 25.6,
     ci: "[23.4%, 35.2%]",
@@ -660,6 +666,291 @@ const MODEL_DETAILS = {
       { en: "Casual & Rhythm †", zh: "休闲与节奏 †", score: 38.5, rank: 13 },
     ],
   },
+  "minimaxm4": {
+    "name": "MiniMax-M4",
+    "agent": "MiniMax",
+    "logo": "./assets/models/logo-minimax.svg",
+    "rank": 3,
+    "overall": 45.1,
+    "raw": 41.9,
+    "pass": 275,
+    "fail": 111,
+    "unk": 162,
+    "decPct": 70.4,
+    "theta": "+1.072",
+    "coverage": 61,
+    "ci": null,
+    "s1": null,
+    "s2": null,
+    "vis": null,
+    "evals": [],
+    "caps": [],
+    "genres": []
+  },
+  "geminineon": {
+    "name": "Gemini 4 Neon",
+    "agent": "Gemini",
+    "logo": "./assets/models/logo-google.png",
+    "rank": 6,
+    "overall": 40.5,
+    "raw": 37.6,
+    "pass": 311,
+    "fail": 130,
+    "unk": 139,
+    "decPct": 76.0,
+    "theta": "+1.007",
+    "ci": null,
+    "s1": null,
+    "s2": null,
+    "vis": null,
+    "evals": [],
+    "caps": [],
+    "genres": []
+  },
+  "kimik3.1pro": {
+    "name": "Kimi K3.1 Pro",
+    "agent": "Kimi CLI",
+    "logo": "./assets/models/logo-kimi.jpeg",
+    "rank": 7,
+    "overall": 38.3,
+    "raw": 36.1,
+    "pass": 320,
+    "fail": 155,
+    "unk": 105,
+    "decPct": 81.9,
+    "theta": "+0.843",
+    "ci": null,
+    "s1": null,
+    "s2": null,
+    "vis": null,
+    "evals": [],
+    "caps": [],
+    "genres": []
+  },
+  "deepseekv41flash1017": {
+    "name": "DeepSeek-V4.1-Flash-1017",
+    "agent": "DeepSeek",
+    "logo": "./assets/models/logo-deepseek.png",
+    "rank": 8,
+    "overall": 37.0,
+    "raw": 35.7,
+    "pass": 307,
+    "fail": 134,
+    "unk": 139,
+    "decPct": 76.0,
+    "theta": "+0.901",
+    "ci": null,
+    "s1": null,
+    "s2": null,
+    "vis": null,
+    "evals": [],
+    "caps": [],
+    "genres": []
+  },
+  "glm53": {
+    "name": "GLM-5.3",
+    "agent": "ZCode",
+    "logo": "./assets/models/logo-glm.png",
+    "rank": 9,
+    "overall": 34.4,
+    "raw": 32.8,
+    "pass": 278,
+    "fail": 152,
+    "unk": 150,
+    "decPct": 74.1,
+    "theta": "+0.631",
+    "ci": null,
+    "s1": null,
+    "s2": null,
+    "vis": null,
+    "evals": [],
+    "caps": [],
+    "genres": []
+  },
+  "deepseekv4flashvision": {
+    "name": "DeepSeek-V4-Flash-Vision-Exp",
+    "agent": "DeepSeek",
+    "logo": "./assets/models/logo-deepseek.png",
+    "rank": 10,
+    "overall": 33.3,
+    "raw": 31.5,
+    "pass": 233,
+    "fail": 169,
+    "unk": 178,
+    "decPct": 69.3,
+    "theta": "+0.330",
+    "ci": null,
+    "s1": null,
+    "s2": null,
+    "vis": null,
+    "evals": [],
+    "caps": [],
+    "genres": []
+  },
+  "qwen3.8-max-0902": {
+    "name": "Qwen3.8-Max-0902",
+    "agent": "Qwen",
+    "logo": "./assets/models/logo-qwen.png",
+    "rank": 11,
+    "overall": 33.2,
+    "raw": 30.6,
+    "pass": 282,
+    "fail": 164,
+    "unk": 134,
+    "decPct": 76.9,
+    "theta": "+0.541",
+    "ci": null,
+    "s1": null,
+    "s2": null,
+    "vis": null,
+    "evals": [],
+    "caps": [],
+    "genres": []
+  },
+  "hy4": {
+    "name": "Hy4",
+    "agent": "Tencent",
+    "logo": "./assets/models/logo-tencent.png",
+    "rank": 13,
+    "overall": 32.7,
+    "raw": 31.1,
+    "pass": 287,
+    "fail": 186,
+    "unk": 107,
+    "decPct": 81.6,
+    "theta": "+0.438",
+    "ci": null,
+    "s1": null,
+    "s2": null,
+    "vis": null,
+    "evals": [],
+    "caps": [],
+    "genres": []
+  },
+  "step5": {
+    "name": "Step 5",
+    "agent": "StepFun",
+    "logo": "./assets/models/logo-stepfun.png",
+    "rank": 14,
+    "overall": 31.1,
+    "raw": 27.1,
+    "pass": 283,
+    "fail": 160,
+    "unk": 137,
+    "decPct": 76.4,
+    "theta": "+0.592",
+    "ci": null,
+    "s1": null,
+    "s2": null,
+    "vis": null,
+    "evals": [],
+    "caps": [],
+    "genres": []
+  },
+  "mimov2.6": {
+    "name": "MiMo-V2.6",
+    "agent": "MiMo",
+    "logo": "./assets/models/logo-mimo.png",
+    "rank": 15,
+    "overall": 29.4,
+    "raw": 28.6,
+    "pass": 240,
+    "fail": 225,
+    "unk": 115,
+    "decPct": 80.2,
+    "theta": "-0.023",
+    "ci": null,
+    "s1": null,
+    "s2": null,
+    "vis": null,
+    "evals": [],
+    "caps": [],
+    "genres": []
+  },
+  "gemini3.8": {
+    "name": "Gemini 3.8 Flash",
+    "agent": "Gemini",
+    "logo": "./assets/models/logo-google.png",
+    "rank": 16,
+    "overall": 29.2,
+    "raw": 27.8,
+    "pass": 173,
+    "fail": 149,
+    "unk": 110,
+    "decPct": 74.5,
+    "theta": "+0.001",
+    "coverage": 51,
+    "ci": null,
+    "s1": null,
+    "s2": null,
+    "vis": null,
+    "evals": [],
+    "caps": [],
+    "genres": []
+  },
+  "step5preview_hybrid_37old_28new": {
+    "name": "Step 5 Preview",
+    "agent": "StepFun",
+    "logo": "./assets/models/logo-stepfun.png",
+    "rank": 19,
+    "overall": 28.2,
+    "raw": 27.6,
+    "pass": 215,
+    "fail": 215,
+    "unk": 150,
+    "decPct": 74.1,
+    "theta": "-0.146",
+    "caliber": "hybrid_v3.1",
+    "ci": null,
+    "s1": null,
+    "s2": null,
+    "vis": null,
+    "evals": [],
+    "caps": [],
+    "genres": []
+  },
+  "longcat": {
+    "name": "LongCat",
+    "agent": "Meituan",
+    "logo": "./assets/models/logo-longcat.png",
+    "rank": 21,
+    "overall": 25.6,
+    "raw": 24.8,
+    "pass": 150,
+    "fail": 150,
+    "unk": 47,
+    "decPct": 86.5,
+    "theta": "-0.103",
+    "coverage": 40,
+    "ci": null,
+    "s1": null,
+    "s2": null,
+    "vis": null,
+    "evals": [],
+    "caps": [],
+    "genres": []
+  },
+  "qwen3.8-max": {
+    "name": "Qwen3.8-Max",
+    "agent": "Qwen",
+    "logo": "./assets/models/logo-qwen.png",
+    "rank": 25,
+    "overall": 16.1,
+    "raw": 17.6,
+    "pass": 112,
+    "fail": 302,
+    "unk": 95,
+    "decPct": 81.3,
+    "theta": "-1.406",
+    "coverage": 58,
+    "ci": null,
+    "s1": null,
+    "s2": null,
+    "vis": null,
+    "evals": [],
+    "caps": [],
+    "genres": []
+  },
 };
 
 function initModelDetailDialog() {
@@ -689,10 +980,18 @@ function initModelDetailDialog() {
     const isZh = document.documentElement.lang === "zh-CN";
     markEl.innerHTML = `<img class="board-logo" src="${m.logo}" alt="${m.name}" width="22" height="22" />`;
     titleEl.textContent = m.name;
+    const coverageText = m.coverage ? ` · ${m.coverage}/65 tasks` : "";
+    const caliberText = m.caliber
+      ? (isZh ? " · 混合口径（旧 37 题 + 新 28 题）" : " · Hybrid (37 old + 28 new)")
+      : "";
     metaEl.textContent = isZh
-      ? `${m.agent} · 18 模型总榜 #${m.rank} · HardBench-Core v3.1 (580 原子)`
-      : `${m.agent} · Full 18-Model Rank #${m.rank} · HardBench-Core v3.1 (580 atoms)`;
+      ? `${m.agent} · HardBench-Core v3.1 · #${m.rank}${coverageText}${caliberText}`
+      : `${m.agent} · HardBench-Core v3.1 · Rank #${m.rank}${coverageText}${caliberText}`;
 
+    const caps = Array.isArray(m.caps) ? m.caps : [];
+    const evals = Array.isArray(m.evals) ? m.evals : [];
+    const genres = Array.isArray(m.genres) ? m.genres : [];
+    const hasVis = !!m.vis;
     const dualTrackHtml = (m.s1 && m.s2) ? `
       <div class="md-bar-row">
         <div class="md-bar-head"><span>${isZh ? "Stage-1 运行时轨" : "Stage-1 Runtime"}</span><span class="md-bar-val">${m.s1.score.toFixed(1)}% <span class="md-bar-rank">#${m.s1.rank}</span></span></div>
@@ -702,24 +1001,21 @@ function initModelDetailDialog() {
         <div class="md-bar-head"><span>${isZh ? "Stage-2 源码解锁轨" : "Stage-2 Source Unlock"}</span><span class="md-bar-val">${m.s2.score.toFixed(1)}% <span class="md-bar-rank">#${m.s2.rank}</span></span></div>
         <div class="md-bar-track"><span style="width:${m.s2.score}%"></span></div>
       </div>` : "";
-
-    bodyEl.innerHTML = `
-      <div class="md-summary-grid">
-        <div class="md-stat-card"><div class="md-stat-val is-accent">${m.overall.toFixed(1)}%</div><div class="md-stat-lbl">${isZh ? "v3.1 正式总分" : "v3.1 Official Score"}</div></div>
-        <div class="md-stat-card"><div class="md-stat-val">${m.raw.toFixed(1)}%</div><div class="md-stat-lbl">${isZh ? "Raw DW2 实测" : "Raw DW2"}</div></div>
-        <div class="md-stat-card"><div class="md-stat-val">${m.decPct.toFixed(1)}%</div><div class="md-stat-lbl">${isZh ? `已判定 (${m.pass}P / ${m.fail}F)` : `Decided (${m.pass}P / ${m.fail}F)`}</div></div>
-        <div class="md-stat-card"><div class="md-stat-val" style="font-size:15px;padding-top:3px">${m.ci}</div><div class="md-stat-lbl">${isZh ? "95% 置信区间" : "95% Bootstrap CI"}</div></div>
-      </div>
+    const fourthCard = m.ci
+      ? `<div class="md-stat-card"><div class="md-stat-val" style="font-size:15px;padding-top:3px">${m.ci}</div><div class="md-stat-lbl">${isZh ? "95% 置信区间" : "95% Bootstrap CI"}</div></div>`
+      : `<div class="md-stat-card"><div class="md-stat-val" style="font-size:15px;padding-top:3px">θ ${m.theta ?? "—"}</div><div class="md-stat-lbl">IRT Ability θ</div></div>`;
+    const capsHtml = caps.length ? `
       <div>
         <h4 class="md-section-title">${isZh ? "5 大能力维度 (Dim-IRT)" : "5 Capability Dimensions (Dim-IRT)"}</h4>
-        <div class="md-bars-grid">${renderBars(m.caps, isZh)}</div>
-      </div>
+        <div class="md-bars-grid">${renderBars(caps, isZh)}</div>
+      </div>` : "";
+    const bucketsHtml = (evals.length || hasVis) ? `
       <div class="md-split-grid">
-        <div class="md-box">
+        ${evals.length ? `<div class="md-box">
           <h4 class="md-section-title">${isZh ? "评估方式分桶" : "Evaluation Buckets"}</h4>
-          <div style="display:grid;gap:10px">${renderBars(m.evals, isZh)}</div>
-        </div>
-        <div class="md-box">
+          <div style="display:grid;gap:10px">${renderBars(evals, isZh)}</div>
+        </div>` : ""}
+        ${hasVis ? `<div class="md-box">
           <h4 class="md-section-title">${isZh ? "Hidden / Public 泛化" : "Hidden / Public Split"}</h4>
           <div style="display:grid;gap:10px">
             <div class="md-bar-row">
@@ -732,12 +1028,28 @@ function initModelDetailDialog() {
             </div>
             ${dualTrackHtml}
           </div>
-        </div>
-      </div>
+        </div>` : ""}
+      </div>` : "";
+    const genresHtml = genres.length ? `
       <div>
         <h4 class="md-section-title">${isZh ? "9 大官方游戏类型得分" : "9 Official Game Genres"}</h4>
-        <div class="md-bars-grid">${renderBars(m.genres, isZh)}</div>
+        <div class="md-bars-grid">${renderBars(genres, isZh)}</div>
+      </div>` : "";
+    const missingHtml = (!caps.length && !evals.length && !hasVis && !genres.length)
+      ? `<p style="margin:0;color:var(--muted);font-size:13px;line-height:1.6;">${isZh ? "本次 2026-12-14 汇总仅发布总分、判定统计、覆盖率与能力估计；分维度与品类画像尚未发布。" : "The 2026-12-14 summary publishes overall score, decision counts, coverage and ability estimates; dimensional and genre profiles are not yet published."}</p>`
+      : "";
+
+    bodyEl.innerHTML = `
+      <div class="md-summary-grid">
+        <div class="md-stat-card"><div class="md-stat-val is-accent">${m.overall.toFixed(1)}%</div><div class="md-stat-lbl">${isZh ? "v3.1 正式总分" : "v3.1 Official Score"}</div></div>
+        <div class="md-stat-card"><div class="md-stat-val">${m.raw.toFixed(1)}%</div><div class="md-stat-lbl">${isZh ? "Raw DW2 实测" : "Raw DW2"}</div></div>
+        <div class="md-stat-card"><div class="md-stat-val">${m.decPct.toFixed(1)}%</div><div class="md-stat-lbl">${isZh ? `已判定 (${m.pass}P / ${m.fail}F)` : `Decided (${m.pass}P / ${m.fail}F)`}</div></div>
+        ${fourthCard}
       </div>
+      ${capsHtml}
+      ${bucketsHtml}
+      ${genresHtml}
+      ${missingHtml}
     `;
     dialog.showModal();
   }
