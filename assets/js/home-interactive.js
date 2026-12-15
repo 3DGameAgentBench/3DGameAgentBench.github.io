@@ -528,7 +528,7 @@ const MODEL_DETAILS = {
   },
   "minimaxm31flash": {
     name: "MiniMax M3.1 Flash",
-    agent: "minimax code cli",
+    agent: "MiniMax Code Cli",
     logo: "./assets/models/logo-minimax.svg",
     rank: 24,
     overall: 23.2,
@@ -633,7 +633,7 @@ const MODEL_DETAILS = {
   },
   "qwen4max": {
     name: "Qwen4-Max",
-    agent: "qodercli",
+    agent: "Qoder Cli",
     logo: "./assets/models/logo-qwen.png",
     rank: 18,
     overall: 28.5,
@@ -668,7 +668,7 @@ const MODEL_DETAILS = {
   },
   "minimaxm4": {
     "name": "MiniMax-M4",
-    "agent": "minimax code cli",
+    "agent": "MiniMax Code Cli",
     "logo": "./assets/models/logo-minimax.svg",
     "rank": 3,
     "overall": 45.1,
@@ -789,7 +789,7 @@ const MODEL_DETAILS = {
   },
   "qwen3.8-max-0902": {
     "name": "Qwen3.8-Max-0902",
-    "agent": "qodercli",
+    "agent": "Qoder Cli",
     "logo": "./assets/models/logo-qwen.png",
     "rank": 11,
     "overall": 33.2,
@@ -932,7 +932,7 @@ const MODEL_DETAILS = {
   },
   "qwen3.8-max": {
     "name": "Qwen3.8-Max",
-    "agent": "qodercli",
+    "agent": "Qoder Cli",
     "logo": "./assets/models/logo-qwen.png",
     "rank": 25,
     "overall": 16.1,
