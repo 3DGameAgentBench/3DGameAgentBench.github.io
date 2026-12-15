@@ -482,6 +482,7 @@
   color: #ffffff;
   font: 600 13px/1 var(--mono);
   font-variant-numeric: tabular-nums;
+  text-decoration: none;
   cursor: pointer;
   transition: height 380ms var(--motion-ease), filter 160ms ease, transform 160ms ease;
 }

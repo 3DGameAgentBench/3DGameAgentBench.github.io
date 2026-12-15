@@ -2,4 +2,29 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://3dgameagentbench.github.io/</loc></url>
   <url><loc>https://3dgameagentbench.github.io/team.html</loc></url>
+  <url><loc>https://3dgameagentbench.github.io/models/gpt62astra-codex/</loc></url>
+  <url><loc>https://3dgameagentbench.github.io/models/gpt62sol/</loc></url>
+  <url><loc>https://3dgameagentbench.github.io/models/minimaxm4/</loc></url>
+  <url><loc>https://3dgameagentbench.github.io/models/opus5.5/</loc></url>
+  <url><loc>https://3dgameagentbench.github.io/models/gpt6astra/</loc></url>
+  <url><loc>https://3dgameagentbench.github.io/models/geminineon/</loc></url>
+  <url><loc>https://3dgameagentbench.github.io/models/kimik3.1pro/</loc></url>
+  <url><loc>https://3dgameagentbench.github.io/models/deepseekv41flash1017/</loc></url>
+  <url><loc>https://3dgameagentbench.github.io/models/glm53/</loc></url>
+  <url><loc>https://3dgameagentbench.github.io/models/deepseekv4flashvision/</loc></url>
+  <url><loc>https://3dgameagentbench.github.io/models/qwen3.8-max-0902/</loc></url>
+  <url><loc>https://3dgameagentbench.github.io/models/gpt5.6/</loc></url>
+  <url><loc>https://3dgameagentbench.github.io/models/hy4/</loc></url>
+  <url><loc>https://3dgameagentbench.github.io/models/step5/</loc></url>
+  <url><loc>https://3dgameagentbench.github.io/models/mimov2.6/</loc></url>
+  <url><loc>https://3dgameagentbench.github.io/models/gemini3.8/</loc></url>
+  <url><loc>https://3dgameagentbench.github.io/models/deepseekv4pro/</loc></url>
+  <url><loc>https://3dgameagentbench.github.io/models/qwen4max/</loc></url>
+  <url><loc>https://3dgameagentbench.github.io/models/step5preview_hybrid_37old_28new/</loc></url>
+  <url><loc>https://3dgameagentbench.github.io/models/opus5/</loc></url>
+  <url><loc>https://3dgameagentbench.github.io/models/longcat/</loc></url>
+  <url><loc>https://3dgameagentbench.github.io/models/glm53flash/</loc></url>
+  <url><loc>https://3dgameagentbench.github.io/models/kimik3/</loc></url>
+  <url><loc>https://3dgameagentbench.github.io/models/minimaxm31flash/</loc></url>
+  <url><loc>https://3dgameagentbench.github.io/models/qwen3.8-max/</loc></url>
 </urlset>
