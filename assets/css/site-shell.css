@@ -173,7 +173,6 @@ body .site-footer.wrap {
   visibility: hidden;
 }
 
-.header-icon-link[data-coming-soon]::after { content: none; }
 .header-icon-link:focus-visible::after { visibility: visible; }
 @media (hover: hover) { .header-icon-link:hover::after { visibility: visible; } }
 
@@ -246,34 +245,6 @@ body .site-footer.wrap {
 .logo-zoom-close svg { width: 18px; height: 18px; }
 html.is-logo-zoomed, html.is-logo-zoomed body { overflow: hidden; }
 @media (prefers-reduced-motion: reduce) { .brand-mark-zoom { transition: none; } }
-
-/* "Coming soon" toast */
-.coming-soon-notice {
-  position: fixed;
-  top: var(--notice-y, 72px);
-  left: var(--notice-x, 12px);
-  z-index: 60;
-  padding: 8px 14px;
-  border: 1px solid var(--accent-line);
-  border-radius: 999px;
-  background: var(--surface-raised);
-  color: var(--text);
-  font: 500 12.5px/1.4 var(--font);
-  box-shadow: var(--shadow-card);
-  opacity: 0;
-  visibility: hidden;
-  transform: translateY(-4px);
-  transition: opacity 140ms ease, transform 140ms ease, visibility 0s linear 140ms;
-}
-.coming-soon-notice.is-visible {
-  opacity: 1;
-  visibility: visible;
-  transform: none;
-  transition-delay: 0s;
-}
-@media (prefers-reduced-motion: reduce) {
-  .coming-soon-notice { transition: none; }
-}
 
 /* Language toggle: compact pill */
 .site-header .header-actions .lang-toggle {

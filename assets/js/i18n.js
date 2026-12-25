@@ -117,10 +117,8 @@ const COPY = {
     "team.author": "Author",
     "team.member": "Member",
     "team.affiliation": "Affiliation",
-    "comingSoon.github": "GitHub repository",
-    "comingSoon.headerGithub": "GitHub",
     "emblem.zoom": "Click to enlarge",
-    "tooltip.github": "GitHub · Coming soon",
+    "tooltip.github": "GitHub repository",
     "tooltip.paper": "Paper (PDF)",
     "lang.toggle": "中文",
     "lang.label": "Switch to Chinese",
@@ -241,10 +239,8 @@ const COPY = {
     "team.author": "作者",
     "team.member": "成员",
     "team.affiliation": "所属机构",
-    "comingSoon.github": "GitHub 仓库",
-    "comingSoon.headerGithub": "GitHub",
     "emblem.zoom": "点击放大查看",
-    "tooltip.github": "GitHub · 即将上线",
+    "tooltip.github": "GitHub 仓库",
     "tooltip.paper": "论文（PDF）",
     "lang.toggle": "EN",
     "lang.label": "Switch to English",
@@ -252,8 +248,6 @@ const COPY = {
 };
 
 const STORAGE_KEY = "3dgameagentbench.lang";
-
-globalThis.__siteI18n = { copy: COPY };
 
 function readSaved() {
   try {

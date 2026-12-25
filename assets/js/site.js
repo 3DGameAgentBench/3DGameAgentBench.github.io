@@ -71,55 +71,6 @@ if (logoZoomTargets.length) {
   });
 }
 
-// Header GitHub and Paper icons are not published yet: show a short notice
-// instead of navigating, and keep the message in a live region for screen readers.
-const comingSoon = document.querySelectorAll("[data-coming-soon]");
-if (comingSoon.length) {
-  const notice = document.createElement("span");
-  notice.className = "coming-soon-notice";
-  notice.setAttribute("role", "status");
-  notice.setAttribute("aria-live", "polite");
-  document.body.append(notice);
-  let reset;
-  const phrase = () => document.documentElement.lang === "zh-CN"
-    ? { template: label => `${label}即将上线。`, fallback: "该链接" }
-    : { template: label => `${label} is coming soon.`, fallback: "This link" };
-  const announce = (button, event) => {
-    event.preventDefault();
-    clearTimeout(reset);
-    const words = phrase();
-    notice.textContent = words.template(button.dataset.label || words.fallback);
-    const rect = button.getBoundingClientRect();
-    const x = Math.min(Math.max(12, Math.round(rect.right - 190)), Math.max(12, window.innerWidth - 220));
-    const y = rect.bottom + 48 > window.innerHeight
-      ? Math.max(12, Math.round(rect.top - 44))
-      : Math.round(rect.bottom + 8);
-    notice.style.setProperty("--notice-x", `${x}px`);
-    notice.style.setProperty("--notice-y", `${y}px`);
-    notice.classList.add("is-visible");
-    reset = setTimeout(() => notice.classList.remove("is-visible"), 2400);
-  };
-  // Resolve the notice label from the active language, so switching to Chinese
-  // after load still yields Chinese copy.
-  const labelFor = button => {
-    const key = button.dataset.i18nLabel;
-    const table = document.documentElement.lang === "zh-CN" ? "zh" : "en";
-    const copy = globalThis.__siteI18n?.copy?.[table]?.[key];
-    return copy || button.getAttribute("aria-label")?.replace(/, coming soon$/, "").replace(/，即将上线$/, "") || "";
-  };
-  for (const button of comingSoon) {
-    button.addEventListener("click", event => {
-      button.dataset.label = labelFor(button);
-      announce(button, event);
-    });
-  }
-  document.addEventListener("keydown", event => {
-    if (event.key === "Escape" && notice.classList.contains("is-visible")) {
-      notice.classList.remove("is-visible");
-    }
-  });
-}
-
 const menu = $("#menu-toggle");
 if (menu) {
   const closeMenu = () => {
