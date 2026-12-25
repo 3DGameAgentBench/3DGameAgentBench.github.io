@@ -33,9 +33,11 @@ for (const page of [home, preview, team]) {
   assert.ok(page.includes('class="header-icon-link nav-paper" ' + paper));
   assert.ok(page.indexOf('class="header-icon-link nav-paper"') < page.indexOf('class="header-icon-link nav-github"'));
   if (page !== team) {
-    assert.ok(page.includes('class="button button-secondary hero-browse-link" ' + paper));
-    assert.equal((page.match(/class="button button-secondary hero-browse-link"/g) || []).length, 2);
-    assert.ok(page.indexOf('data-i18n="hero.paper"') < page.indexOf('data-i18n="hero.github"'));
+    const actions = page.match(/<div class="hero-actions">([\s\S]*?)<\/div>/)[1];
+    assert.deepEqual([...actions.matchAll(/data-i18n="hero\.(\w+)"/g)].map(m => m[1]),
+      ['leaderboard', 'play', 'paper', 'github']);
+    assert.ok(actions.includes('<a class="button button-secondary" ' + paper));
+    assert.match(actions, /<use href="#i-paper" \/><\/svg><span data-i18n="hero.paper">Paper<\/span><\/a>/);
   }
 }
 const oldIds = [...preview.matchAll(/class="board-model-btn" href="\.\/models\/([^/]+)\/"/g)].map(m => m[1]);
