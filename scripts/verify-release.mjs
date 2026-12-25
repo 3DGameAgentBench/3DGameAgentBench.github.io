@@ -30,9 +30,13 @@ assert.match(team, /data-i18n="team.coreCount">17 members/);
 assert.match(team, /data-i18n="team.authorCount">75 authors/);
 const paper = 'href="https://arxiv.org/pdf/2612.41291"';
 const repository = 'href="https://github.com/suyoumo/3DGameAgentBench" target="_blank" rel="noopener noreferrer"';
+const hfPaper = 'href="https://huggingface.co/papers/2612.41291" target="_blank" rel="noopener noreferrer"';
+assert.match(read('assets/brand/huggingface.svg'), /<svg\b/);
 for (const page of [home, preview, team]) {
   assert.doesNotMatch(page, /data-coming-soon|comingSoon\.github/);
   assert.ok(page.includes('<a class="header-icon-link nav-github" ' + repository));
+  assert.ok(page.includes('<a class="header-icon-link nav-hf" ' + hfPaper));
+  assert.equal(page.split(hfPaper).length - 1, page === team ? 1 : 2);
   assert.ok(page.includes('<a class="footer-link-btn" ' + repository));
   assert.ok(page.includes('class="header-icon-link nav-paper" ' + paper));
   assert.ok(page.indexOf('class="header-icon-link nav-paper"') < page.indexOf('class="header-icon-link nav-github"'));
@@ -42,6 +46,8 @@ for (const page of [home, preview, team]) {
       ['leaderboard', 'play', 'paper', 'github']);
     assert.ok(actions.includes('<a class="button button-secondary" ' + paper));
     assert.ok(actions.includes('<a class="button button-secondary hero-browse-link" ' + repository));
+    assert.ok(actions.includes('<a class="button button-secondary hero-hf" ' + hfPaper));
+    assert.ok(actions.indexOf(repository) < actions.indexOf(hfPaper));
     assert.match(actions, /<use href="#i-paper" \/><\/svg><span data-i18n="hero.paper">Paper<\/span><\/a>/);
   }
 }

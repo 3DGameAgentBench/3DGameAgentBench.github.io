@@ -134,6 +134,7 @@ body .site-footer.wrap {
 
 .site-header .header-actions .header-icon-link {
   position: relative;
+  order: 3;
   display: inline-grid;
   place-items: center;
   flex: none;
@@ -149,7 +150,6 @@ body .site-footer.wrap {
   transition: color 160ms ease, background 160ms ease;
 }
 
-.site-header .header-actions :is(.nav-paper, .nav-github) { order: 3; }
 .header-icon-link svg { width: 17px; height: 17px; }
 .site-header .header-actions .header-icon-link:is(:hover, :focus-visible) {
   color: var(--accent);
@@ -399,13 +399,13 @@ body .site-footer .contact-address:hover { text-decoration: underline; text-unde
   :root { --site-gutter: 16px; --ui-media-radius: 8px; }
   .site-header, .site-header.is-scrolled { height: 68px; }
   .site-header .header-inner { height: 52px; margin-top: 8px; gap: 6px; }
+  .site-header .header-actions { gap: 0; }
   .site-header .header-inner > .brand { gap: 7px; font-size: 15.5px; }
   .site-header .brand :is(img, .brand-mark) { width: 26px; height: 26px; }
   body .site-footer.wrap { gap: 22px; }
 }
 @media (max-width: 360px) {
   .site-header .header-inner.wrap { width: calc(100% - 20px); }
-  .site-header .header-actions { gap: 0; }
 }
 html[data-motion="off"] :is(.site-header #navigation a, .button, .button svg) { transition: none; }
 html[data-motion="off"] .button:hover svg { transform: none; }

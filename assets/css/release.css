@@ -152,23 +152,36 @@
   .release-page .board-table .metrics th { width: 16%; }
   .release-page .board-table tr > :is(.overall,.earlier,.final) { border-left: none; }
 }
-/* Keep the four actions together on narrower laptop screens. */
-@media (min-width: 1025px) and (max-width: 1320px), (min-width: 661px) and (max-width: 735px) {
+/* Keep the paper links on the same row as the main actions. */
+.home-page .hero-actions .button.hero-hf {
+  width: 46px;
+  padding: 0;
+  flex: none;
+}
+@media (min-width: 1025px) and (max-width: 1370px), (min-width: 661px) and (max-width: 760px) {
   .home-page .hero-actions { gap: 8px; }
   .home-page .hero-actions .button {
-    padding-inline: clamp(7px, calc(5vw - 44px), 19px);
+    padding-inline: clamp(7px, calc(5vw - 46px), 19px);
     font-size: clamp(13px, 1.18vw, 14.5px);
     gap: 6px;
   }
   .home-page .hero-actions .hero-action-label { gap: 6px; }
 }
+@media (min-width: 1025px) and (max-width: 1100px) {
+  .home-page .hero-actions { gap: 6px; }
+  .home-page .hero-actions .button { gap: 5px; }
+}
 @media (max-width: 660px) {
+  .home-page .community-qr { left: 50%; translate: -50% 0; }
   .home-page .chapter-title { gap: 8px; }
   .home-page .chapter-title h2 { font-size: clamp(19px, 6vw, 26px); }
   .home-page .chapter .section-heading { align-items: start; }
   .home-page .hero-copy { min-width: 0; max-width: 100%; }
   .home-page .hero-title-name { font-size: min(8.8vw, 52px); }
-  .home-page .hero-actions { display: grid; width: 100%; gap: 9px; grid-template-columns: 1.08fr 1fr; }
+  .home-page .hero-actions { width: 100%; gap: 9px; }
+  .home-page .hero-actions .button { flex: 1 1 0; }
+  .home-page .hero-actions .button:nth-child(-n+2) { flex-basis: calc((100% - 9px) / 2); }
+  .home-page .hero-actions .button.hero-hf { width: 44px; }
   .home-page .hero-actions :is(a,button) { font-size: clamp(11px,3.2vw,14px); padding: 0 6px; min-height: 44px; justify-content: center; gap: 6px; }
   .home-page .hero-actions .hero-action-label { gap: 6px; }
   .version-switch a { padding: 7px 10px; font-size: 12px; }
