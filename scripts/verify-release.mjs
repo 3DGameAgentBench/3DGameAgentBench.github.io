@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { readFileSync, statSync } from 'node:fs';
 
 const root = new URL('../', import.meta.url);
 const read = path => readFileSync(new URL(path, root), 'utf8');
@@ -49,6 +49,25 @@ for (const page of [home, preview, team]) {
     assert.ok(actions.includes('<a class="button button-secondary hero-hf" ' + hfPaper));
     assert.ok(actions.indexOf(repository) < actions.indexOf(hfPaper));
     assert.match(actions, /<use href="#i-paper" \/><\/svg><span data-i18n="hero.paper">Paper<\/span><\/a>/);
+  }
+}
+const film = 'assets/video/3DGameAgentBench_v2_90s_1080p60.mp4';
+const filmBytes = statSync(new URL(film, root)).size;
+assert.ok(filmBytes > 0 && filmBytes < 100 * 1024 * 1024);
+assert.ok(statSync(new URL('assets/video/overview.webp', root)).size > 0);
+for (const page of [home, preview]) {
+  const video = page.match(/<video\b[^>]*>/)?.[0];
+  assert.ok(video?.includes('src="./' + film + '"'));
+  assert.match(video, /poster="\.\/assets\/video\/overview\.webp"/);
+  assert.match(video, /preload="none"/);
+  assert.match(video, /\bcontrols\b/);
+  assert.match(video, /\bplaysinline\b/);
+  assert.doesNotMatch(video, /\bautoplay\b/);
+  assert.doesNotMatch(page, /hero-3d-canvas/);
+  for (const lang of ['en', 'zh']) {
+    const path = 'assets/video/overview.' + lang + '.vtt';
+    assert.ok(page.includes('src="./' + path + '"'));
+    assert.match(read(path), /^WEBVTT\s+00:00:/);
   }
 }
 const oldIds = [...preview.matchAll(/class="board-model-btn" href="\.\/models\/([^/]+)\/"/g)].map(m => m[1]);

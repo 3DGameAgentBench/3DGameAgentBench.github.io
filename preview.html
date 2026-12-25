@@ -21,7 +21,7 @@
     <link rel="stylesheet" href="./assets/css/editorial.css?v=claude-20261208" />
     <link rel="stylesheet" href="./assets/css/theme.css?v=claude-20261208" />
     <link rel="stylesheet" href="./assets/css/pages.css?v=claude-20261208" />
-    <link rel="stylesheet" href="./assets/css/home.css?v=claude-20261208" />
+    <link rel="stylesheet" href="./assets/css/home.css?v=1.0.8" />
     <link rel="stylesheet" href="./assets/css/site-shell.css?v=1.0.7" />
     <link rel="stylesheet" href="./assets/css/leaderboard.css?v=kpi-20261215v43" />
     <link rel="stylesheet" href="./assets/css/highlights.css?v=claude-20261208" />
@@ -40,8 +40,8 @@
     <meta name="twitter:title" content="3DGameAgentBench Preview: Benchmarking Coding Agents on Iterative 3D Game Development" />
     <meta name="twitter:description" content="Coding agents build and repeatedly evolve playable 3D games across 5–11 rounds in one codebase, scored by 580 atomic checks across 65 games." />
     <script type="module" src="./assets/js/site.js?v=1.0.6"></script>
-    <script type="module" src="./assets/js/i18n.js?v=1.0.7"></script>
-    <script type="module" src="./assets/js/home-interactive.js?v=1.0.0"></script>
+    <script type="module" src="./assets/js/i18n.js?v=1.0.8"></script>
+    <script type="module" src="./assets/js/home-interactive.js?v=1.0.8"></script>
   </head>
   <body class="home-page">
     <svg
@@ -127,19 +127,21 @@
               <a class="button button-secondary hero-hf" href="https://huggingface.co/papers/2612.41291" target="_blank" rel="noopener noreferrer" aria-label="Paper on Hugging Face" data-i18n-aria="tooltip.huggingface" title="Paper on Hugging Face" data-i18n-title="tooltip.huggingface"><img src="./assets/brand/huggingface.svg" width="24" height="24" alt="" /></a>
             </div>
           </div>
-          <div class="hero-visual" aria-label="Interactive 3D wireframe preview">
-            <div class="hero-canvas-header">
-              <span class="hero-canvas-dots" aria-hidden="true"><i></i><i></i><i></i></span>
-              <span>scene_harness · 60fps</span>
-              <span class="hero-canvas-status">IRT-DW2</span>
-            </div>
-            <div class="hero-canvas-wrap">
-              <canvas id="hero-3d-canvas"></canvas>
-              <div class="hero-canvas-hud">
-                <span class="hero-hud-pill" data-i18n="hero.hud.engine">Three.js · Live 3D</span>
-                <span class="hero-hud-pill" data-i18n="hero.hud.drag">Drag to orbit</span>
-              </div>
-            </div>
+          <div class="hero-visual">
+            <video width="1920" height="1080" controls playsinline preload="none"
+              poster="./assets/video/overview.webp" src="./assets/video/3DGameAgentBench_v2_90s_1080p60.mp4"
+              aria-label="3DGameAgentBench overview" data-i18n-aria="hero.video">
+              <track kind="captions" src="./assets/video/overview.en.vtt" srclang="en" label="English" />
+              <track kind="subtitles" src="./assets/video/overview.zh.vtt" srclang="zh-Hans" label="简体中文" />
+              <a href="./assets/video/3DGameAgentBench_v2_90s_1080p60.mp4">3DGameAgentBench (MP4)</a>
+            </video>
+            <button type="button" class="hero-video-play" hidden
+              aria-label="Play the 90-second overview" data-i18n-aria="hero.videoPlay">
+              <svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true">
+                <path fill="currentColor" d="M6.5 4.9a1.6 1.6 0 0 1 2.4-1.4l11.3 7.1a1.65 1.65 0 0 1 0 2.8L8.9 20.5a1.6 1.6 0 0 1-2.4-1.4Z" />
+              </svg>
+              <span aria-hidden="true">1:30</span>
+            </button>
           </div>
         </div>
         <div class="wrap">
