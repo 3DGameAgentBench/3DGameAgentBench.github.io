@@ -149,7 +149,7 @@ body .site-footer.wrap {
   transition: color 160ms ease, background 160ms ease;
 }
 
-.site-header .header-actions .nav-paper { order: 3; }
+.site-header .header-actions :is(.nav-paper, .nav-github) { order: 3; }
 .header-icon-link svg { width: 17px; height: 17px; }
 .site-header .header-actions .header-icon-link:is(:hover, :focus-visible) {
   color: var(--accent);

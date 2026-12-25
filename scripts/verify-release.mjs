@@ -19,7 +19,7 @@ assert.equal(values(profiles).length, 25);
 assert.equal(values(archive).length, 25);
 assert.deepEqual(tests, {overall: 1071, earlier: 491, final: 580});
 assert.deepEqual([...home.matchAll(/href="\.\/v1\/([^/]+)\/"/g)].map(m => m[1]), released);
-assert.doesNotMatch(home, /IRT-DW2|HardBench-Core|href="\.\/models\//);
+assert.doesNotMatch(home, /download-results|v\.download|IRT-DW2|HardBench-Core|href="\.\/models\//);
 assert.match(home, /href="\.\/" aria-current="page">1\.0/);
 assert.match(preview, /href="\.\/preview.html" aria-current="page">Preview/);
 assert.equal((team.match(/<dt>/g) || []).length, 93);
@@ -31,7 +31,12 @@ assert.match(team, /data-i18n="team.authorCount">75 authors/);
 const paper = 'href="https://arxiv.org/pdf/2612.41291"';
 for (const page of [home, preview, team]) {
   assert.ok(page.includes('class="header-icon-link nav-paper" ' + paper));
-  if (page !== team) assert.ok(page.includes('class="hero-browse-link" ' + paper));
+  assert.ok(page.indexOf('class="header-icon-link nav-paper"') < page.indexOf('class="header-icon-link nav-github"'));
+  if (page !== team) {
+    assert.ok(page.includes('class="button button-secondary hero-browse-link" ' + paper));
+    assert.equal((page.match(/class="button button-secondary hero-browse-link"/g) || []).length, 2);
+    assert.ok(page.indexOf('data-i18n="hero.paper"') < page.indexOf('data-i18n="hero.github"'));
+  }
 }
 const oldIds = [...preview.matchAll(/class="board-model-btn" href="\.\/models\/([^/]+)\/"/g)].map(m => m[1]);
 assert.deepEqual(oldIds.sort(), Object.keys(archive).sort());
