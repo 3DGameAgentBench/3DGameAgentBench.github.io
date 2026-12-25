@@ -25,6 +25,14 @@ assert.match(preview, /href="\.\/preview.html" aria-current="page">Preview/);
 assert.equal((team.match(/<dt>/g) || []).length, 93);
 assert.doesNotMatch(team, /class="version-switch"/);
 for (const page of [home, preview]) assert.match(page, /href="\.\/team.html"/);
+assert.equal((team.match(/class="core-tag"/g) || []).length, 15);
+assert.match(team, /data-i18n="team.coreCount">17 members/);
+assert.match(team, /data-i18n="team.authorCount">75 authors/);
+const paper = 'href="https://arxiv.org/pdf/2612.41291"';
+for (const page of [home, preview, team]) {
+  assert.ok(page.includes('class="header-icon-link nav-paper" ' + paper));
+  if (page !== team) assert.ok(page.includes('class="hero-browse-link" ' + paper));
+}
 const oldIds = [...preview.matchAll(/class="board-model-btn" href="\.\/models\/([^/]+)\/"/g)].map(m => m[1]);
 assert.deepEqual(oldIds.sort(), Object.keys(archive).sort());
 for (const id of oldIds) assert.match(read('models/' + id + '/index.html'), /href="\.\.\/\.\.\/preview.html#leaderboard"/);
