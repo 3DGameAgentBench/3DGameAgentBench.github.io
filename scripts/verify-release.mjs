@@ -25,7 +25,7 @@ assert.match(preview, /href="\.\/preview.html" aria-current="page">Preview/);
 assert.equal((team.match(/<dt>/g) || []).length, 93);
 assert.doesNotMatch(team, /class="version-switch"/);
 for (const page of [home, preview]) assert.match(page, /href="\.\/team.html"/);
-assert.equal((team.match(/class="core-tag"/g) || []).length, 15);
+assert.equal((team.match(/<sup class="core-mark"[^>]*>\*<\/sup>/g) || []).length, 15);
 assert.match(team, /data-i18n="team.coreCount">17 members/);
 assert.match(team, /data-i18n="team.authorCount">75 authors/);
 const paper = 'href="https://arxiv.org/pdf/2612.41291"';

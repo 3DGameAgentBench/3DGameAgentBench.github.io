@@ -33,17 +33,18 @@
   .credit-grid dd { padding-inline-start: 2rem; }
 }
 
-.core-tag {
-  display: inline-block;
-  margin-inline-start: 7px;
-  padding: 2px 7px;
-  border: 1px solid color-mix(in srgb, var(--accent) 25%, var(--line));
-  border-radius: 999px;
-  background: var(--accent-tint);
-  color: color-mix(in srgb, var(--accent-strong) 78%, var(--text));
-  font: 600 11px/1.2 var(--font);
-  vertical-align: .12em;
+/* Asterisk follows the paper's byline convention. */
+.team-page .core-mark,
+.team-page .role-symbol.core-symbol {
+  color: var(--muted);
+  font: 500 .82em/0 var(--font);
 }
+.team-page .core-mark {
+  vertical-align: .28em;
+  margin-inline-start: .2em;
+}
+.team-page .core-mark + .equal-mark { margin-inline-start: .12em; }
+.team-page .role-symbol.core-symbol { font-size: 1em; line-height: 1; }
 @media (min-width: 961px) and (max-width: 1150px) {
   #core-team .credit-headings > div, #core-team .credit-grid > div {
     grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
