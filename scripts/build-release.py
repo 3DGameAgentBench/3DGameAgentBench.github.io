@@ -13,6 +13,13 @@ SUBSYSTEMS = ("core", "physics", "controls", "rendering", "ui")
 VENDORS = {"GPT": "openai", "Claude": "claude", "Gemini": "google", "DeepSeek": "deepseek",
            "Hy": "tencent", "MiniMax": "minimax", "LongCat": "longcat", "Step": "stepfun",
            "Kimi": "kimi", "GLM": "glm", "Qwen": "qwen", "MiMo": "mimo"}
+HARNESS_LABELS = {
+    "Codex": "Codex Cli",
+    "Kimi CLI": "Kimi Cli",
+    "MiniMax CLI": "MiniMax Code Cli",
+    "MiMo CLI": "Mimo Desktop",
+    "Qoder CLI": "Qoder Cli",
+}
 
 
 def paper_rows(tex, label):
@@ -32,6 +39,7 @@ def from_paper(path):
     models = []
     for record, breakdown in zip(records, profiles):
         name, harness, *scores = record
+        harness = HARNESS_LABELS.get(harness, harness)
         assert len(scores) == len(METRICS)
         assert len(breakdown) == 10 and name == breakdown[0] and scores[0] == breakdown[6], name
         vendor = next(v for prefix, v in VENDORS.items() if name.startswith(prefix))

@@ -15,30 +15,30 @@ The Earlier-Turn suite checks requirements still in force across 61 games (491 t
 
 ## 1.0 model profiles
 
-- [GPT-6.3-Astra](https://3dgameagentbench.github.io/v1/gpt-6.3-astra/) — Codex
-- [GPT-6.2-Astra](https://3dgameagentbench.github.io/v1/gpt-6.2-astra/) — Codex
-- [GPT-6.2-Sol](https://3dgameagentbench.github.io/v1/gpt-6.2-sol/) — Codex
+- [GPT-6.3-Astra](https://3dgameagentbench.github.io/v1/gpt-6.3-astra/) — Codex Cli
+- [GPT-6.2-Astra](https://3dgameagentbench.github.io/v1/gpt-6.2-astra/) — Codex Cli
+- [GPT-6.2-Sol](https://3dgameagentbench.github.io/v1/gpt-6.2-sol/) — Codex Cli
 - [Gemini-4-Neon](https://3dgameagentbench.github.io/v1/gemini-4-neon/) — Antigravity
-- [GPT-6-Astra](https://3dgameagentbench.github.io/v1/gpt-6-astra/) — Codex
+- [GPT-6-Astra](https://3dgameagentbench.github.io/v1/gpt-6-astra/) — Codex Cli
 - [DeepSeek-V4.1-Flash-1214](https://3dgameagentbench.github.io/v1/deepseek-v4.1-flash-1214/) — DeepSeek Harness
 - [Claude-Opus-5.5](https://3dgameagentbench.github.io/v1/claude-opus-5.5/) — Claude Code
-- [Kimi-K3.1-Pro](https://3dgameagentbench.github.io/v1/kimi-k3.1-pro/) — Kimi CLI
-- [MiniMax-M4](https://3dgameagentbench.github.io/v1/minimax-m4/) — MiniMax CLI
+- [Kimi-K3.1-Pro](https://3dgameagentbench.github.io/v1/kimi-k3.1-pro/) — Kimi Cli
+- [MiniMax-M4](https://3dgameagentbench.github.io/v1/minimax-m4/) — MiniMax Code Cli
 - [GLM-5.4](https://3dgameagentbench.github.io/v1/glm-5.4/) — ZCode
 - [Step-5](https://3dgameagentbench.github.io/v1/step-5/) — StepCode
 - [DeepSeek-V4.1-Flash-1017](https://3dgameagentbench.github.io/v1/deepseek-v4.1-flash-1017/) — DeepSeek Harness
 - [GLM-5.3](https://3dgameagentbench.github.io/v1/glm-5.3/) — ZCode
 - [Step-5-Preview](https://3dgameagentbench.github.io/v1/step-5-preview/) — OpenCode
-- [Qwen4-Max](https://3dgameagentbench.github.io/v1/qwen4-max/) — Qoder CLI
-- [Qwen3.8-Max-0902](https://3dgameagentbench.github.io/v1/qwen3.8-max-0902/) — Qoder CLI
-- [GPT-5.6-Sol](https://3dgameagentbench.github.io/v1/gpt-5.6-sol/) — Codex
+- [Qwen4-Max](https://3dgameagentbench.github.io/v1/qwen4-max/) — Qoder Cli
+- [Qwen3.8-Max-0902](https://3dgameagentbench.github.io/v1/qwen3.8-max-0902/) — Qoder Cli
+- [GPT-5.6-Sol](https://3dgameagentbench.github.io/v1/gpt-5.6-sol/) — Codex Cli
 - [Hy4](https://3dgameagentbench.github.io/v1/hy4/) — WorkBuddy
 - [GLM-5.3-Flash](https://3dgameagentbench.github.io/v1/glm-5.3-flash/) — ZCode
 - [DeepSeek-V4-Flash-Vision-Exp](https://3dgameagentbench.github.io/v1/deepseek-v4-flash-vision-exp/) — DeepSeek Harness
 - [DeepSeek-V4-Pro](https://3dgameagentbench.github.io/v1/deepseek-v4-pro/) — DeepSeek Harness
-- [MiniMax-M3.1-Flash-Preview](https://3dgameagentbench.github.io/v1/minimax-m3.1-flash-preview/) — MiniMax CLI
-- [MiMo-V2.6-Pro](https://3dgameagentbench.github.io/v1/mimo-v2.6-pro/) — MiMo CLI
-- [Kimi-K3](https://3dgameagentbench.github.io/v1/kimi-k3/) — Kimi CLI
+- [MiniMax-M3.1-Flash-Preview](https://3dgameagentbench.github.io/v1/minimax-m3.1-flash-preview/) — MiniMax Code Cli
+- [MiMo-V2.6-Pro](https://3dgameagentbench.github.io/v1/mimo-v2.6-pro/) — Mimo Desktop
+- [Kimi-K3](https://3dgameagentbench.github.io/v1/kimi-k3/) — Kimi Cli
 - [LongCat-2.5-Preview](https://3dgameagentbench.github.io/v1/longcat-2.5-preview/) — Claude Code
 
 ## Preview archive

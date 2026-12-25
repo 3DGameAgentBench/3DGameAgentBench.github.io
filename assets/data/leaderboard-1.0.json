@@ -10,7 +10,7 @@
   "models": [
     {
       "model": "GPT-6.3-Astra",
-      "harness": "Codex",
+      "harness": "Codex Cli",
       "vendor": "openai",
       "scores": {
         "overall": 68.27,
@@ -36,7 +36,7 @@
     },
     {
       "model": "GPT-6.2-Astra",
-      "harness": "Codex",
+      "harness": "Codex Cli",
       "vendor": "openai",
       "scores": {
         "overall": 67.75,
@@ -62,7 +62,7 @@
     },
     {
       "model": "GPT-6.2-Sol",
-      "harness": "Codex",
+      "harness": "Codex Cli",
       "vendor": "openai",
       "scores": {
         "overall": 64.36,
@@ -114,7 +114,7 @@
     },
     {
       "model": "GPT-6-Astra",
-      "harness": "Codex",
+      "harness": "Codex Cli",
       "vendor": "openai",
       "scores": {
         "overall": 58.06,
@@ -192,7 +192,7 @@
     },
     {
       "model": "Kimi-K3.1-Pro",
-      "harness": "Kimi CLI",
+      "harness": "Kimi Cli",
       "vendor": "kimi",
       "scores": {
         "overall": 54.19,
@@ -218,7 +218,7 @@
     },
     {
       "model": "MiniMax-M4",
-      "harness": "MiniMax CLI",
+      "harness": "MiniMax Code Cli",
       "vendor": "minimax",
       "scores": {
         "overall": 53.71,
@@ -374,7 +374,7 @@
     },
     {
       "model": "Qwen4-Max",
-      "harness": "Qoder CLI",
+      "harness": "Qoder Cli",
       "vendor": "qwen",
       "scores": {
         "overall": 43.81,
@@ -400,7 +400,7 @@
     },
     {
       "model": "Qwen3.8-Max-0902",
-      "harness": "Qoder CLI",
+      "harness": "Qoder Cli",
       "vendor": "qwen",
       "scores": {
         "overall": 42.68,
@@ -426,7 +426,7 @@
     },
     {
       "model": "GPT-5.6-Sol",
-      "harness": "Codex",
+      "harness": "Codex Cli",
       "vendor": "openai",
       "scores": {
         "overall": 40.08,
@@ -556,7 +556,7 @@
     },
     {
       "model": "MiniMax-M3.1-Flash-Preview",
-      "harness": "MiniMax CLI",
+      "harness": "MiniMax Code Cli",
       "vendor": "minimax",
       "scores": {
         "overall": 34.29,
@@ -582,7 +582,7 @@
     },
     {
       "model": "MiMo-V2.6-Pro",
-      "harness": "MiMo CLI",
+      "harness": "Mimo Desktop",
       "vendor": "mimo",
       "scores": {
         "overall": 34.07,
@@ -608,7 +608,7 @@
     },
     {
       "model": "Kimi-K3",
-      "harness": "Kimi CLI",
+      "harness": "Kimi Cli",
       "vendor": "kimi",
       "scores": {
         "overall": 32.89,

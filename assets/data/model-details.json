@@ -1,7 +1,7 @@
 {
   "gpt62astra-codex": {
     "name": "GPT-6.2 Astra",
-    "agent": "Codex",
+    "agent": "Codex Cli",
     "logo": "./assets/models/logo-openai.png",
     "rank": 1,
     "overall": 55.3,
@@ -137,7 +137,7 @@
   },
   "gpt62sol": {
     "name": "GPT-6.2 Sol",
-    "agent": "Codex",
+    "agent": "Codex Cli",
     "logo": "./assets/models/logo-openai.png",
     "rank": 2,
     "overall": 55,
@@ -409,7 +409,7 @@
   },
   "gpt6astra": {
     "name": "GPT-6 Astra",
-    "agent": "Codex",
+    "agent": "Codex Cli",
     "logo": "./assets/models/logo-openai.png",
     "rank": 5,
     "overall": 41.6,
@@ -545,7 +545,7 @@
   },
   "gpt5.6": {
     "name": "GPT-5.6",
-    "agent": "Codex",
+    "agent": "Codex Cli",
     "logo": "./assets/models/logo-openai.png",
     "rank": 12,
     "overall": 33,
@@ -817,7 +817,7 @@
   },
   "kimik3": {
     "name": "Kimi K3",
-    "agent": "Kimi CLI",
+    "agent": "Kimi Cli",
     "logo": "./assets/models/logo-kimi.jpeg",
     "rank": 23,
     "overall": 24.6,
@@ -1770,7 +1770,7 @@
   },
   "kimik3.1pro": {
     "name": "Kimi K3.1 Pro",
-    "agent": "Kimi CLI",
+    "agent": "Kimi Cli",
     "logo": "./assets/models/logo-kimi.jpeg",
     "rank": 7,
     "overall": 38.3,
@@ -2722,7 +2722,7 @@
   },
   "mimov2.6": {
     "name": "MiMo-V2.6",
-    "agent": "MiMo Desktop",
+    "agent": "Mimo Desktop",
     "logo": "./assets/models/logo-mimo.png",
     "rank": 15,
     "overall": 29.4,
