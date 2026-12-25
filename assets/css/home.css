@@ -2,7 +2,7 @@
 .home-page {
   --home-space: clamp(72px, 7.5vw, 108px);
   --home-soft-line: var(--line);
-  --hero-name-size: clamp(3rem, 4.8vw, 4.5rem);
+  --hero-name-size: clamp(3rem, 4.7vw, 4rem);
   --hero-topic-size: clamp(1.25rem, 1.75vw, 1.55rem);
 }
 
@@ -29,9 +29,10 @@
   position: relative;
   z-index: 1;
   display: grid;
-  grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.85fr);
+  /* Equal columns at full width, with room for the action row on laptops. */
+  grid-template-columns: calc(30% + 240px) minmax(0, 1fr);
   align-items: center;
-  gap: clamp(32px, 4.5vw, 64px);
+  gap: 32px;
   padding-bottom: 16px;
 }
 
@@ -351,9 +352,7 @@
 @media (max-width: 1024px) {
   .home-page .hero-grid {
     grid-template-columns: minmax(0, 1fr);
-    gap: 32px;
   }
-  .hero-visual { max-width: 560px; width: 100%; }
   .hero-kpi-bar { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 

@@ -158,10 +158,10 @@
   padding: 0;
   flex: none;
 }
-@media (min-width: 1025px) and (max-width: 1370px), (min-width: 661px) and (max-width: 760px) {
+@media (min-width: 1025px), (min-width: 661px) and (max-width: 760px) {
   .home-page .hero-actions { gap: 8px; }
   .home-page .hero-actions .button {
-    padding-inline: clamp(7px, calc(5vw - 46px), 19px);
+    padding-inline: clamp(7px, calc(2.5vw - 21px), 15px);
     font-size: clamp(13px, 1.18vw, 14.5px);
     gap: 6px;
   }
