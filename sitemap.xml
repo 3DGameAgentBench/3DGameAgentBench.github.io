@@ -2,6 +2,32 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://3dgameagentbench.github.io/</loc></url>
   <url><loc>https://3dgameagentbench.github.io/team.html</loc></url>
+  <url><loc>https://3dgameagentbench.github.io/v1/gpt-6.3-astra/</loc></url>
+  <url><loc>https://3dgameagentbench.github.io/v1/gpt-6.2-astra/</loc></url>
+  <url><loc>https://3dgameagentbench.github.io/v1/gpt-6.2-sol/</loc></url>
+  <url><loc>https://3dgameagentbench.github.io/v1/gemini-4-neon/</loc></url>
+  <url><loc>https://3dgameagentbench.github.io/v1/gpt-6-astra/</loc></url>
+  <url><loc>https://3dgameagentbench.github.io/v1/deepseek-v4.1-flash-1214/</loc></url>
+  <url><loc>https://3dgameagentbench.github.io/v1/claude-opus-5.5/</loc></url>
+  <url><loc>https://3dgameagentbench.github.io/v1/kimi-k3.1-pro/</loc></url>
+  <url><loc>https://3dgameagentbench.github.io/v1/minimax-m4/</loc></url>
+  <url><loc>https://3dgameagentbench.github.io/v1/glm-5.4/</loc></url>
+  <url><loc>https://3dgameagentbench.github.io/v1/step-5/</loc></url>
+  <url><loc>https://3dgameagentbench.github.io/v1/deepseek-v4.1-flash-1017/</loc></url>
+  <url><loc>https://3dgameagentbench.github.io/v1/glm-5.3/</loc></url>
+  <url><loc>https://3dgameagentbench.github.io/v1/step-5-preview/</loc></url>
+  <url><loc>https://3dgameagentbench.github.io/v1/qwen4-max/</loc></url>
+  <url><loc>https://3dgameagentbench.github.io/v1/qwen3.8-max-0902/</loc></url>
+  <url><loc>https://3dgameagentbench.github.io/v1/gpt-5.6-sol/</loc></url>
+  <url><loc>https://3dgameagentbench.github.io/v1/hy4/</loc></url>
+  <url><loc>https://3dgameagentbench.github.io/v1/glm-5.3-flash/</loc></url>
+  <url><loc>https://3dgameagentbench.github.io/v1/deepseek-v4-flash-vision-exp/</loc></url>
+  <url><loc>https://3dgameagentbench.github.io/v1/deepseek-v4-pro/</loc></url>
+  <url><loc>https://3dgameagentbench.github.io/v1/minimax-m3.1-flash-preview/</loc></url>
+  <url><loc>https://3dgameagentbench.github.io/v1/mimo-v2.6-pro/</loc></url>
+  <url><loc>https://3dgameagentbench.github.io/v1/kimi-k3/</loc></url>
+  <url><loc>https://3dgameagentbench.github.io/v1/longcat-2.5-preview/</loc></url>
+  <url><loc>https://3dgameagentbench.github.io/preview.html</loc></url>
   <url><loc>https://3dgameagentbench.github.io/models/gpt62astra-codex/</loc></url>
   <url><loc>https://3dgameagentbench.github.io/models/gpt62sol/</loc></url>
   <url><loc>https://3dgameagentbench.github.io/models/minimaxm4/</loc></url>

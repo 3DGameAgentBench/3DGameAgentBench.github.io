@@ -1,14 +1,52 @@
 # 3DGameAgentBench
 
-> 3DGameAgentBench benchmarks coding agents on multi-turn, iterative 3D game development: agents build and repeatedly evolve playable Three.js 3D games across 5–11 consecutive rounds in one codebase.
+> 3DGameAgentBench evaluates how coding agents adapt to changing requirements in 65 browser-based 3D games. The benchmark spans 529 user requests, with 5–11 turns per game.
 
-HardBench-Core v3 evaluates coding agents across 65 playable 3D games spanning 9 official game genres and 594 audited atomic scoring points. Verification combines headless Chromium runtime probing (interaction, physics, and visual HUD checks) with full-source verification, scored via anti-gaming IRT-DW2 calibration (4x hidden check weighting and a 2.5% per-game cap) alongside four independent capability dimensions: Core Mechanics, Physics & Timing, Interaction, and Rendering & UI.
+## 1.0
 
-## Project
+The leaderboard ranks 25 model–harness configurations by Overall Module Score. Each configuration delivered 65 games. The 1,071 tests cover 443 functional modules.
 
-- [3DGameAgentBench](https://3dgameagentbench.github.io/): Home leaderboard, benchmark highlights, and community.
-- [Team](https://3dgameagentbench.github.io/team.html): Project lead, core team, and contributors.
+The Earlier-Turn suite checks requirements still in force across 61 games (491 tests). The Final-Turn suite covers all 65 games (580 tests, including hidden checks). Overall and both suites are fitted separately on the delivered games. Replays of intermediate builds do not affect the rankings.
 
-## Contact
+- [3DGameAgentBench 1.0](https://3dgameagentbench.github.io/) — Evaluating Coding Agents under Changing Game Requirements.
+- [Leaderboard](https://3dgameagentbench.github.io/#leaderboard) — Overall, Earlier-Turn and Final-Turn results.
+- [Leaderboard data](https://3dgameagentbench.github.io/assets/data/leaderboard-1.0.json) — Machine-readable 1.0 results.
+- [Evaluation method](https://3dgameagentbench.github.io/#figures) — A gameplay test in Expedition Survival.
 
-Email: xyh920691910@outlook.com
+## 1.0 model profiles
+
+- [GPT-6.3-Astra](https://3dgameagentbench.github.io/v1/gpt-6.3-astra/) — Codex
+- [GPT-6.2-Astra](https://3dgameagentbench.github.io/v1/gpt-6.2-astra/) — Codex
+- [GPT-6.2-Sol](https://3dgameagentbench.github.io/v1/gpt-6.2-sol/) — Codex
+- [Gemini-4-Neon](https://3dgameagentbench.github.io/v1/gemini-4-neon/) — Antigravity
+- [GPT-6-Astra](https://3dgameagentbench.github.io/v1/gpt-6-astra/) — Codex
+- [DeepSeek-V4.1-Flash-1214](https://3dgameagentbench.github.io/v1/deepseek-v4.1-flash-1214/) — DeepSeek Harness
+- [Claude-Opus-5.5](https://3dgameagentbench.github.io/v1/claude-opus-5.5/) — Claude Code
+- [Kimi-K3.1-Pro](https://3dgameagentbench.github.io/v1/kimi-k3.1-pro/) — Kimi CLI
+- [MiniMax-M4](https://3dgameagentbench.github.io/v1/minimax-m4/) — MiniMax CLI
+- [GLM-5.4](https://3dgameagentbench.github.io/v1/glm-5.4/) — ZCode
+- [Step-5](https://3dgameagentbench.github.io/v1/step-5/) — StepCode
+- [DeepSeek-V4.1-Flash-1017](https://3dgameagentbench.github.io/v1/deepseek-v4.1-flash-1017/) — DeepSeek Harness
+- [GLM-5.3](https://3dgameagentbench.github.io/v1/glm-5.3/) — ZCode
+- [Step-5-Preview](https://3dgameagentbench.github.io/v1/step-5-preview/) — OpenCode
+- [Qwen4-Max](https://3dgameagentbench.github.io/v1/qwen4-max/) — Qoder CLI
+- [Qwen3.8-Max-0902](https://3dgameagentbench.github.io/v1/qwen3.8-max-0902/) — Qoder CLI
+- [GPT-5.6-Sol](https://3dgameagentbench.github.io/v1/gpt-5.6-sol/) — Codex
+- [Hy4](https://3dgameagentbench.github.io/v1/hy4/) — WorkBuddy
+- [GLM-5.3-Flash](https://3dgameagentbench.github.io/v1/glm-5.3-flash/) — ZCode
+- [DeepSeek-V4-Flash-Vision-Exp](https://3dgameagentbench.github.io/v1/deepseek-v4-flash-vision-exp/) — DeepSeek Harness
+- [DeepSeek-V4-Pro](https://3dgameagentbench.github.io/v1/deepseek-v4-pro/) — DeepSeek Harness
+- [MiniMax-M3.1-Flash-Preview](https://3dgameagentbench.github.io/v1/minimax-m3.1-flash-preview/) — MiniMax CLI
+- [MiMo-V2.6-Pro](https://3dgameagentbench.github.io/v1/mimo-v2.6-pro/) — MiMo CLI
+- [Kimi-K3](https://3dgameagentbench.github.io/v1/kimi-k3/) — Kimi CLI
+- [LongCat-2.5-Preview](https://3dgameagentbench.github.io/v1/longcat-2.5-preview/) — Claude Code
+
+## Preview archive
+
+- [Preview leaderboard](https://3dgameagentbench.github.io/preview.html#leaderboard) — HardBench-Core v3.1 used a different scoring protocol. Its scores are not directly comparable with 1.0.
+- [Preview model data](https://3dgameagentbench.github.io/assets/data/model-details.json) — All 25 profiles under /models/ belong to Preview.
+
+## Team and contact
+
+- [Team](https://3dgameagentbench.github.io/team.html) — The shared author list and affiliations for both versions.
+- [Contact](mailto:xyh920691910@outlook.com)

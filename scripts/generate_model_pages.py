@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate dedicated profile pages for every model in assets/data/model-details.json."""
+"""Generate Preview profiles. Run npm run build:discovery after changing the model list."""
 import html
 import json
 import math
@@ -8,7 +8,6 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 DATA_PATH = ROOT / 'assets/data/model-details.json'
 OUTPUT_ROOT = ROOT / 'models'
-SITEMAP_PATH = ROOT / 'sitemap.xml'
 VERSION = 'hardbench-20261215v1'
 
 COLORS = {
@@ -40,7 +39,7 @@ def logo_path(logo):
     return '../../' + logo[2:] if logo.startswith('./') else logo
 
 
-def radar_svg(caps):
+def radar_svg(caps, labels_text=RADAR_LABELS):
     cx, cy, radius = 200, 188, 126
     scores = [cap['score'] for cap in caps[:5]]
     angles = [math.radians(-90 + i * 72) for i in range(5)]
@@ -80,7 +79,7 @@ def radar_svg(caps):
         dy = '-2' if ly < cy else '12'
         labels.append(
             f'<text x="{lx:.1f}" y="{ly:.1f}" dy="{dy}" text-anchor="{anchor}">'
-            f'{RADAR_LABELS[index]}</text>'
+            f'{labels_text[index]}</text>'
         )
     return f'''
       <svg class="md-radar" viewBox="0 0 400 376" role="img" aria-label="Five capability dimensions radar chart">
@@ -181,7 +180,7 @@ def render_page(model_id, item, ordered):
     <link rel="stylesheet" href="../../styles.css" />
     <link rel="stylesheet" href="../../assets/css/theme.css" />
     <link rel="stylesheet" href="../../assets/css/editorial.css" />
-    <link rel="stylesheet" href="../../assets/css/site-shell.css" />
+    <link rel="stylesheet" href="../../assets/css/site-shell.css?v=1.0.0" />
     <link rel="stylesheet" href="../../assets/css/leaderboard.css" />
     <link rel="stylesheet" href="../../assets/css/model-detail.css?v={VERSION}" />
     <title>{esc(title)}</title>
@@ -203,7 +202,7 @@ def render_page(model_id, item, ordered):
     <a href="#main" class="skip-link">Skip to content</a>
     <header class="site-header">
       <div class="header-inner wrap">
-        <a class="brand" href="../../" aria-label="3DGameAgentBench home">
+        <a class="brand" href="../../preview.html" aria-label="3DGameAgentBench home">
           <span class="brand-mark-zoom" data-logo-zoom><svg class="brand-mark" viewBox="0 0 288 288" fill="none" aria-hidden="true">
             <rect x="62" y="62" width="164" height="164" transform="rotate(45 144 144)" stroke="currentColor" stroke-width="9"/>
             <rect x="112" y="124" width="16" height="40" fill="currentColor"/>
@@ -212,8 +211,8 @@ def render_page(model_id, item, ordered):
           </svg></span><span>3DGameAgent<span class="brand-accent">Bench</span></span>
         </a>
         <nav id="navigation" aria-label="Main navigation">
-          <a href="../../" data-i18n="nav.home">Home</a>
-          <a href="../../#leaderboard">{bi('Leaderboard', '排行榜')}</a>
+          <a href="../../preview.html" data-i18n="nav.home">Home</a>
+          <a href="../../preview.html#leaderboard">{bi('Leaderboard', '排行榜')}</a>
           <a href="../../team.html" data-i18n="nav.team">Team</a>
         </nav>
         <div class="header-actions">
@@ -228,7 +227,7 @@ def render_page(model_id, item, ordered):
     <main id="main" class="md-main">
       <section class="md-hero">
         <div class="md-back-row">
-          <a class="md-back-link" href="../../#leaderboard"><span aria-hidden="true">←</span>{bi('Back to leaderboard', '返回排行榜')}</a>
+          <a class="md-back-link" href="../../preview.html#leaderboard"><span aria-hidden="true">←</span>{bi('Back to leaderboard', '返回排行榜')}</a>
           <span class="md-snapshot">HardBench-Core v3.1 · snapshot 2026-12-14</span>
         </div>
         <div class="md-hero-grid">
@@ -388,7 +387,7 @@ def render_page(model_id, item, ordered):
     </main>
 
     <footer class="site-footer wrap">
-      <a class="brand" href="../../">
+      <a class="brand" href="../../preview.html">
         <span class="brand-mark-zoom" data-logo-zoom><svg class="brand-mark" viewBox="0 0 288 288" fill="none" aria-hidden="true">
           <rect x="62" y="62" width="164" height="164" transform="rotate(45 144 144)" stroke="currentColor" stroke-width="9"/>
           <rect x="112" y="124" width="16" height="40" fill="currentColor"/>
@@ -413,15 +412,6 @@ def main():
         target = OUTPUT_ROOT / model_id / 'index.html'
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_text(render_page(model_id, item, ordered), encoding='utf-8')
-    urls = [
-        'https://3dgameagentbench.github.io/',
-        'https://3dgameagentbench.github.io/team.html',
-    ] + [f'https://3dgameagentbench.github.io/models/{model_id}/' for model_id, _ in ordered]
-    sitemap = ['<?xml version="1.0" encoding="UTF-8"?>',
-               '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
-    sitemap.extend(f'  <url><loc>{url}</loc></url>' for url in urls)
-    sitemap.append('</urlset>')
-    SITEMAP_PATH.write_text('\n'.join(sitemap) + '\n', encoding='utf-8')
     print('generated model pages:', len(ordered))
     print('first:', ordered[0][0], 'last:', ordered[-1][0])
 

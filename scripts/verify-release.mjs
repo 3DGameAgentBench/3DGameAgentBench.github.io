@@ -1,0 +1,56 @@
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+
+const root = new URL('../', import.meta.url);
+const read = path => readFileSync(new URL(path, root), 'utf8');
+const json = path => JSON.parse(read(path));
+const { models, tests, average } = json('assets/data/leaderboard-1.0.json');
+const profiles = json('assets/data/model-details-1.0.json');
+const archive = json('assets/data/model-details.json');
+const home = read('index.html');
+const preview = read('preview.html');
+const team = read('team.html');
+const sum = values => values.reduce((a, b) => a + b, 0);
+const values = group => Object.values(group);
+const released = models.map(m => m.model.toLowerCase());
+assert.equal(models.length, 25);
+assert.equal(new Set(released).size, 25);
+assert.equal(values(profiles).length, 25);
+assert.equal(values(archive).length, 25);
+assert.deepEqual(tests, {overall: 1071, earlier: 491, final: 580});
+assert.deepEqual([...home.matchAll(/href="\.\/v1\/([^/]+)\/"/g)].map(m => m[1]), released);
+assert.doesNotMatch(home, /IRT-DW2|HardBench-Core|href="\.\/models\//);
+assert.match(home, /href="\.\/" aria-current="page">1\.0/);
+assert.match(preview, /href="\.\/preview.html" aria-current="page">Preview/);
+assert.equal((team.match(/<dt>/g) || []).length, 93);
+assert.doesNotMatch(team, /class="version-switch"/);
+for (const page of [home, preview]) assert.match(page, /href="\.\/team.html"/);
+const oldIds = [...preview.matchAll(/class="board-model-btn" href="\.\/models\/([^/]+)\/"/g)].map(m => m[1]);
+assert.deepEqual(oldIds.sort(), Object.keys(archive).sort());
+for (const id of oldIds) assert.match(read('models/' + id + '/index.html'), /href="\.\.\/\.\.\/preview.html#leaderboard"/);
+
+for (const m of models) {
+  const d = profiles[m.model];
+  const page = read('v1/' + m.model.toLowerCase() + '/index.html');
+  assert.match(page, /href="\.\.\/\.\.\/#leaderboard"/);
+  assert.doesNotMatch(page, /IRT-DW2|HardBench-Core|preview\.html/);
+  assert.equal(values(m.scores).length, 7);
+  assert.equal(values(m.subsystemAtomPass).length, 5);
+  assert.equal(values(m.judgeModule).length, 3);
+  assert.equal(values(d.genres).length, 9);
+  assert.equal(sum(values(d.genres).map(g => g.games)), 65);
+  assert.equal(sum(values(d.decisions)), tests.overall);
+  assert.ok(d.interval[0] < m.scores.overall && m.scores.overall < d.interval[1]);
+  for (const keys of [['visual','logic','geometry','audio'], ['public','hidden']]) {
+    const groups = keys.map(k => d.atomGroups[k]);
+    assert.equal(sum(groups.map(g => g.n)), tests.overall);
+    const weighted = sum(groups.map(g => g.n * g.atom)) / tests.overall;
+    assert.ok(Math.abs(weighted - m.scores.atom) < 0.011, m.model);
+  }
+}
+assert.equal(sum(values(profiles).map(d => d.decisions.pass + d.decisions.fail)), 20987);
+for (const key of Object.keys(average)) {
+  const mean = sum(models.map(m => m.scores[key])) / models.length;
+  assert.ok(Math.abs(mean - average[key]) < 0.011, key);
+}
+console.log('Verified both leaderboards, 50 model profiles and the shared team page.');

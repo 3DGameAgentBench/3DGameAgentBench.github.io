@@ -1,0 +1,671 @@
+{
+  "version": "1.0",
+  "games": 65,
+  "requests": 529,
+  "tests": {
+    "overall": 1071,
+    "earlier": 491,
+    "final": 580
+  },
+  "models": [
+    {
+      "model": "GPT-6.3-Astra",
+      "harness": "Codex",
+      "vendor": "openai",
+      "scores": {
+        "overall": 68.27,
+        "atom": 83.86,
+        "game": 15.2,
+        "earlierModule": 80.11,
+        "earlierAtom": 89.09,
+        "finalModule": 53.28,
+        "finalAtom": 79.15
+      },
+      "judgeModule": {
+        "step5": 66.82,
+        "terra": 72.1,
+        "deepseek": 81.54
+      },
+      "subsystemAtomPass": {
+        "core": 85.9,
+        "physics": 78.08,
+        "controls": 82.49,
+        "rendering": 82.92,
+        "ui": 87.91
+      }
+    },
+    {
+      "model": "GPT-6.2-Astra",
+      "harness": "Codex",
+      "vendor": "openai",
+      "scores": {
+        "overall": 67.75,
+        "atom": 83.54,
+        "game": 11.34,
+        "earlierModule": 77.45,
+        "earlierAtom": 87.43,
+        "finalModule": 55.13,
+        "finalAtom": 80.21
+      },
+      "judgeModule": {
+        "step5": 64.99,
+        "terra": 72.59,
+        "deepseek": 80.48
+      },
+      "subsystemAtomPass": {
+        "core": 85.93,
+        "physics": 73.77,
+        "controls": 85.52,
+        "rendering": 86.1,
+        "ui": 86.66
+      }
+    },
+    {
+      "model": "GPT-6.2-Sol",
+      "harness": "Codex",
+      "vendor": "openai",
+      "scores": {
+        "overall": 64.36,
+        "atom": 81.41,
+        "game": 11.5,
+        "earlierModule": 77.24,
+        "earlierAtom": 87.29,
+        "finalModule": 48.46,
+        "finalAtom": 76.25
+      },
+      "judgeModule": {
+        "step5": 63.25,
+        "terra": 67.79,
+        "deepseek": 79.3
+      },
+      "subsystemAtomPass": {
+        "core": 82.35,
+        "physics": 74.97,
+        "controls": 84.24,
+        "rendering": 79.98,
+        "ui": 86.55
+      }
+    },
+    {
+      "model": "Gemini-4-Neon",
+      "harness": "Antigravity",
+      "vendor": "google",
+      "scores": {
+        "overall": 59.08,
+        "atom": 77.91,
+        "game": 10.13,
+        "earlierModule": 77.87,
+        "earlierAtom": 87.69,
+        "finalModule": 38.19,
+        "finalAtom": 69.25
+      },
+      "judgeModule": {
+        "step5": 59.07,
+        "terra": 61.7,
+        "deepseek": 71.64
+      },
+      "subsystemAtomPass": {
+        "core": 80.36,
+        "physics": 68.21,
+        "controls": 73.4,
+        "rendering": 80.67,
+        "ui": 87.34
+      }
+    },
+    {
+      "model": "GPT-6-Astra",
+      "harness": "Codex",
+      "vendor": "openai",
+      "scores": {
+        "overall": 58.06,
+        "atom": 77.21,
+        "game": 7.15,
+        "earlierModule": 72.43,
+        "earlierAtom": 84.18,
+        "finalModule": 40.52,
+        "finalAtom": 70.95
+      },
+      "judgeModule": {
+        "step5": 51.94,
+        "terra": 62.68,
+        "deepseek": 73.16
+      },
+      "subsystemAtomPass": {
+        "core": 81.21,
+        "physics": 69.4,
+        "controls": 77.08,
+        "rendering": 75.27,
+        "ui": 77.8
+      }
+    },
+    {
+      "model": "DeepSeek-V4.1-Flash-1214",
+      "harness": "DeepSeek Harness",
+      "vendor": "deepseek",
+      "scores": {
+        "overall": 55.8,
+        "atom": 75.61,
+        "game": 7.22,
+        "earlierModule": 74.11,
+        "earlierAtom": 85.28,
+        "finalModule": 35.34,
+        "finalAtom": 67.06
+      },
+      "judgeModule": {
+        "step5": 57.63,
+        "terra": 60.12,
+        "deepseek": 69.66
+      },
+      "subsystemAtomPass": {
+        "core": 71.51,
+        "physics": 74.38,
+        "controls": 79.5,
+        "rendering": 81.26,
+        "ui": 83.22
+      }
+    },
+    {
+      "model": "Claude-Opus-5.5",
+      "harness": "Claude Code",
+      "vendor": "claude",
+      "scores": {
+        "overall": 55.66,
+        "atom": 75.51,
+        "game": 3.34,
+        "earlierModule": 72.03,
+        "earlierAtom": 83.91,
+        "finalModule": 36.46,
+        "finalAtom": 67.94
+      },
+      "judgeModule": {
+        "step5": 53.95,
+        "terra": 60.41,
+        "deepseek": 68.4
+      },
+      "subsystemAtomPass": {
+        "core": 76.84,
+        "physics": 69.12,
+        "controls": 71.63,
+        "rendering": 78.56,
+        "ui": 83.29
+      }
+    },
+    {
+      "model": "Kimi-K3.1-Pro",
+      "harness": "Kimi CLI",
+      "vendor": "kimi",
+      "scores": {
+        "overall": 54.19,
+        "atom": 74.45,
+        "game": 8.16,
+        "earlierModule": 71.78,
+        "earlierAtom": 83.74,
+        "finalModule": 34.31,
+        "finalAtom": 66.23
+      },
+      "judgeModule": {
+        "step5": 54.38,
+        "terra": 57.33,
+        "deepseek": 70.75
+      },
+      "subsystemAtomPass": {
+        "core": 74.42,
+        "physics": 70.14,
+        "controls": 75.4,
+        "rendering": 76.37,
+        "ui": 79.81
+      }
+    },
+    {
+      "model": "MiniMax-M4",
+      "harness": "MiniMax CLI",
+      "vendor": "minimax",
+      "scores": {
+        "overall": 53.71,
+        "atom": 74.09,
+        "game": 4.48,
+        "earlierModule": 67.88,
+        "earlierAtom": 81.1,
+        "finalModule": 36.27,
+        "finalAtom": 67.79
+      },
+      "judgeModule": {
+        "step5": 54.26,
+        "terra": 54.02,
+        "deepseek": 72.4
+      },
+      "subsystemAtomPass": {
+        "core": 75.21,
+        "physics": 70.67,
+        "controls": 70.04,
+        "rendering": 74.74,
+        "ui": 79.8
+      }
+    },
+    {
+      "model": "GLM-5.4",
+      "harness": "ZCode",
+      "vendor": "glm",
+      "scores": {
+        "overall": 52.95,
+        "atom": 73.53,
+        "game": 4.18,
+        "earlierModule": 68.94,
+        "earlierAtom": 81.83,
+        "finalModule": 34.28,
+        "finalAtom": 66.2
+      },
+      "judgeModule": {
+        "step5": 56.63,
+        "terra": 53.05,
+        "deepseek": 69.99
+      },
+      "subsystemAtomPass": {
+        "core": 72.74,
+        "physics": 64.53,
+        "controls": 76.24,
+        "rendering": 77.2,
+        "ui": 86.91
+      }
+    },
+    {
+      "model": "Step-5",
+      "harness": "StepCode",
+      "vendor": "stepfun",
+      "scores": {
+        "overall": 49.86,
+        "atom": 71.18,
+        "game": 3.43,
+        "earlierModule": 64.42,
+        "earlierAtom": 78.68,
+        "finalModule": 32.24,
+        "finalAtom": 64.51
+      },
+      "judgeModule": {
+        "step5": 50.89,
+        "terra": 54.79,
+        "deepseek": 68.0
+      },
+      "subsystemAtomPass": {
+        "core": 72.58,
+        "physics": 64.51,
+        "controls": 72.26,
+        "rendering": 72.48,
+        "ui": 75.96
+      }
+    },
+    {
+      "model": "DeepSeek-V4.1-Flash-1017",
+      "harness": "DeepSeek Harness",
+      "vendor": "deepseek",
+      "scores": {
+        "overall": 47.01,
+        "atom": 68.91,
+        "game": 3.06,
+        "earlierModule": 57.4,
+        "earlierAtom": 73.52,
+        "finalModule": 32.89,
+        "finalAtom": 65.06
+      },
+      "judgeModule": {
+        "step5": 52.09,
+        "terra": 49.52,
+        "deepseek": 64.23
+      },
+      "subsystemAtomPass": {
+        "core": 68.47,
+        "physics": 64.87,
+        "controls": 73.96,
+        "rendering": 64.22,
+        "ui": 76.68
+      }
+    },
+    {
+      "model": "GLM-5.3",
+      "harness": "ZCode",
+      "vendor": "glm",
+      "scores": {
+        "overall": 46.6,
+        "atom": 68.58,
+        "game": 3.51,
+        "earlierModule": 60.21,
+        "earlierAtom": 75.63,
+        "finalModule": 29.9,
+        "finalAtom": 62.46
+      },
+      "judgeModule": {
+        "step5": 46.81,
+        "terra": 45.8,
+        "deepseek": 66.38
+      },
+      "subsystemAtomPass": {
+        "core": 68.97,
+        "physics": 66.41,
+        "controls": 68.27,
+        "rendering": 63.34,
+        "ui": 75.3
+      }
+    },
+    {
+      "model": "Step-5-Preview",
+      "harness": "OpenCode",
+      "vendor": "stepfun",
+      "scores": {
+        "overall": 44.55,
+        "atom": 66.88,
+        "game": 2.04,
+        "earlierModule": 58.21,
+        "earlierAtom": 74.13,
+        "finalModule": 27.8,
+        "finalAtom": 60.52
+      },
+      "judgeModule": {
+        "step5": 46.07,
+        "terra": 46.18,
+        "deepseek": 64.08
+      },
+      "subsystemAtomPass": {
+        "core": 66.65,
+        "physics": 61.39,
+        "controls": 72.36,
+        "rendering": 62.45,
+        "ui": 75.69
+      }
+    },
+    {
+      "model": "Qwen4-Max",
+      "harness": "Qoder CLI",
+      "vendor": "qwen",
+      "scores": {
+        "overall": 43.81,
+        "atom": 66.25,
+        "game": 3.97,
+        "earlierModule": 58.21,
+        "earlierAtom": 74.13,
+        "finalModule": 26.64,
+        "finalAtom": 59.4
+      },
+      "judgeModule": {
+        "step5": 45.23,
+        "terra": 45.5,
+        "deepseek": 60.38
+      },
+      "subsystemAtomPass": {
+        "core": 63.64,
+        "physics": 66.68,
+        "controls": 68.0,
+        "rendering": 62.44,
+        "ui": 77.72
+      }
+    },
+    {
+      "model": "Qwen3.8-Max-0902",
+      "harness": "Qoder CLI",
+      "vendor": "qwen",
+      "scores": {
+        "overall": 42.68,
+        "atom": 65.28,
+        "game": 2.01,
+        "earlierModule": 53.1,
+        "earlierAtom": 70.18,
+        "finalModule": 28.53,
+        "finalAtom": 61.21
+      },
+      "judgeModule": {
+        "step5": 44.38,
+        "terra": 44.34,
+        "deepseek": 60.65
+      },
+      "subsystemAtomPass": {
+        "core": 64.99,
+        "physics": 58.57,
+        "controls": 67.39,
+        "rendering": 70.95,
+        "ui": 72.62
+      }
+    },
+    {
+      "model": "GPT-5.6-Sol",
+      "harness": "Codex",
+      "vendor": "openai",
+      "scores": {
+        "overall": 40.08,
+        "atom": 62.98,
+        "game": 2.78,
+        "earlierModule": 52.97,
+        "earlierAtom": 70.08,
+        "finalModule": 24.14,
+        "finalAtom": 56.86
+      },
+      "judgeModule": {
+        "step5": 39.39,
+        "terra": 42.99,
+        "deepseek": 57.51
+      },
+      "subsystemAtomPass": {
+        "core": 67.69,
+        "physics": 54.63,
+        "controls": 55.84,
+        "rendering": 56.37,
+        "ui": 72.59
+      }
+    },
+    {
+      "model": "Hy4",
+      "harness": "WorkBuddy",
+      "vendor": "tencent",
+      "scores": {
+        "overall": 40.08,
+        "atom": 62.98,
+        "game": 2.09,
+        "earlierModule": 51.61,
+        "earlierAtom": 68.99,
+        "finalModule": 25.02,
+        "finalAtom": 57.77
+      },
+      "judgeModule": {
+        "step5": 42.52,
+        "terra": 43.74,
+        "deepseek": 56.17
+      },
+      "subsystemAtomPass": {
+        "core": 65.7,
+        "physics": 54.97,
+        "controls": 57.84,
+        "rendering": 60.18,
+        "ui": 73.49
+      }
+    },
+    {
+      "model": "GLM-5.3-Flash",
+      "harness": "ZCode",
+      "vendor": "glm",
+      "scores": {
+        "overall": 38.71,
+        "atom": 61.72,
+        "game": 1.61,
+        "earlierModule": 55.36,
+        "earlierAtom": 71.95,
+        "finalModule": 20.46,
+        "finalAtom": 52.76
+      },
+      "judgeModule": {
+        "step5": 39.13,
+        "terra": 39.61,
+        "deepseek": 56.19
+      },
+      "subsystemAtomPass": {
+        "core": 57.95,
+        "physics": 57.9,
+        "controls": 60.86,
+        "rendering": 75.18,
+        "ui": 75.85
+      }
+    },
+    {
+      "model": "DeepSeek-V4-Flash-Vision-Exp",
+      "harness": "DeepSeek Harness",
+      "vendor": "deepseek",
+      "scores": {
+        "overall": 38.69,
+        "atom": 61.71,
+        "game": 3.63,
+        "earlierModule": 52.79,
+        "earlierAtom": 69.93,
+        "finalModule": 21.98,
+        "finalAtom": 54.51
+      },
+      "judgeModule": {
+        "step5": 40.4,
+        "terra": 40.42,
+        "deepseek": 56.24
+      },
+      "subsystemAtomPass": {
+        "core": 62.85,
+        "physics": 58.59,
+        "controls": 46.83,
+        "rendering": 58.64,
+        "ui": 80.63
+      }
+    },
+    {
+      "model": "DeepSeek-V4-Pro",
+      "harness": "DeepSeek Harness",
+      "vendor": "deepseek",
+      "scores": {
+        "overall": 36.28,
+        "atom": 59.44,
+        "game": 3.78,
+        "earlierModule": 47.65,
+        "earlierAtom": 65.74,
+        "finalModule": 21.56,
+        "finalAtom": 54.04
+      },
+      "judgeModule": {
+        "step5": 37.51,
+        "terra": 37.34,
+        "deepseek": 54.98
+      },
+      "subsystemAtomPass": {
+        "core": 58.95,
+        "physics": 55.45,
+        "controls": 53.61,
+        "rendering": 54.58,
+        "ui": 78.73
+      }
+    },
+    {
+      "model": "MiniMax-M3.1-Flash-Preview",
+      "harness": "MiniMax CLI",
+      "vendor": "minimax",
+      "scores": {
+        "overall": 34.29,
+        "atom": 57.49,
+        "game": 0.72,
+        "earlierModule": 50.08,
+        "earlierAtom": 67.75,
+        "finalModule": 17.09,
+        "finalAtom": 48.54
+      },
+      "judgeModule": {
+        "step5": 36.64,
+        "terra": 37.27,
+        "deepseek": 55.31
+      },
+      "subsystemAtomPass": {
+        "core": 55.28,
+        "physics": 57.62,
+        "controls": 60.48,
+        "rendering": 51.47,
+        "ui": 69.11
+      }
+    },
+    {
+      "model": "MiMo-V2.6-Pro",
+      "harness": "MiMo CLI",
+      "vendor": "mimo",
+      "scores": {
+        "overall": 34.07,
+        "atom": 57.28,
+        "game": 1.39,
+        "earlierModule": 47.5,
+        "earlierAtom": 65.61,
+        "finalModule": 18.26,
+        "finalAtom": 50.05
+      },
+      "judgeModule": {
+        "step5": 34.49,
+        "terra": 36.34,
+        "deepseek": 49.32
+      },
+      "subsystemAtomPass": {
+        "core": 52.72,
+        "physics": 55.67,
+        "controls": 56.62,
+        "rendering": 62.43,
+        "ui": 75.97
+      }
+    },
+    {
+      "model": "Kimi-K3",
+      "harness": "Kimi CLI",
+      "vendor": "kimi",
+      "scores": {
+        "overall": 32.89,
+        "atom": 56.09,
+        "game": 1.07,
+        "earlierModule": 54.13,
+        "earlierAtom": 70.99,
+        "finalModule": 13.31,
+        "finalAtom": 43.06
+      },
+      "judgeModule": {
+        "step5": 33.93,
+        "terra": 34.82,
+        "deepseek": 52.87
+      },
+      "subsystemAtomPass": {
+        "core": 54.28,
+        "physics": 51.91,
+        "controls": 55.63,
+        "rendering": 55.64,
+        "ui": 72.83
+      }
+    },
+    {
+      "model": "LongCat-2.5-Preview",
+      "harness": "Claude Code",
+      "vendor": "longcat",
+      "scores": {
+        "overall": 32.5,
+        "atom": 55.68,
+        "game": 1.09,
+        "earlierModule": 44.35,
+        "earlierAtom": 62.91,
+        "finalModule": 17.81,
+        "finalAtom": 49.48
+      },
+      "judgeModule": {
+        "step5": 34.87,
+        "terra": 34.9,
+        "deepseek": 51.88
+      },
+      "subsystemAtomPass": {
+        "core": 51.06,
+        "physics": 57.92,
+        "controls": 59.34,
+        "rendering": 57.01,
+        "ui": 66.3
+      }
+    }
+  ],
+  "average": {
+    "overall": 47.68,
+    "atom": 68.78,
+    "game": 4.75,
+    "earlierModule": 61.91,
+    "earlierAtom": 76.47,
+    "finalModule": 30.79,
+    "finalAtom": 62.05
+  }
+}

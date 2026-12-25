@@ -5,6 +5,7 @@
   "type": "module",
   "scripts": {
     "build:social": "node scripts/build-social-card.mjs",
+    "test:release": "python3 -B scripts/build-release.py --check && node scripts/verify-release.mjs && npm run check:discovery",
     "build:discovery": "node scripts/build-discovery.mjs",
     "check:discovery": "node scripts/build-discovery.mjs --check",
     "dev": "node scripts/serve.mjs",

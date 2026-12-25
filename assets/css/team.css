@@ -1,0 +1,34 @@
+/* Number the byline continuously across all three sections. */
+.team-cover { counter-reset: byline; }
+.credit-grid > div { counter-increment: byline; }
+.credit-grid dt,
+.credit-headings > div > span:first-child {
+  position: relative;
+  padding-inline-start: 2rem;
+}
+.credit-grid dt::before {
+  content: counter(byline, decimal-leading-zero);
+  position: absolute;
+  inset-inline-start: 0;
+  top: .32em;
+  color: var(--muted);
+  font: 400 var(--type-meta)/var(--leading-meta) var(--mono);
+}
+.school-logo-zoom { border: 0; padding: 0; }
+
+/* The lead's affiliation and emblem align with the first column below. */
+.team-page .project-lead-grid {
+  max-width: calc((100% - clamp(16px, 4vw, 48px)) / 2);
+}
+
+/* Preserve the reading order when the two columns collapse. */
+@media (max-width: 960px) {
+  .team-page .project-lead-grid { max-width: none; }
+  .credit-headings, .credit-grid { grid-template-columns: minmax(0, 1fr); }
+  .credit-headings > div + div { display: none; }
+  .credit-grid { grid-template-rows: none; grid-auto-flow: row; }
+}
+
+@media (max-width: 700px) {
+  .credit-grid dd { padding-inline-start: 2rem; }
+}

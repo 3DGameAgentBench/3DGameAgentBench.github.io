@@ -442,3 +442,17 @@ html[data-motion="off"] .button:hover svg { transform: none; }
   .site-header #navigation a, body .button, body .button svg { transition: none; }
   body .button:hover svg { transform: none; }
 }
+
+@media (max-width: 960px) {
+  .site-header #navigation:not(.is-open) { display: none; }
+  .site-header .header-actions .menu-toggle { display: inline-flex; flex-shrink: 0; order: 5; }
+}
+@media (max-width: 480px) {
+  .site-header .header-actions .header-icon-link { display: none; }
+  .site-header .header-inner > .brand { font-size: min(4vw, 15px); gap: 4px; }
+  .site-header .header-actions .lang-toggle { min-width: 38px; padding-inline: 8px; }
+}
+@media (max-width: 370px) {
+  .site-header .brand-mark-zoom { display: none; }
+  .site-header .header-actions .menu-toggle { width: 32px; height: 34px; padding: 7px; }
+}

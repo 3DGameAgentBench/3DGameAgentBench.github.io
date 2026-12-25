@@ -335,6 +335,7 @@ function renderBarChart(sortKey = "overall") {
 
 document.addEventListener("DOMContentLoaded", () => {
   initHero3D();
+  if (document.body.classList.contains('release-page')) return;
   initSortableBoard();
   renderBarChart("overall");
 });

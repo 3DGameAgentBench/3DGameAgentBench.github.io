@@ -6,7 +6,7 @@ import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-INDEX_PATH = ROOT / 'index.html'
+INDEX_PATH = ROOT / 'preview.html'
 DETAILS_PATH = ROOT / 'assets/data/model-details.json'
 DOC_TO_SITE = {'MiniMax-M4': 'minimaxm4'}
 

@@ -12,6 +12,7 @@ const types = {
   ".css": "text/css; charset=utf-8",
   ".json": "application/json; charset=utf-8",
   ".svg": "image/svg+xml",
+  ".jpeg": "image/jpeg",
   ".jpg": "image/jpeg",
   ".png": "image/png",
   ".webp": "image/webp",
@@ -25,6 +26,7 @@ const types = {
 };
 const entrypoints = new Set([
   "index.html",
+  "preview.html",
   "guide.html",
   "tasks.html",
   "evaluation.html",
@@ -56,8 +58,10 @@ createServer(async (req, res) => {
         /^\/+/,
         "",
       ) || "index.html";
+    if (/^(?:models|v1)\/[a-z0-9._-]+\/$/i.test(path)) path += "index.html";
     if (
       !entrypoints.has(path) &&
+      !/^(?:models|v1)\/[a-z0-9._-]+\/index\.html$/i.test(path) &&
       !path.startsWith("assets/")
     ) {
       res.writeHead(404).end("Not found");

@@ -22,27 +22,29 @@
     <link rel="stylesheet" href="./assets/css/theme.css?v=claude-20261208" />
     <link rel="stylesheet" href="./assets/css/pages.css?v=claude-20261208" />
     <link rel="stylesheet" href="./assets/css/home.css?v=claude-20261208" />
-    <link rel="stylesheet" href="./assets/css/site-shell.css?v=claude-20261208" />
+    <link rel="stylesheet" href="./assets/css/site-shell.css?v=1.0.0" />
     <link rel="stylesheet" href="./assets/css/leaderboard.css?v=kpi-20261215v43" />
     <link rel="stylesheet" href="./assets/css/highlights.css?v=claude-20261208" />
-    <title>3DGameAgentBench: Benchmarking Coding Agents on Iterative Multi-Turn 3D Game Development</title>
-    <meta name="description" content="3DGameAgentBench benchmarks coding agents on multi-turn, iterative 3D game development across 65 playable Three.js games and 580 atomic scoring points with IRT-DW2 calibration." />
+    <link rel="stylesheet" href="./assets/css/release.css?v=1.0.0" />
+    <title>3DGameAgentBench 1.0 · Evaluating Coding Agents under Changing Game Requirements</title>
+    <meta name="description" content="Compare 25 coding agents on 65 playable 3D games, 529 user requests and 1,071 tests of the final builds. Explore the 1.0 leaderboard and evaluation method." />
     <link rel="canonical" href="https://3dgameagentbench.github.io/" />
     <meta name="robots" content="index, follow, max-image-preview:large" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="3DGameAgentBench" />
     <meta property="og:locale" content="en_US" />
     <meta property="og:url" content="https://3dgameagentbench.github.io/" />
-    <meta property="og:title" content="3DGameAgentBench: Benchmarking Coding Agents on Iterative 3D Game Development" />
-    <meta property="og:description" content="Coding agents build and repeatedly evolve playable 3D games across 5–11 rounds in one codebase, scored by 580 atomic checks across 65 games." />
+    <meta property="og:title" content="3DGameAgentBench 1.0 · Evaluating Coding Agents under Changing Game Requirements" />
+    <meta property="og:description" content="Compare 25 coding agents on 65 playable 3D games, 529 user requests and 1,071 tests of the final builds. Explore the 1.0 leaderboard and evaluation method." />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="3DGameAgentBench: Benchmarking Coding Agents on Iterative 3D Game Development" />
-    <meta name="twitter:description" content="Coding agents build and repeatedly evolve playable 3D games across 5–11 rounds in one codebase, scored by 580 atomic checks across 65 games." />
+    <meta name="twitter:title" content="3DGameAgentBench 1.0 · Evaluating Coding Agents under Changing Game Requirements" />
+    <meta name="twitter:description" content="Compare 25 coding agents on 65 playable 3D games, 529 user requests and 1,071 tests of the final builds. Explore the 1.0 leaderboard and evaluation method." />
     <script type="module" src="./assets/js/site.js?v=claude-20261208"></script>
-    <script type="module" src="./assets/js/i18n.js?v=kpi-20261215v43"></script>
-    <script type="module" src="./assets/js/home-interactive.js?v=hardbench-20261215v44"></script>
+    <script type="module" src="./assets/js/i18n.js?v=1.0.0"></script>
+    <script type="module" src="./assets/js/home-interactive.js?v=1.0.0"></script>
+    <script type="module" src="./assets/js/release.js?v=1.0.0"></script>
   </head>
-  <body class="home-page">
+  <body class="home-page release-page">
     <svg
       class="icon-defs"
       xmlns="http://www.w3.org/2000/svg"
@@ -91,7 +93,7 @@
           <button class="lang-toggle" id="lang-toggle" data-lang-toggle type="button" aria-label="Switch language" aria-pressed="false">中文</button>
           <button class="icon-button menu-toggle" id="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="navigation"><svg aria-hidden="true"><use href="#i-menu" /></svg></button>
           <button class="header-icon-link nav-github" type="button" data-coming-soon data-i18n-label="comingSoon.headerGithub" aria-haspopup="true" aria-label="GitHub, coming soon" data-tooltip="GitHub · Coming soon" data-i18n-tooltip="tooltip.github"><svg width="18" height="18" aria-hidden="true"><use href="#i-github" /></svg></button>
-          <button class="header-icon-link nav-paper" type="button" data-coming-soon data-i18n-label="comingSoon.headerPaper" aria-haspopup="true" aria-label="Paper, coming soon" data-tooltip="Paper · Coming soon" data-i18n-tooltip="tooltip.paper"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M8 13h8m-8 4h8" /></svg></button>
+          <a class="header-icon-link nav-paper" href="#figures" aria-label="Evaluation method" data-i18n-aria="v.paper" data-tooltip="Evaluation method" data-i18n-tooltip="v.paper"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M8 13h8m-8 4h8" /></svg></a>
         </div>
       </div>
       <div class="reading-progress" aria-hidden="true"></div>
@@ -100,29 +102,32 @@
       <section class="hero" aria-labelledby="hero-title">
         <div class="wrap hero-grid">
           <div class="hero-copy">
-            <div class="hero-badge"><span class="hero-badge-dot" aria-hidden="true"></span><span data-i18n="hero.badge">HardBench-Core v3.1 · 65 3D Games</span></div>
+            <div class="version-bar"><div class="version-switch" role="group" aria-label="Benchmark version" data-i18n-aria="v.version">
+              <a href="./" aria-current="page">1.0</a>
+              <a href="./preview.html">Preview</a>
+            </div><span class="version-tag" data-i18n="v.tag">65 3D games · 5–11 turns</span></div>
             <div class="hero-main">
               <h1 id="hero-title">
                 <span class="hero-title-name"><span class="hero-wordmark"><span class="hero-wordmark-main">3DGame</span><span class="hero-wordmark-accent">AgentBench</span></span><span class="hero-title-colon">:</span></span>
                 <span class="hero-title-topic">
-                  <span class="hero-title-phrase" data-i18n="hero.subtitle.1">Benchmarking Coding Agents on Iterative</span>
-                  <span class="hero-title-phrase" data-i18n="hero.subtitle.2">Multi-Turn 3D Game Development</span>
+                  <span class="hero-title-phrase" data-i18n="v.title1">Evaluating Coding Agents</span>
+                  <span class="hero-title-phrase" data-i18n="v.title2">under Changing Game Requirements</span>
                 </span>
               </h1>
             </div>
-            <p class="hero-lead" data-i18n="hero.lead">Agents build and repeatedly evolve playable Three.js 3D games across 5–11 rounds in one codebase — verified in real browsers and scored with anti-gaming IRT-DW2 calibration.</p>
+            <p class="hero-lead" data-i18n="v.lead">Can an agent add features without breaking existing ones? We test the finished game against both new requests and earlier rules that still apply.</p>
             <div class="hero-actions">
               <a class="button button-primary" href="#leaderboard"><span data-i18n="hero.leaderboard">View leaderboard</span><svg aria-hidden="true"><use href="#i-arrow" /></svg></a>
               <a class="button button-secondary" href="https://suyoumo.github.io/3DGameAgentBench_Guess_Arena_latest_publish/#/" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#i-play" /></svg><span data-i18n="hero.play">Play in Arena</span></a>
               <button class="hero-browse-link" type="button" data-coming-soon data-i18n-label="comingSoon.github" aria-label="GitHub repository, coming soon"><span class="hero-action-label"><svg aria-hidden="true"><use href="#i-github" /></svg><span data-i18n="hero.github">GitHub</span></span><svg aria-hidden="true"><use href="#i-north" /></svg></button>
-              <button class="hero-browse-link" type="button" data-coming-soon data-i18n-label="comingSoon.paper" aria-label="Paper, coming soon"><span class="hero-action-label"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M8 13h8m-8 4h8" /></svg><span data-i18n="hero.paper">Paper</span></span><svg aria-hidden="true"><use href="#i-north" /></svg></button>
+              <a class="hero-browse-link" href="#figures"><span class="hero-action-label"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M8 13h8m-8 4h8" /></svg><span data-i18n="v.figures">Method</span></span><svg aria-hidden="true"><use href="#i-north" /></svg></a>
             </div>
           </div>
           <div class="hero-visual" aria-label="Interactive 3D wireframe preview">
             <div class="hero-canvas-header">
               <span class="hero-canvas-dots" aria-hidden="true"><i></i><i></i><i></i></span>
               <span>scene_harness · 60fps</span>
-              <span class="hero-canvas-status">IRT-DW2</span>
+              <span class="hero-canvas-status">1PL-IRT</span>
             </div>
             <div class="hero-canvas-wrap">
               <canvas id="hero-3d-canvas"></canvas>
@@ -140,16 +145,16 @@
               <span class="hero-kpi-label" data-i18n="kpi.games">Playable 3D games</span>
             </div>
             <div class="hero-kpi-item">
-              <span class="hero-kpi-val">580</span>
-              <span class="hero-kpi-label" data-i18n="kpi.atoms">Atomic scoring checks</span>
+              <span class="hero-kpi-val">1,071</span>
+              <span class="hero-kpi-label" data-i18n="v.tests">Behavior tests</span>
             </div>
             <div class="hero-kpi-item">
-              <span class="hero-kpi-val">9</span>
-              <span class="hero-kpi-label" data-i18n="kpi.genres">Official game genres</span>
+              <span class="hero-kpi-val">529</span>
+              <span class="hero-kpi-label" data-i18n="v.requests">User requests</span>
             </div>
             <div class="hero-kpi-item">
               <span class="hero-kpi-val">25</span>
-              <span class="hero-kpi-label" data-i18n="kpi.systems">Model evaluation results</span>
+              <span class="hero-kpi-label" data-i18n="v.models">Models evaluated</span>
             </div>
           </div>
         </div>
@@ -157,262 +162,442 @@
 
       <section class="leaderboard-section wrap section chapter" id="leaderboard" aria-labelledby="leaderboard-title">
         <div class="section-heading">
-          <div class="chapter-title"><span class="chapter-index" aria-hidden="true">01</span><h2 id="leaderboard-title" data-i18n="leaderboard.title">Leaderboard</h2></div>
-          <p class="section-intro" data-i18n="leaderboard.intro">Latest 25 visible models on HardBench-Core v3.1 across 65 3D games and 580 atomic scoring checks. Models below 65 evaluated tasks carry a coverage badge. Click any model for details, or click headers to re-rank.</p>
+          <div class="chapter-title"><span class="chapter-index" aria-hidden="true">01</span><h2 id="leaderboard-title" data-i18n="leaderboard.title">Leaderboard</h2><div class="version-switch" role="group" aria-label="Benchmark version" data-i18n-aria="v.version">
+              <a href="./#leaderboard" aria-current="page">1.0</a>
+              <a href="./preview.html#leaderboard">Preview</a>
+            </div></div>
+          <p class="section-intro" data-i18n="v.intro">Ranked by Overall Module Score (%). Select a column to sort or a model to see its results by subsystem.</p>
         </div>
-        <div class="board-update-banner" role="note">
-          <span class="board-update-dot" aria-hidden="true"></span>
-          <span data-i18n="leaderboard.schedule">HardBench-Core v3.1 snapshot · 2026-12-14 · 25 models shown; per-row badges mark coverage below 65 tasks.</span>
+        <div class="board-tools">
+          <details class="score-guide">
+            <summary data-i18n="v.how">How to read the scores</summary>
+            <p data-i18n="v.scoring">All three suites test the delivered game. The earlier-turn suite covers requirements still in force from previous turns in 61 games. Final-turn tests cover the last request in all 65. We fit the overall score separately using all 1,071 tests.</p>
+            <p data-i18n="v.scoreDef">Module Score averages the probability of passing every test in a module. Atom Pass averages individual tests. Game Pass gives a game zero credit for any observed failure. We use a 1PL-IRT model to estimate pass probabilities for unresolved tests.</p>
+            <p data-i18n="v.judge">The main results use Step-5 verdicts after review of conflicting decisions with GPT-6.1-Terra. Bold marks the best result in each column and underlining marks the second best.</p>
+          </details>
+          <a class="download-results" href="./assets/data/leaderboard-1.0.json" download><span data-i18n="v.download">Download results</span> <span>JSON ↓</span></a>
         </div>
-        <div class="board-wrap" role="region" aria-label="HardBench-Core v3.1 rankings" tabindex="0">
+        <div class="board-wrap" data-suite="overall">
+          <div class="suite-picker" role="group" aria-label="Test suite" data-i18n-aria="v.suite">
+            <button type="button" data-suite-choice="overall" aria-pressed="true"><span data-i18n="v.overall">Overall</span> <small>1,071</small></button>
+            <button type="button" data-suite-choice="earlier" aria-pressed="false"><span data-i18n="v.earlier">Earlier-turn</span> <small>491</small></button>
+            <button type="button" data-suite-choice="final" aria-pressed="false"><span data-i18n="v.final">Final-turn</span> <small>580</small></button>
+          </div>
           <table class="board-table">
-            <caption class="sr-only">Models ranked by overall score on HardBench-Core v3.1 (Denoised Classic DW2, 580 scoring points over 65 tasks), followed by the four capability dimensions.</caption>
-            <colgroup><col class="board-rank-col" /><col class="board-model-col" /><col class="board-overall-col" /><col /><col /><col /><col /></colgroup>
+            <caption class="sr-only" data-i18n="v.caption">1.0 results for 25 models on 65 games. All scores are percentages.</caption>
             <thead>
-              <tr>
-                <th scope="col"><span class="sr-only" data-i18n="board.rank">Rank</span></th>
-                <th scope="col" data-i18n="board.model">Model</th>
-                <th scope="col" class="board-overall-head" aria-sort="descending"><button type="button" class="board-sort-btn" data-sort-key="overall" aria-pressed="true"><span data-i18n="board.overall">Overall</span><span class="board-sort-arrow" aria-hidden="true">↓</span></button></th>
-                <th scope="col" aria-sort="none"><button type="button" class="board-sort-btn" data-sort-key="core" aria-pressed="false"><span data-i18n="board.core">Core mechanics</span><span class="board-sort-arrow" aria-hidden="true">↓</span></button></th>
-                <th scope="col" aria-sort="none"><button type="button" class="board-sort-btn" data-sort-key="physics" aria-pressed="false"><span data-i18n="board.physics">Physics &amp; timing</span><span class="board-sort-arrow" aria-hidden="true">↓</span></button></th>
-                <th scope="col" aria-sort="none"><button type="button" class="board-sort-btn" data-sort-key="interaction" aria-pressed="false"><span data-i18n="board.interaction">Interaction</span><span class="board-sort-arrow" aria-hidden="true">↓</span></button></th>
-                <th scope="col" aria-sort="none"><button type="button" class="board-sort-btn" data-sort-key="render" aria-pressed="false"><span data-i18n="board.render">Rendering &amp; UI</span><span class="board-sort-arrow" aria-hidden="true">↓</span></button></th>
+              <tr class="suites">
+                <th scope="col" rowspan="2"><span class="sr-only" data-i18n="board.rank">Rank</span><span aria-hidden="true">#</span></th>
+                <th scope="col" rowspan="2" data-i18n="board.model">Model</th>
+                <th class="overall" scope="colgroup" colspan="3"><span data-i18n="v.overall">Overall</span> <span>(1,071)</span></th>
+                <th class="earlier" scope="colgroup" colspan="2"><span data-i18n="v.earlier">Earlier-turn</span> <span>(491)</span></th>
+                <th class="final" scope="colgroup" colspan="2"><span data-i18n="v.final">Final-turn</span> <span>(580)</span></th>
+              </tr>
+              <tr class="metrics">
+                <th scope="col" class="overall" aria-sort="descending"><button type="button" class="board-sort-btn" data-sort-key="overall" aria-pressed="true" aria-label="Overall · Module" data-i18n-aria="v.metric.overall"><span data-i18n="v.module">Module</span><span class="board-sort-arrow" aria-hidden="true">↓</span></button></th>
+                <th scope="col" class="overall" aria-sort="none"><button type="button" class="board-sort-btn" data-sort-key="atom" aria-pressed="false" aria-label="Overall · Atom" data-i18n-aria="v.metric.atom"><span data-i18n="v.atom">Atom</span><span class="board-sort-arrow" aria-hidden="true">↓</span></button></th>
+                <th scope="col" class="overall" aria-sort="none"><button type="button" class="board-sort-btn" data-sort-key="game" aria-pressed="false" aria-label="Overall · Game" data-i18n-aria="v.metric.game"><span data-i18n="v.game">Game</span><span class="board-sort-arrow" aria-hidden="true">↓</span></button></th>
+                <th scope="col" class="earlier" aria-sort="none"><button type="button" class="board-sort-btn" data-sort-key="earlierModule" aria-pressed="false" aria-label="Earlier-turn · Module" data-i18n-aria="v.metric.earlierModule"><span data-i18n="v.module">Module</span><span class="board-sort-arrow" aria-hidden="true">↓</span></button></th>
+                <th scope="col" class="earlier" aria-sort="none"><button type="button" class="board-sort-btn" data-sort-key="earlierAtom" aria-pressed="false" aria-label="Earlier-turn · Atom" data-i18n-aria="v.metric.earlierAtom"><span data-i18n="v.atom">Atom</span><span class="board-sort-arrow" aria-hidden="true">↓</span></button></th>
+                <th scope="col" class="final" aria-sort="none"><button type="button" class="board-sort-btn" data-sort-key="finalModule" aria-pressed="false" aria-label="Final-turn · Module" data-i18n-aria="v.metric.finalModule"><span data-i18n="v.module">Module</span><span class="board-sort-arrow" aria-hidden="true">↓</span></button></th>
+                <th scope="col" class="final" aria-sort="none"><button type="button" class="board-sort-btn" data-sort-key="finalAtom" aria-pressed="false" aria-label="Final-turn · Atom" data-i18n-aria="v.metric.finalAtom"><span data-i18n="v.atom">Atom</span><span class="board-sort-arrow" aria-hidden="true">↓</span></button></th>
               </tr>
             </thead>
+            <!-- leaderboard:begin -->
             <tbody>
-              <tr class="board-row board-leader" data-model-id="gpt62astra-codex" data-vendor="openai" data-overall="55.3" data-core="57.6" data-physics="46.6" data-interaction="61.9" data-render="61.3">
+              <tr class="board-row board-leader" data-vendor="openai">
                 <td class="board-rank">01</td>
-                <th scope="row"><a class="board-model-btn" href="./models/gpt62astra-codex/"><span class="board-model"><span class="board-mark"><img class="board-logo" src="./assets/models/logo-openai.png" alt="GPT-6.2 Astra logo" width="26" height="26" loading="lazy" decoding="async" /></span><span class="board-identity"><span class="board-name">GPT-6.2 Astra <span class="board-detail-hint" aria-hidden="true">↗</span></span><span class="board-id"><span class="board-id-badge">Codex</span></span></span></span></a></th>
-                <td class="board-overall"><span class="board-meter"><span class="board-score">55.3</span><span class="board-track" aria-hidden="true"><span style="width:55.3%"></span></span></span></td>
-                <td>57.6</td>
-                <td>46.6</td>
-                <td>61.9</td>
-                <td>61.3</td>
+                <th scope="row"><a class="board-model-btn" href="./v1/gpt-6.3-astra/">
+                  <span class="board-mark"><img class="board-logo" src="./assets/models/logo-openai.png" alt="" width="22" height="22" loading="lazy" /></span>
+                  <span class="board-name">GPT-6.3-Astra</span>
+                  <span class="board-id-badge">Codex</span>
+                </a></th>
+                <td class="overall best board-overall"><span class="board-meter"><span class="board-score">68.27</span><span class="board-track" aria-hidden="true"><span style="width:68.27%"></span></span></span></td>
+                <td class="overall best">83.86</td>
+                <td class="overall best">15.20</td>
+                <td class="earlier best">80.11</td>
+                <td class="earlier best">89.09</td>
+                <td class="final second">53.28</td>
+                <td class="final second">79.15</td>
               </tr>
-              <tr class="board-row" data-model-id="gpt62sol" data-vendor="openai" data-overall="55.0" data-core="58.8" data-physics="50.8" data-interaction="65.6" data-render="55.2">
+              <tr class="board-row" data-vendor="openai">
                 <td class="board-rank">02</td>
-                <th scope="row"><a class="board-model-btn" href="./models/gpt62sol/"><span class="board-model"><span class="board-mark"><img class="board-logo" src="./assets/models/logo-openai.png" alt="GPT-6.2 Sol logo" width="26" height="26" loading="lazy" decoding="async" /></span><span class="board-identity"><span class="board-name">GPT-6.2 Sol <span class="board-detail-hint" aria-hidden="true">↗</span></span><span class="board-id"><span class="board-id-badge">Codex</span></span></span></span></a></th>
-                <td class="board-overall"><span class="board-meter"><span class="board-score">55.0</span><span class="board-track" aria-hidden="true"><span style="width:55.0%"></span></span></span></td>
-                <td>58.8</td>
-                <td>50.8</td>
-                <td>65.6</td>
-                <td>55.2</td>
+                <th scope="row"><a class="board-model-btn" href="./v1/gpt-6.2-astra/">
+                  <span class="board-mark"><img class="board-logo" src="./assets/models/logo-openai.png" alt="" width="22" height="22" loading="lazy" /></span>
+                  <span class="board-name">GPT-6.2-Astra</span>
+                  <span class="board-id-badge">Codex</span>
+                </a></th>
+                <td class="overall second board-overall"><span class="board-meter"><span class="board-score">67.75</span><span class="board-track" aria-hidden="true"><span style="width:67.75%"></span></span></span></td>
+                <td class="overall second">83.54</td>
+                <td class="overall">11.34</td>
+                <td class="earlier">77.45</td>
+                <td class="earlier">87.43</td>
+                <td class="final best">55.13</td>
+                <td class="final best">80.21</td>
               </tr>
-              <tr class="board-row" data-model-id="minimaxm4" data-vendor="minimax" data-overall="45.1" data-core="49.4" data-physics="41.3" data-interaction="44.8" data-render="52.5">
+              <tr class="board-row" data-vendor="openai">
                 <td class="board-rank">03</td>
-                <th scope="row"><a class="board-model-btn" href="./models/minimaxm4/"><span class="board-model"><span class="board-mark"><img class="board-logo" src="./assets/models/logo-minimax.svg" alt="MiniMax-M4 logo" width="26" height="26" loading="lazy" decoding="async" /></span><span class="board-identity"><span class="board-name">MiniMax-M4 <span class="board-detail-hint" aria-hidden="true">↗</span></span><span class="board-id"><span class="board-id-badge">MiniMax Code Cli</span><span class="board-coverage" title="61 of 65 tasks evaluated">61/65 tasks</span></span></span></span></a></th>
-                <td class="board-overall"><span class="board-meter"><span class="board-score">45.1</span><span class="board-track" aria-hidden="true"><span style="width:45.1%"></span></span></span></td>
-                <td>49.4</td>
-                <td>41.3</td>
-                <td>44.8</td>
-                <td>52.5</td>
+                <th scope="row"><a class="board-model-btn" href="./v1/gpt-6.2-sol/">
+                  <span class="board-mark"><img class="board-logo" src="./assets/models/logo-openai.png" alt="" width="22" height="22" loading="lazy" /></span>
+                  <span class="board-name">GPT-6.2-Sol</span>
+                  <span class="board-id-badge">Codex</span>
+                </a></th>
+                <td class="overall board-overall"><span class="board-meter"><span class="board-score">64.36</span><span class="board-track" aria-hidden="true"><span style="width:64.36%"></span></span></span></td>
+                <td class="overall">81.41</td>
+                <td class="overall second">11.50</td>
+                <td class="earlier">77.24</td>
+                <td class="earlier">87.29</td>
+                <td class="final">48.46</td>
+                <td class="final">76.25</td>
               </tr>
-              <tr class="board-row" data-model-id="opus5.5" data-vendor="claude" data-overall="42.1" data-core="45.4" data-physics="34.3" data-interaction="52.4" data-render="42.1">
+              <tr class="board-row" data-vendor="google">
                 <td class="board-rank">04</td>
-                <th scope="row"><a class="board-model-btn" href="./models/opus5.5/"><span class="board-model"><span class="board-mark"><img class="board-logo" src="./assets/models/logo-claude.png" alt="Claude Opus 5.5 logo" width="26" height="26" loading="lazy" decoding="async" /></span><span class="board-identity"><span class="board-name">Claude Opus 5.5 <span class="board-detail-hint" aria-hidden="true">↗</span></span><span class="board-id"><span class="board-id-badge">Claude Code</span></span></span></span></a></th>
-                <td class="board-overall"><span class="board-meter"><span class="board-score">42.1</span><span class="board-track" aria-hidden="true"><span style="width:42.1%"></span></span></span></td>
-                <td>45.4</td>
-                <td>34.3</td>
-                <td>52.4</td>
-                <td>42.1</td>
+                <th scope="row"><a class="board-model-btn" href="./v1/gemini-4-neon/">
+                  <span class="board-mark"><img class="board-logo" src="./assets/models/logo-google.png" alt="" width="22" height="22" loading="lazy" /></span>
+                  <span class="board-name">Gemini-4-Neon</span>
+                  <span class="board-id-badge">Antigravity</span>
+                </a></th>
+                <td class="overall board-overall"><span class="board-meter"><span class="board-score">59.08</span><span class="board-track" aria-hidden="true"><span style="width:59.08%"></span></span></span></td>
+                <td class="overall">77.91</td>
+                <td class="overall">10.13</td>
+                <td class="earlier second">77.87</td>
+                <td class="earlier second">87.69</td>
+                <td class="final">38.19</td>
+                <td class="final">69.25</td>
               </tr>
-              <tr class="board-row" data-model-id="gpt6astra" data-vendor="openai" data-overall="41.6" data-core="42.4" data-physics="30.8" data-interaction="62.9" data-render="56.6">
+              <tr class="board-row" data-vendor="openai">
                 <td class="board-rank">05</td>
-                <th scope="row"><a class="board-model-btn" href="./models/gpt6astra/"><span class="board-model"><span class="board-mark"><img class="board-logo" src="./assets/models/logo-openai.png" alt="GPT-6 Astra logo" width="26" height="26" loading="lazy" decoding="async" /></span><span class="board-identity"><span class="board-name">GPT-6 Astra <span class="board-detail-hint" aria-hidden="true">↗</span></span><span class="board-id"><span class="board-id-badge">Codex</span></span></span></span></a></th>
-                <td class="board-overall"><span class="board-meter"><span class="board-score">41.6</span><span class="board-track" aria-hidden="true"><span style="width:41.6%"></span></span></span></td>
-                <td>42.4</td>
-                <td>30.8</td>
-                <td>62.9</td>
-                <td>56.6</td>
+                <th scope="row"><a class="board-model-btn" href="./v1/gpt-6-astra/">
+                  <span class="board-mark"><img class="board-logo" src="./assets/models/logo-openai.png" alt="" width="22" height="22" loading="lazy" /></span>
+                  <span class="board-name">GPT-6-Astra</span>
+                  <span class="board-id-badge">Codex</span>
+                </a></th>
+                <td class="overall board-overall"><span class="board-meter"><span class="board-score">58.06</span><span class="board-track" aria-hidden="true"><span style="width:58.06%"></span></span></span></td>
+                <td class="overall">77.21</td>
+                <td class="overall">7.15</td>
+                <td class="earlier">72.43</td>
+                <td class="earlier">84.18</td>
+                <td class="final">40.52</td>
+                <td class="final">70.95</td>
               </tr>
-              <tr class="board-row" data-model-id="geminineon" data-vendor="google" data-overall="40.5" data-core="46.8" data-physics="29.8" data-interaction="37.7" data-render="47.3">
+              <tr class="board-row" data-vendor="deepseek">
                 <td class="board-rank">06</td>
-                <th scope="row"><a class="board-model-btn" href="./models/geminineon/"><span class="board-model"><span class="board-mark"><img class="board-logo" src="./assets/models/logo-google.png" alt="Gemini 4 Neon logo" width="26" height="26" loading="lazy" decoding="async" /></span><span class="board-identity"><span class="board-name">Gemini 4 Neon <span class="board-detail-hint" aria-hidden="true">↗</span></span><span class="board-id"><span class="board-id-badge">Antigravity</span></span></span></span></a></th>
-                <td class="board-overall"><span class="board-meter"><span class="board-score">40.5</span><span class="board-track" aria-hidden="true"><span style="width:40.5%"></span></span></span></td>
-                <td>46.8</td>
-                <td>29.8</td>
-                <td>37.7</td>
-                <td>47.3</td>
+                <th scope="row"><a class="board-model-btn" href="./v1/deepseek-v4.1-flash-1214/">
+                  <span class="board-mark"><img class="board-logo" src="./assets/models/logo-deepseek.png" alt="" width="22" height="22" loading="lazy" /></span>
+                  <span class="board-name">DeepSeek-V4.1-Flash-1214</span>
+                  <span class="board-id-badge">DeepSeek Harness</span>
+                </a></th>
+                <td class="overall board-overall"><span class="board-meter"><span class="board-score">55.80</span><span class="board-track" aria-hidden="true"><span style="width:55.80%"></span></span></span></td>
+                <td class="overall">75.61</td>
+                <td class="overall">7.22</td>
+                <td class="earlier">74.11</td>
+                <td class="earlier">85.28</td>
+                <td class="final">35.34</td>
+                <td class="final">67.06</td>
               </tr>
-              <tr class="board-row" data-model-id="kimik3.1pro" data-vendor="kimi" data-overall="38.3" data-core="42.7" data-physics="20.3" data-interaction="52.5" data-render="59.5">
+              <tr class="board-row" data-vendor="claude">
                 <td class="board-rank">07</td>
-                <th scope="row"><a class="board-model-btn" href="./models/kimik3.1pro/"><span class="board-model"><span class="board-mark"><img class="board-logo" src="./assets/models/logo-kimi.jpeg" alt="Kimi K3.1 Pro logo" width="26" height="26" loading="lazy" decoding="async" /></span><span class="board-identity"><span class="board-name">Kimi K3.1 Pro <span class="board-detail-hint" aria-hidden="true">↗</span></span><span class="board-id"><span class="board-id-badge">Kimi CLI</span></span></span></span></a></th>
-                <td class="board-overall"><span class="board-meter"><span class="board-score">38.3</span><span class="board-track" aria-hidden="true"><span style="width:38.3%"></span></span></span></td>
-                <td>42.7</td>
-                <td>20.3</td>
-                <td>52.5</td>
-                <td>59.5</td>
+                <th scope="row"><a class="board-model-btn" href="./v1/claude-opus-5.5/">
+                  <span class="board-mark"><img class="board-logo" src="./assets/models/logo-claude.png" alt="" width="22" height="22" loading="lazy" /></span>
+                  <span class="board-name">Claude-Opus-5.5</span>
+                  <span class="board-id-badge">Claude Code</span>
+                </a></th>
+                <td class="overall board-overall"><span class="board-meter"><span class="board-score">55.66</span><span class="board-track" aria-hidden="true"><span style="width:55.66%"></span></span></span></td>
+                <td class="overall">75.51</td>
+                <td class="overall">3.34</td>
+                <td class="earlier">72.03</td>
+                <td class="earlier">83.91</td>
+                <td class="final">36.46</td>
+                <td class="final">67.94</td>
               </tr>
-              <tr class="board-row" data-model-id="deepseekv41flash1017" data-vendor="deepseek" data-overall="37.0" data-core="40.1" data-physics="30.8" data-interaction="34.4" data-render="59.3">
+              <tr class="board-row" data-vendor="kimi">
                 <td class="board-rank">08</td>
-                <th scope="row"><a class="board-model-btn" href="./models/deepseekv41flash1017/"><span class="board-model"><span class="board-mark"><img class="board-logo" src="./assets/models/logo-deepseek.png" alt="DeepSeek-V4.1-Flash-1017 logo" width="26" height="26" loading="lazy" decoding="async" /></span><span class="board-identity"><span class="board-name">DeepSeek-V4.1-Flash-1017 <span class="board-detail-hint" aria-hidden="true">↗</span></span><span class="board-id"><span class="board-id-badge">DeepSeek Harness</span></span></span></span></a></th>
-                <td class="board-overall"><span class="board-meter"><span class="board-score">37.0</span><span class="board-track" aria-hidden="true"><span style="width:37.0%"></span></span></span></td>
-                <td>40.1</td>
-                <td>30.8</td>
-                <td>34.4</td>
-                <td>59.3</td>
+                <th scope="row"><a class="board-model-btn" href="./v1/kimi-k3.1-pro/">
+                  <span class="board-mark"><img class="board-logo" src="./assets/models/logo-kimi.jpeg" alt="" width="22" height="22" loading="lazy" /></span>
+                  <span class="board-name">Kimi-K3.1-Pro</span>
+                  <span class="board-id-badge">Kimi CLI</span>
+                </a></th>
+                <td class="overall board-overall"><span class="board-meter"><span class="board-score">54.19</span><span class="board-track" aria-hidden="true"><span style="width:54.19%"></span></span></span></td>
+                <td class="overall">74.45</td>
+                <td class="overall">8.16</td>
+                <td class="earlier">71.78</td>
+                <td class="earlier">83.74</td>
+                <td class="final">34.31</td>
+                <td class="final">66.23</td>
               </tr>
-              <tr class="board-row" data-model-id="glm53" data-vendor="glm" data-overall="34.4" data-core="36.7" data-physics="27.2" data-interaction="43.7" data-render="41.1">
+              <tr class="board-row" data-vendor="minimax">
                 <td class="board-rank">09</td>
-                <th scope="row"><a class="board-model-btn" href="./models/glm53/"><span class="board-model"><span class="board-mark"><img class="board-logo" src="./assets/models/logo-glm.png" alt="GLM-5.3 logo" width="26" height="26" loading="lazy" decoding="async" /></span><span class="board-identity"><span class="board-name">GLM-5.3 <span class="board-detail-hint" aria-hidden="true">↗</span></span><span class="board-id"><span class="board-id-badge">ZCode</span></span></span></span></a></th>
-                <td class="board-overall"><span class="board-meter"><span class="board-score">34.4</span><span class="board-track" aria-hidden="true"><span style="width:34.4%"></span></span></span></td>
-                <td>36.7</td>
-                <td>27.2</td>
-                <td>43.7</td>
-                <td>41.1</td>
+                <th scope="row"><a class="board-model-btn" href="./v1/minimax-m4/">
+                  <span class="board-mark"><img class="board-logo" src="./assets/models/logo-minimax.svg" alt="" width="22" height="22" loading="lazy" /></span>
+                  <span class="board-name">MiniMax-M4</span>
+                  <span class="board-id-badge">MiniMax CLI</span>
+                </a></th>
+                <td class="overall board-overall"><span class="board-meter"><span class="board-score">53.71</span><span class="board-track" aria-hidden="true"><span style="width:53.71%"></span></span></span></td>
+                <td class="overall">74.09</td>
+                <td class="overall">4.48</td>
+                <td class="earlier">67.88</td>
+                <td class="earlier">81.10</td>
+                <td class="final">36.27</td>
+                <td class="final">67.79</td>
               </tr>
-              <tr class="board-row" data-model-id="deepseekv4flashvision" data-vendor="deepseek" data-overall="33.3" data-core="36.6" data-physics="30.6" data-interaction="23.4" data-render="39.7">
+              <tr class="board-row" data-vendor="glm">
                 <td class="board-rank">10</td>
-                <th scope="row"><a class="board-model-btn" href="./models/deepseekv4flashvision/"><span class="board-model"><span class="board-mark"><img class="board-logo" src="./assets/models/logo-deepseek.png" alt="DeepSeek-V4-Flash-Vision-Exp logo" width="26" height="26" loading="lazy" decoding="async" /></span><span class="board-identity"><span class="board-name">DeepSeek-V4-Flash-Vision-Exp <span class="board-detail-hint" aria-hidden="true">↗</span></span><span class="board-id"><span class="board-id-badge">DeepSeek Harness</span></span></span></span></a></th>
-                <td class="board-overall"><span class="board-meter"><span class="board-score">33.3</span><span class="board-track" aria-hidden="true"><span style="width:33.3%"></span></span></span></td>
-                <td>36.6</td>
-                <td>30.6</td>
-                <td>23.4</td>
-                <td>39.7</td>
+                <th scope="row"><a class="board-model-btn" href="./v1/glm-5.4/">
+                  <span class="board-mark"><img class="board-logo" src="./assets/models/logo-glm.png" alt="" width="22" height="22" loading="lazy" /></span>
+                  <span class="board-name">GLM-5.4</span>
+                  <span class="board-id-badge">ZCode</span>
+                </a></th>
+                <td class="overall board-overall"><span class="board-meter"><span class="board-score">52.95</span><span class="board-track" aria-hidden="true"><span style="width:52.95%"></span></span></span></td>
+                <td class="overall">73.53</td>
+                <td class="overall">4.18</td>
+                <td class="earlier">68.94</td>
+                <td class="earlier">81.83</td>
+                <td class="final">34.28</td>
+                <td class="final">66.20</td>
               </tr>
-              <tr class="board-row" data-model-id="qwen3.8-max-0902" data-vendor="qwen" data-overall="33.2" data-core="37.2" data-physics="25.2" data-interaction="34.2" data-render="42.6">
+              <tr class="board-row" data-vendor="stepfun">
                 <td class="board-rank">11</td>
-                <th scope="row"><a class="board-model-btn" href="./models/qwen3.8-max-0902/"><span class="board-model"><span class="board-mark"><img class="board-logo" src="./assets/models/logo-qwen.png" alt="Qwen3.8-Max-0902 logo" width="26" height="26" loading="lazy" decoding="async" /></span><span class="board-identity"><span class="board-name">Qwen3.8-Max-0902 <span class="board-detail-hint" aria-hidden="true">↗</span></span><span class="board-id"><span class="board-id-badge">Qoder Cli</span></span></span></span></a></th>
-                <td class="board-overall"><span class="board-meter"><span class="board-score">33.2</span><span class="board-track" aria-hidden="true"><span style="width:33.2%"></span></span></span></td>
-                <td>37.2</td>
-                <td>25.2</td>
-                <td>34.2</td>
-                <td>42.6</td>
+                <th scope="row"><a class="board-model-btn" href="./v1/step-5/">
+                  <span class="board-mark"><img class="board-logo" src="./assets/models/logo-stepfun.png" alt="" width="22" height="22" loading="lazy" /></span>
+                  <span class="board-name">Step-5</span>
+                  <span class="board-id-badge">StepCode</span>
+                </a></th>
+                <td class="overall board-overall"><span class="board-meter"><span class="board-score">49.86</span><span class="board-track" aria-hidden="true"><span style="width:49.86%"></span></span></span></td>
+                <td class="overall">71.18</td>
+                <td class="overall">3.43</td>
+                <td class="earlier">64.42</td>
+                <td class="earlier">78.68</td>
+                <td class="final">32.24</td>
+                <td class="final">64.51</td>
               </tr>
-              <tr class="board-row" data-model-id="gpt5.6" data-vendor="openai" data-overall="33.0" data-core="42.5" data-physics="16.5" data-interaction="31.7" data-render="34.8">
+              <tr class="board-row" data-vendor="deepseek">
                 <td class="board-rank">12</td>
-                <th scope="row"><a class="board-model-btn" href="./models/gpt5.6/"><span class="board-model"><span class="board-mark"><img class="board-logo" src="./assets/models/logo-openai.png" alt="GPT-5.6 logo" width="26" height="26" loading="lazy" decoding="async" /></span><span class="board-identity"><span class="board-name">GPT-5.6 <span class="board-detail-hint" aria-hidden="true">↗</span></span><span class="board-id"><span class="board-id-badge">Codex</span></span></span></span></a></th>
-                <td class="board-overall"><span class="board-meter"><span class="board-score">33.0</span><span class="board-track" aria-hidden="true"><span style="width:33.0%"></span></span></span></td>
-                <td>42.5</td>
-                <td>16.5</td>
-                <td>31.7</td>
-                <td>34.8</td>
+                <th scope="row"><a class="board-model-btn" href="./v1/deepseek-v4.1-flash-1017/">
+                  <span class="board-mark"><img class="board-logo" src="./assets/models/logo-deepseek.png" alt="" width="22" height="22" loading="lazy" /></span>
+                  <span class="board-name">DeepSeek-V4.1-Flash-1017</span>
+                  <span class="board-id-badge">DeepSeek Harness</span>
+                </a></th>
+                <td class="overall board-overall"><span class="board-meter"><span class="board-score">47.01</span><span class="board-track" aria-hidden="true"><span style="width:47.01%"></span></span></span></td>
+                <td class="overall">68.91</td>
+                <td class="overall">3.06</td>
+                <td class="earlier">57.40</td>
+                <td class="earlier">73.52</td>
+                <td class="final">32.89</td>
+                <td class="final">65.06</td>
               </tr>
-              <tr class="board-row" data-model-id="hy4" data-vendor="tencent" data-overall="32.7" data-core="34.0" data-physics="30.8" data-interaction="41.2" data-render="34.6">
+              <tr class="board-row" data-vendor="glm">
                 <td class="board-rank">13</td>
-                <th scope="row"><a class="board-model-btn" href="./models/hy4/"><span class="board-model"><span class="board-mark"><img class="board-logo" src="./assets/models/logo-tencent.png" alt="Hy4 logo" width="26" height="26" loading="lazy" decoding="async" /></span><span class="board-identity"><span class="board-name">Hy4 <span class="board-detail-hint" aria-hidden="true">↗</span></span><span class="board-id"><span class="board-id-badge">WorkBuddy</span></span></span></span></a></th>
-                <td class="board-overall"><span class="board-meter"><span class="board-score">32.7</span><span class="board-track" aria-hidden="true"><span style="width:32.7%"></span></span></span></td>
-                <td>34.0</td>
-                <td>30.8</td>
-                <td>41.2</td>
-                <td>34.6</td>
+                <th scope="row"><a class="board-model-btn" href="./v1/glm-5.3/">
+                  <span class="board-mark"><img class="board-logo" src="./assets/models/logo-glm.png" alt="" width="22" height="22" loading="lazy" /></span>
+                  <span class="board-name">GLM-5.3</span>
+                  <span class="board-id-badge">ZCode</span>
+                </a></th>
+                <td class="overall board-overall"><span class="board-meter"><span class="board-score">46.60</span><span class="board-track" aria-hidden="true"><span style="width:46.60%"></span></span></span></td>
+                <td class="overall">68.58</td>
+                <td class="overall">3.51</td>
+                <td class="earlier">60.21</td>
+                <td class="earlier">75.63</td>
+                <td class="final">29.90</td>
+                <td class="final">62.46</td>
               </tr>
-              <tr class="board-row" data-model-id="step5" data-vendor="stepfun" data-overall="31.1" data-core="34.3" data-physics="24.7" data-interaction="39.0" data-render="28.3">
+              <tr class="board-row" data-vendor="stepfun">
                 <td class="board-rank">14</td>
-                <th scope="row"><a class="board-model-btn" href="./models/step5/"><span class="board-model"><span class="board-mark"><img class="board-logo" src="./assets/models/logo-stepfun.png" alt="Step 5 logo" width="26" height="26" loading="lazy" decoding="async" /></span><span class="board-identity"><span class="board-name">Step 5 <span class="board-detail-hint" aria-hidden="true">↗</span></span><span class="board-id"><span class="board-id-badge">Step Code</span></span></span></span></a></th>
-                <td class="board-overall"><span class="board-meter"><span class="board-score">31.1</span><span class="board-track" aria-hidden="true"><span style="width:31.1%"></span></span></span></td>
-                <td>34.3</td>
-                <td>24.7</td>
-                <td>39.0</td>
-                <td>28.3</td>
+                <th scope="row"><a class="board-model-btn" href="./v1/step-5-preview/">
+                  <span class="board-mark"><img class="board-logo" src="./assets/models/logo-stepfun.png" alt="" width="22" height="22" loading="lazy" /></span>
+                  <span class="board-name">Step-5-Preview</span>
+                  <span class="board-id-badge">OpenCode</span>
+                </a></th>
+                <td class="overall board-overall"><span class="board-meter"><span class="board-score">44.55</span><span class="board-track" aria-hidden="true"><span style="width:44.55%"></span></span></span></td>
+                <td class="overall">66.88</td>
+                <td class="overall">2.04</td>
+                <td class="earlier">58.21</td>
+                <td class="earlier">74.13</td>
+                <td class="final">27.80</td>
+                <td class="final">60.52</td>
               </tr>
-              <tr class="board-row" data-model-id="mimov2.6" data-vendor="mimo" data-overall="29.4" data-core="32.5" data-physics="20.6" data-interaction="26.3" data-render="38.3">
+              <tr class="board-row" data-vendor="qwen">
                 <td class="board-rank">15</td>
-                <th scope="row"><a class="board-model-btn" href="./models/mimov2.6/"><span class="board-model"><span class="board-mark"><img class="board-logo" src="./assets/models/logo-mimo.png" alt="MiMo-V2.6 logo" width="26" height="26" loading="lazy" decoding="async" /></span><span class="board-identity"><span class="board-name">MiMo-V2.6 <span class="board-detail-hint" aria-hidden="true">↗</span></span><span class="board-id"><span class="board-id-badge">MiMo Desktop</span></span></span></span></a></th>
-                <td class="board-overall"><span class="board-meter"><span class="board-score">29.4</span><span class="board-track" aria-hidden="true"><span style="width:29.4%"></span></span></span></td>
-                <td>32.5</td>
-                <td>20.6</td>
-                <td>26.3</td>
-                <td>38.3</td>
+                <th scope="row"><a class="board-model-btn" href="./v1/qwen4-max/">
+                  <span class="board-mark"><img class="board-logo" src="./assets/models/logo-qwen.png" alt="" width="22" height="22" loading="lazy" /></span>
+                  <span class="board-name">Qwen4-Max</span>
+                  <span class="board-id-badge">Qoder CLI</span>
+                </a></th>
+                <td class="overall board-overall"><span class="board-meter"><span class="board-score">43.81</span><span class="board-track" aria-hidden="true"><span style="width:43.81%"></span></span></span></td>
+                <td class="overall">66.25</td>
+                <td class="overall">3.97</td>
+                <td class="earlier">58.21</td>
+                <td class="earlier">74.13</td>
+                <td class="final">26.64</td>
+                <td class="final">59.40</td>
               </tr>
-              <tr class="board-row" data-model-id="gemini3.8" data-vendor="google" data-overall="29.2" data-core="36.5" data-physics="17.7" data-interaction="30.8" data-render="29.8">
+              <tr class="board-row" data-vendor="qwen">
                 <td class="board-rank">16</td>
-                <th scope="row"><a class="board-model-btn" href="./models/gemini3.8/"><span class="board-model"><span class="board-mark"><img class="board-logo" src="./assets/models/logo-google.png" alt="Gemini 3.8 Flash logo" width="26" height="26" loading="lazy" decoding="async" /></span><span class="board-identity"><span class="board-name">Gemini 3.8 Flash <span class="board-detail-hint" aria-hidden="true">↗</span></span><span class="board-id"><span class="board-id-badge">Gemini Cli</span><span class="board-coverage" title="51 of 65 tasks evaluated">51/65 tasks</span></span></span></span></a></th>
-                <td class="board-overall"><span class="board-meter"><span class="board-score">29.2</span><span class="board-track" aria-hidden="true"><span style="width:29.2%"></span></span></span></td>
-                <td>36.5</td>
-                <td>17.7</td>
-                <td>30.8</td>
-                <td>29.8</td>
+                <th scope="row"><a class="board-model-btn" href="./v1/qwen3.8-max-0902/">
+                  <span class="board-mark"><img class="board-logo" src="./assets/models/logo-qwen.png" alt="" width="22" height="22" loading="lazy" /></span>
+                  <span class="board-name">Qwen3.8-Max-0902</span>
+                  <span class="board-id-badge">Qoder CLI</span>
+                </a></th>
+                <td class="overall board-overall"><span class="board-meter"><span class="board-score">42.68</span><span class="board-track" aria-hidden="true"><span style="width:42.68%"></span></span></span></td>
+                <td class="overall">65.28</td>
+                <td class="overall">2.01</td>
+                <td class="earlier">53.10</td>
+                <td class="earlier">70.18</td>
+                <td class="final">28.53</td>
+                <td class="final">61.21</td>
               </tr>
-              <tr class="board-row" data-model-id="deepseekv4pro" data-vendor="deepseek" data-overall="28.7" data-core="32.9" data-physics="24.5" data-interaction="20.6" data-render="35.6">
+              <tr class="board-row" data-vendor="openai">
                 <td class="board-rank">17</td>
-                <th scope="row"><a class="board-model-btn" href="./models/deepseekv4pro/"><span class="board-model"><span class="board-mark"><img class="board-logo" src="./assets/models/logo-deepseek.png" alt="DeepSeek-V4-Pro logo" width="26" height="26" loading="lazy" decoding="async" /></span><span class="board-identity"><span class="board-name">DeepSeek-V4-Pro <span class="board-detail-hint" aria-hidden="true">↗</span></span><span class="board-id"><span class="board-id-badge">DeepSeek Harness</span></span></span></span></a></th>
-                <td class="board-overall"><span class="board-meter"><span class="board-score">28.7</span><span class="board-track" aria-hidden="true"><span style="width:28.7%"></span></span></span></td>
-                <td>32.9</td>
-                <td>24.5</td>
-                <td>20.6</td>
-                <td>35.6</td>
+                <th scope="row"><a class="board-model-btn" href="./v1/gpt-5.6-sol/">
+                  <span class="board-mark"><img class="board-logo" src="./assets/models/logo-openai.png" alt="" width="22" height="22" loading="lazy" /></span>
+                  <span class="board-name">GPT-5.6-Sol</span>
+                  <span class="board-id-badge">Codex</span>
+                </a></th>
+                <td class="overall board-overall"><span class="board-meter"><span class="board-score">40.08</span><span class="board-track" aria-hidden="true"><span style="width:40.08%"></span></span></span></td>
+                <td class="overall">62.98</td>
+                <td class="overall">2.78</td>
+                <td class="earlier">52.97</td>
+                <td class="earlier">70.08</td>
+                <td class="final">24.14</td>
+                <td class="final">56.86</td>
               </tr>
-              <tr class="board-row" data-model-id="qwen4max" data-vendor="qwen" data-overall="28.5" data-core="33.4" data-physics="18.0" data-interaction="34.0" data-render="32.4">
+              <tr class="board-row" data-vendor="tencent">
                 <td class="board-rank">18</td>
-                <th scope="row"><a class="board-model-btn" href="./models/qwen4max/"><span class="board-model"><span class="board-mark"><img class="board-logo" src="./assets/models/logo-qwen.png" alt="Qwen4-Max logo" width="26" height="26" loading="lazy" decoding="async" /></span><span class="board-identity"><span class="board-name">Qwen4-Max <span class="board-detail-hint" aria-hidden="true">↗</span></span><span class="board-id"><span class="board-id-badge">Qoder Cli</span></span></span></span></a></th>
-                <td class="board-overall"><span class="board-meter"><span class="board-score">28.5</span><span class="board-track" aria-hidden="true"><span style="width:28.5%"></span></span></span></td>
-                <td>33.4</td>
-                <td>18.0</td>
-                <td>34.0</td>
-                <td>32.4</td>
+                <th scope="row"><a class="board-model-btn" href="./v1/hy4/">
+                  <span class="board-mark"><img class="board-logo" src="./assets/models/logo-tencent.png" alt="" width="22" height="22" loading="lazy" /></span>
+                  <span class="board-name">Hy4</span>
+                  <span class="board-id-badge">WorkBuddy</span>
+                </a></th>
+                <td class="overall board-overall"><span class="board-meter"><span class="board-score">40.08</span><span class="board-track" aria-hidden="true"><span style="width:40.08%"></span></span></span></td>
+                <td class="overall">62.98</td>
+                <td class="overall">2.09</td>
+                <td class="earlier">51.61</td>
+                <td class="earlier">68.99</td>
+                <td class="final">25.02</td>
+                <td class="final">57.77</td>
               </tr>
-              <tr class="board-row" data-model-id="step5preview_hybrid_37old_28new" data-vendor="stepfun" data-overall="28.2" data-core="29.1" data-physics="15.7" data-interaction="54.0" data-render="29.2">
+              <tr class="board-row" data-vendor="glm">
                 <td class="board-rank">19</td>
-                <th scope="row"><a class="board-model-btn" href="./models/step5preview_hybrid_37old_28new/"><span class="board-model"><span class="board-mark"><img class="board-logo" src="./assets/models/logo-stepfun.png" alt="Step 5 Preview logo" width="26" height="26" loading="lazy" decoding="async" /></span><span class="board-identity"><span class="board-name">Step 5 Preview <span class="board-detail-hint" aria-hidden="true">↗</span></span><span class="board-id"><span class="board-id-badge">OpenCode</span></span></span></span></a></th>
-                <td class="board-overall"><span class="board-meter"><span class="board-score">28.2</span><span class="board-track" aria-hidden="true"><span style="width:28.2%"></span></span></span></td>
-                <td>29.1</td>
-                <td>15.7</td>
-                <td>54.0</td>
-                <td>29.2</td>
+                <th scope="row"><a class="board-model-btn" href="./v1/glm-5.3-flash/">
+                  <span class="board-mark"><img class="board-logo" src="./assets/models/logo-glm.png" alt="" width="22" height="22" loading="lazy" /></span>
+                  <span class="board-name">GLM-5.3-Flash</span>
+                  <span class="board-id-badge">ZCode</span>
+                </a></th>
+                <td class="overall board-overall"><span class="board-meter"><span class="board-score">38.71</span><span class="board-track" aria-hidden="true"><span style="width:38.71%"></span></span></span></td>
+                <td class="overall">61.72</td>
+                <td class="overall">1.61</td>
+                <td class="earlier">55.36</td>
+                <td class="earlier">71.95</td>
+                <td class="final">20.46</td>
+                <td class="final">52.76</td>
               </tr>
-              <tr class="board-row" data-model-id="opus5" data-vendor="claude" data-overall="26.7" data-core="29.2" data-physics="19.4" data-interaction="32.0" data-render="33.0">
+              <tr class="board-row" data-vendor="deepseek">
                 <td class="board-rank">20</td>
-                <th scope="row"><a class="board-model-btn" href="./models/opus5/"><span class="board-model"><span class="board-mark"><img class="board-logo" src="./assets/models/logo-claude.png" alt="Claude Opus 5 logo" width="26" height="26" loading="lazy" decoding="async" /></span><span class="board-identity"><span class="board-name">Claude Opus 5 <span class="board-detail-hint" aria-hidden="true">↗</span></span><span class="board-id"><span class="board-id-badge">Claude Code</span></span></span></span></a></th>
-                <td class="board-overall"><span class="board-meter"><span class="board-score">26.7</span><span class="board-track" aria-hidden="true"><span style="width:26.7%"></span></span></span></td>
-                <td>29.2</td>
-                <td>19.4</td>
-                <td>32.0</td>
-                <td>33.0</td>
+                <th scope="row"><a class="board-model-btn" href="./v1/deepseek-v4-flash-vision-exp/">
+                  <span class="board-mark"><img class="board-logo" src="./assets/models/logo-deepseek.png" alt="" width="22" height="22" loading="lazy" /></span>
+                  <span class="board-name">DeepSeek-V4-Flash-Vision-Exp</span>
+                  <span class="board-id-badge">DeepSeek Harness</span>
+                </a></th>
+                <td class="overall board-overall"><span class="board-meter"><span class="board-score">38.69</span><span class="board-track" aria-hidden="true"><span style="width:38.69%"></span></span></span></td>
+                <td class="overall">61.71</td>
+                <td class="overall">3.63</td>
+                <td class="earlier">52.79</td>
+                <td class="earlier">69.93</td>
+                <td class="final">21.98</td>
+                <td class="final">54.51</td>
               </tr>
-              <tr class="board-row" data-model-id="longcat" data-vendor="longcat" data-overall="25.6" data-core="30.9" data-physics="25.3" data-interaction="25.0" data-render="15.7">
+              <tr class="board-row" data-vendor="deepseek">
                 <td class="board-rank">21</td>
-                <th scope="row"><a class="board-model-btn" href="./models/longcat/"><span class="board-model"><span class="board-mark"><img class="board-logo" src="./assets/models/logo-longcat.png" alt="LongCat-2.5 logo" width="26" height="26" loading="lazy" decoding="async" /></span><span class="board-identity"><span class="board-name">LongCat-2.5 <span class="board-detail-hint" aria-hidden="true">↗</span></span><span class="board-id"><span class="board-id-badge">Claude Code</span><span class="board-coverage" title="40 of 65 tasks evaluated">40/65 tasks</span></span></span></span></a></th>
-                <td class="board-overall"><span class="board-meter"><span class="board-score">25.6</span><span class="board-track" aria-hidden="true"><span style="width:25.6%"></span></span></span></td>
-                <td>30.9</td>
-                <td>25.3</td>
-                <td>25.0</td>
-                <td>15.7</td>
+                <th scope="row"><a class="board-model-btn" href="./v1/deepseek-v4-pro/">
+                  <span class="board-mark"><img class="board-logo" src="./assets/models/logo-deepseek.png" alt="" width="22" height="22" loading="lazy" /></span>
+                  <span class="board-name">DeepSeek-V4-Pro</span>
+                  <span class="board-id-badge">DeepSeek Harness</span>
+                </a></th>
+                <td class="overall board-overall"><span class="board-meter"><span class="board-score">36.28</span><span class="board-track" aria-hidden="true"><span style="width:36.28%"></span></span></span></td>
+                <td class="overall">59.44</td>
+                <td class="overall">3.78</td>
+                <td class="earlier">47.65</td>
+                <td class="earlier">65.74</td>
+                <td class="final">21.56</td>
+                <td class="final">54.04</td>
               </tr>
-              <tr class="board-row" data-model-id="glm53flash" data-vendor="glm" data-overall="25.4" data-core="27.2" data-physics="19.5" data-interaction="26.1" data-render="41.6">
+              <tr class="board-row" data-vendor="minimax">
                 <td class="board-rank">22</td>
-                <th scope="row"><a class="board-model-btn" href="./models/glm53flash/"><span class="board-model"><span class="board-mark"><img class="board-logo" src="./assets/models/logo-glm.png" alt="GLM-5.3-Flash logo" width="26" height="26" loading="lazy" decoding="async" /></span><span class="board-identity"><span class="board-name">GLM-5.3-Flash <span class="board-detail-hint" aria-hidden="true">↗</span></span><span class="board-id"><span class="board-id-badge">ZCode</span></span></span></span></a></th>
-                <td class="board-overall"><span class="board-meter"><span class="board-score">25.4</span><span class="board-track" aria-hidden="true"><span style="width:25.4%"></span></span></span></td>
-                <td>27.2</td>
-                <td>19.5</td>
-                <td>26.1</td>
-                <td>41.6</td>
+                <th scope="row"><a class="board-model-btn" href="./v1/minimax-m3.1-flash-preview/">
+                  <span class="board-mark"><img class="board-logo" src="./assets/models/logo-minimax.svg" alt="" width="22" height="22" loading="lazy" /></span>
+                  <span class="board-name">MiniMax-M3.1-Flash-Preview</span>
+                  <span class="board-id-badge">MiniMax CLI</span>
+                </a></th>
+                <td class="overall board-overall"><span class="board-meter"><span class="board-score">34.29</span><span class="board-track" aria-hidden="true"><span style="width:34.29%"></span></span></span></td>
+                <td class="overall">57.49</td>
+                <td class="overall">0.72</td>
+                <td class="earlier">50.08</td>
+                <td class="earlier">67.75</td>
+                <td class="final">17.09</td>
+                <td class="final">48.54</td>
               </tr>
-              <tr class="board-row" data-model-id="kimik3" data-vendor="kimi" data-overall="24.6" data-core="26.1" data-physics="19.3" data-interaction="29.8" data-render="36.3">
+              <tr class="board-row" data-vendor="mimo">
                 <td class="board-rank">23</td>
-                <th scope="row"><a class="board-model-btn" href="./models/kimik3/"><span class="board-model"><span class="board-mark"><img class="board-logo" src="./assets/models/logo-kimi.jpeg" alt="Kimi K3 logo" width="26" height="26" loading="lazy" decoding="async" /></span><span class="board-identity"><span class="board-name">Kimi K3 <span class="board-detail-hint" aria-hidden="true">↗</span></span><span class="board-id"><span class="board-id-badge">Kimi CLI</span></span></span></span></a></th>
-                <td class="board-overall"><span class="board-meter"><span class="board-score">24.6</span><span class="board-track" aria-hidden="true"><span style="width:24.6%"></span></span></span></td>
-                <td>26.1</td>
-                <td>19.3</td>
-                <td>29.8</td>
-                <td>36.3</td>
+                <th scope="row"><a class="board-model-btn" href="./v1/mimo-v2.6-pro/">
+                  <span class="board-mark"><img class="board-logo" src="./assets/models/logo-mimo.png" alt="" width="22" height="22" loading="lazy" /></span>
+                  <span class="board-name">MiMo-V2.6-Pro</span>
+                  <span class="board-id-badge">MiMo CLI</span>
+                </a></th>
+                <td class="overall board-overall"><span class="board-meter"><span class="board-score">34.07</span><span class="board-track" aria-hidden="true"><span style="width:34.07%"></span></span></span></td>
+                <td class="overall">57.28</td>
+                <td class="overall">1.39</td>
+                <td class="earlier">47.50</td>
+                <td class="earlier">65.61</td>
+                <td class="final">18.26</td>
+                <td class="final">50.05</td>
               </tr>
-              <tr class="board-row" data-model-id="minimaxm31flash" data-vendor="minimax" data-overall="23.2" data-core="27.3" data-physics="9.7" data-interaction="29.3" data-render="37.7">
+              <tr class="board-row" data-vendor="kimi">
                 <td class="board-rank">24</td>
-                <th scope="row"><a class="board-model-btn" href="./models/minimaxm31flash/"><span class="board-model"><span class="board-mark"><img class="board-logo" src="./assets/models/logo-minimax.svg" alt="MiniMax M3.1 Flash logo" width="26" height="26" loading="lazy" decoding="async" /></span><span class="board-identity"><span class="board-name">MiniMax M3.1 Flash <span class="board-detail-hint" aria-hidden="true">↗</span></span><span class="board-id"><span class="board-id-badge">MiniMax Code Cli</span></span></span></span></a></th>
-                <td class="board-overall"><span class="board-meter"><span class="board-score">23.2</span><span class="board-track" aria-hidden="true"><span style="width:23.2%"></span></span></span></td>
-                <td>27.3</td>
-                <td>9.7</td>
-                <td>29.3</td>
-                <td>37.7</td>
+                <th scope="row"><a class="board-model-btn" href="./v1/kimi-k3/">
+                  <span class="board-mark"><img class="board-logo" src="./assets/models/logo-kimi.jpeg" alt="" width="22" height="22" loading="lazy" /></span>
+                  <span class="board-name">Kimi-K3</span>
+                  <span class="board-id-badge">Kimi CLI</span>
+                </a></th>
+                <td class="overall board-overall"><span class="board-meter"><span class="board-score">32.89</span><span class="board-track" aria-hidden="true"><span style="width:32.89%"></span></span></span></td>
+                <td class="overall">56.09</td>
+                <td class="overall">1.07</td>
+                <td class="earlier">54.13</td>
+                <td class="earlier">70.99</td>
+                <td class="final">13.31</td>
+                <td class="final">43.06</td>
               </tr>
-              <tr class="board-row" data-model-id="qwen3.8-max" data-vendor="qwen" data-overall="16.1" data-core="17.4" data-physics="15.0" data-interaction="22.6" data-render="11.1">
+              <tr class="board-row" data-vendor="longcat">
                 <td class="board-rank">25</td>
-                <th scope="row"><a class="board-model-btn" href="./models/qwen3.8-max/"><span class="board-model"><span class="board-mark"><img class="board-logo" src="./assets/models/logo-qwen.png" alt="Qwen3.8-Max logo" width="26" height="26" loading="lazy" decoding="async" /></span><span class="board-identity"><span class="board-name">Qwen3.8-Max <span class="board-detail-hint" aria-hidden="true">↗</span></span><span class="board-id"><span class="board-id-badge">Qoder Cli</span><span class="board-coverage" title="58 of 65 tasks evaluated">58/65 tasks</span></span></span></span></a></th>
-                <td class="board-overall"><span class="board-meter"><span class="board-score">16.1</span><span class="board-track" aria-hidden="true"><span style="width:16.1%"></span></span></span></td>
-                <td>17.4</td>
-                <td>15.0</td>
-                <td>22.6</td>
-                <td>11.1</td>
+                <th scope="row"><a class="board-model-btn" href="./v1/longcat-2.5-preview/">
+                  <span class="board-mark"><img class="board-logo" src="./assets/models/logo-longcat.png" alt="" width="22" height="22" loading="lazy" /></span>
+                  <span class="board-name">LongCat-2.5-Preview</span>
+                  <span class="board-id-badge">Claude Code</span>
+                </a></th>
+                <td class="overall board-overall"><span class="board-meter"><span class="board-score">32.50</span><span class="board-track" aria-hidden="true"><span style="width:32.50%"></span></span></span></td>
+                <td class="overall">55.68</td>
+                <td class="overall">1.09</td>
+                <td class="earlier">44.35</td>
+                <td class="earlier">62.91</td>
+                <td class="final">17.81</td>
+                <td class="final">49.48</td>
               </tr>
             </tbody>
+            <tfoot><tr>
+              <th scope="row" colspan="2" data-i18n="v.average">Average</th>
+              <td class="overall">47.68</td>
+              <td class="overall">68.78</td>
+              <td class="overall">4.75</td>
+              <td class="earlier">61.91</td>
+              <td class="earlier">76.47</td>
+              <td class="final">30.79</td>
+              <td class="final">62.05</td>
+            </tr></tfoot>
+            <!-- leaderboard:end -->
           </table>
         </div>
-        <p class="board-note" data-i18n="board.note">Overall reports HardBench-Core v3.1 (Denoised Classic DW2) over 580 atomic scoring points across 65 games, weighting hidden checks 4× and capping each game at 2.5%. Per-row badges mark models evaluated on fewer than 65 tasks. Click any model row for its available details; capability dimensions and genre profiles are shown where published in the latest summary.</p>
         <div class="board-chart-card" id="board-bar-chart" aria-label="Leaderboard bar chart">
           <div class="board-chart-head">
             <span class="board-chart-title" data-i18n="chart.title">Score Comparison</span>
-            <span class="board-chart-metric" id="board-chart-metric" data-i18n="board.overall">Overall</span>
+            <span class="board-chart-metric" id="board-chart-metric" data-i18n="v.metric.overall">Overall · Module</span>
           </div>
           <div class="aa-chart-scroll">
             <div class="aa-chart" id="aa-bar-chart" role="list"></div>
@@ -420,116 +605,18 @@
         </div>
       </section>
 
-      <!-- Why 3DGameAgentBench: aligned with HardBench-Core v2 actual evaluation stack -->
-      <section class="highlights wrap section chapter" id="highlights" aria-labelledby="highlights-title">
-        <div class="hl-head">
-          <div class="hl-title section-heading">
-            <span class="chapter-index" aria-hidden="true">02</span>
-            <h2 id="highlights-title" data-i18n="why.title">Why 3DGameAgentBench</h2>
-            <p class="section-intro" data-i18n="why.subtitle">Built for real long-horizon game engineering, not one-shot demos.</p>
-          </div>
-          <dl class="hl-stats">
-            <div><dt data-i18n="why.stat.games">playable 3D games</dt><dd>65</dd></div>
-            <div><dt data-i18n="why.stat.atoms">atomic scoring checks</dt><dd>580</dd></div>
-            <div><dt data-i18n="why.stat.hidden">hidden check weight</dt><dd>4<small>×</small></dd></div>
-            <div><dt data-i18n="why.stat.genres">official game genres</dt><dd>9</dd></div>
-          </dl>
+      <section class="wrap section chapter method" id="figures" aria-labelledby="method-title">
+        <div class="section-heading">
+          <div class="chapter-title"><span class="chapter-index" aria-hidden="true">02</span><h2 id="method-title" data-i18n="v.paper">Evaluation method</h2></div>
+          <p class="section-intro" data-i18n="v.method">Each turn leaves a playable build. Only the delivered game counts toward the leaderboard.</p>
         </div>
-        <ol class="hl-grid">
-          <li class="hl-card">
-            <div class="hl-stage" aria-hidden="true"><span class="hl-index">01</span><span class="hl-label" data-i18n="why.card1.label">5–11 rounds</span>
-              <svg class="hl-art hl-art--forms" viewBox="0 0 176 88" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round">
-                <g class="hl-tiles">
-                  <g><rect class="hl-tile" x="2" y="10" width="28" height="36" rx="6" /><rect x="9" y="24" width="10" height="10" rx="2" /><circle class="hl-accent" cx="21" cy="21" r="3.5" /></g>
-                  <g><rect class="hl-tile" x="39" y="10" width="28" height="36" rx="6" /><path class="hl-accent" d="M45 34c4-12 12 2 16-12" /><circle cx="45" cy="34" r="1.8" fill="currentColor" stroke="none" /><circle cx="61" cy="22" r="1.8" fill="currentColor" stroke="none" /></g>
-                  <g><rect class="hl-tile" x="76" y="10" width="28" height="36" rx="6" /><rect x="82" y="20" width="16" height="12" rx="2" /><path d="M82 25h16" opacity=".55" /><path class="hl-accent" d="M90 16v20" stroke-dasharray="2 2" /></g>
-                  <g><rect class="hl-tile" x="113" y="10" width="28" height="36" rx="6" /><path d="M120 22h14M120 28h10M120 34h12" /><circle class="hl-accent" cx="134" cy="34" r="2.5" /></g>
-                  <g class="hl-iris"><rect class="hl-tile" x="150" y="10" width="25" height="36" rx="6" /><path class="hl-accent" d="m157 28 4 4 7-9" stroke-width="1.7" /></g>
-                </g>
-                <path class="hl-accent" d="M4 62h168" opacity=".75" />
-                <circle class="hl-fill" cx="162" cy="62" r="3.5" />
-                <text class="hl-tag" x="88" y="79" text-anchor="middle">one evolving 3D codebase</text>
-              </svg>
-            </div>
-            <h3 data-i18n="why.card1.title">Multi-Turn Same-Codebase Evolution</h3>
-            <p class="hl-body" data-i18n="why.card1.body">Instead of scoring a one-shot prompt, each task unfolds over 5–11 consecutive feature requests on the same 3D game codebase — testing whether agents can extend systems cleanly without breaking what already works.</p>
-            <span class="hl-more" aria-hidden="true"><span data-i18n="why.card1.more">Long-horizon iteration</span><svg><use href="#i-arrow" /></svg></span>
-          </li>
-          <li class="hl-card">
-            <div class="hl-stage" aria-hidden="true"><span class="hl-index">02</span><span class="hl-label" data-i18n="why.card2.label">dual-track</span>
-              <svg class="hl-art hl-art--object" viewBox="0 0 176 88" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round">
-                <rect x="8" y="10" width="160" height="68" rx="8" opacity=".55" />
-                <path d="M8 24h160" opacity=".35" />
-                <circle cx="18" cy="17" r="2" fill="currentColor" stroke="none" opacity=".5" />
-                <circle cx="26" cy="17" r="2" fill="currentColor" stroke="none" opacity=".5" />
-                <path class="hl-accent" d="M28 60C58 26 98 26 132 44" stroke-dasharray="3 3" />
-                <rect x="22" y="48" width="16" height="14" rx="3" opacity=".65" />
-                <g class="hl-object">
-                  <rect class="hl-accent" x="122" y="32" width="28" height="26" rx="5" />
-                  <circle class="hl-fill" cx="136" cy="45" r="7" />
-                  <text class="hl-tag" x="123" y="22">PASS</text>
-                </g>
-              </svg>
-            </div>
-            <h3 data-i18n="why.card2.title">Runtime &amp; Source Dual-Track Verification</h3>
-            <p class="hl-body" data-i18n="why.card2.body">Games are launched and probed in headless Chromium for live interaction, physics, and visual HUD checks, paired with full-source verification for deep rule compliance — rewarding real behavior over brittle code diffs.</p>
-            <span class="hl-more" aria-hidden="true"><span data-i18n="why.card2.more">Behavior-first judging</span><svg><use href="#i-arrow" /></svg></span>
-          </li>
-          <li class="hl-card">
-            <div class="hl-stage" aria-hidden="true"><span class="hl-index">03</span><span class="hl-label" data-i18n="why.card3.label">IRT-DW2</span>
-              <svg class="hl-art hl-art--probe" viewBox="0 0 176 88" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M16 68h144" opacity=".4" />
-                <path d="M16 14v54" opacity=".4" />
-                <path class="hl-accent" d="M20 62C56 60 76 48 92 34C108 20 128 16 156 14" stroke-width="1.8" />
-                <g class="hl-verdicts">
-                  <circle class="hl-fill" cx="48" cy="56" r="4" />
-                  <circle class="hl-fill" cx="88" cy="38" r="4.5" />
-                  <circle class="hl-fill" cx="124" cy="20" r="5" />
-                  <circle class="hl-fill" cx="150" cy="15" r="4" />
-                </g>
-                <text class="hl-tag" x="124" y="52">Hidden 4×</text>
-                <text class="hl-tag" x="124" y="63">Cap ≤ 2.5%</text>
-              </svg>
-            </div>
-            <h3 data-i18n="why.card3.title">Hidden-Weighted &amp; Anti-Gaming Scoring</h3>
-            <p class="hl-body" data-i18n="why.card3.body">580 audited atomic checks combine 4× hidden weighting, difficulty-squared weighting, a 2.5% per-game cap, and 1PL IRT calibration — blocking shortcut gaming and keeping ~45 points of headroom for next-gen models.</p>
-            <span class="hl-more" aria-hidden="true"><span data-i18n="why.card3.more">Zero-drift calibration</span><svg><use href="#i-arrow" /></svg></span>
-          </li>
-          <li class="hl-card">
-            <div class="hl-stage" aria-hidden="true"><span class="hl-index">04</span><span class="hl-label" data-i18n="why.card4.label">4 dims · 9 genres</span>
-              <svg class="hl-art hl-art--diagnose" viewBox="0 0 176 88" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round">
-                <text class="hl-tag" x="8" y="21">Core</text>
-                <text class="hl-tag" x="8" y="39">Physics</text>
-                <text class="hl-tag" x="8" y="57">Input</text>
-                <text class="hl-tag" x="8" y="75">Render</text>
-                <g stroke-width="5.5" opacity=".16"><path d="M56 18h110M56 36h110M56 54h110M56 72h110" /></g>
-                <g class="hl-bars" stroke-width="5.5">
-                  <path class="hl-fillbar" d="M56 18h78" />
-                  <path class="hl-fillbar" d="M56 36h70" />
-                  <path class="hl-fillbar" d="M56 54h84" />
-                  <path class="hl-fillbar hl-weak" d="M56 72h96" />
-                </g>
-              </svg>
-            </div>
-            <h3 data-i18n="why.card4.title">Diagnostic Multi-Dimensional Profiles</h3>
-            <p class="hl-body" data-i18n="why.card4.body">Independent per-dimension IRT separates strengths across Core Mechanics, Physics &amp; Timing, Interaction, and Rendering &amp; UI over 9 game genres — revealing sharp capability trade-offs hidden by a single headline score.</p>
-            <span class="hl-more" aria-hidden="true"><span data-i18n="why.card4.more">Explore the rankings</span><svg><use href="#i-arrow" /></svg></span>
-          </li>
-        </ol>
-        <div class="genre-strip" aria-label="Game genres covered">
-          <span class="genre-strip-label" data-i18n="genres.label">9 Official Genres</span>
-          <ul class="genre-pills">
-            <li data-i18n="genre.1">Action Adventure</li>
-            <li data-i18n="genre.2">Sports</li>
-            <li data-i18n="genre.3">Shooter &amp; Combat</li>
-            <li data-i18n="genre.4">Exploration &amp; Survival</li>
-            <li data-i18n="genre.5">Strategy &amp; Command</li>
-            <li data-i18n="genre.6">Racing &amp; Driving</li>
-            <li data-i18n="genre.7">Simulation &amp; Tycoon</li>
-            <li data-i18n="genre.8">Puzzle</li>
-            <li data-i18n="genre.9">Casual &amp; Rhythm</li>
-          </ul>
-        </div>
+        <figure>
+          <a class="pipeline-link" href="./assets/figures/eval_pipeline.webp" target="_blank" rel="noopener">
+            <img src="./assets/figures/eval_pipeline.webp" width="2400" height="1254" loading="lazy" alt="Testing a locked door across game versions in Expedition Survival" data-i18n-alt="v.alt" />
+            <span><span data-i18n="v.zoom">Full size</span> ↗</span>
+          </a>
+          <figcaption data-i18n="v.example">In Expedition Survival, a door requires five units of food. With only three, the player should see a refusal when they press E. The test then presses W to check that the door actually blocks the player.</figcaption>
+        </figure>
       </section>
 
       <section class="community-section wrap section chapter" id="community" aria-labelledby="community-title">
